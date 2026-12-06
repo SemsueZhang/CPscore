@@ -7,7 +7,7 @@ from protocol import BASE, BOOL, DIMENSIONS, SHORT, SHORT_REQUIRED, array, diges
 from difficulty_scale import BANDS, LEVELS, level_label
 import supervision as s
 
-REVISION = 9
+REVISION = 10
 CORE_KEYS = ('level', 'label', 'reason', 'profile', 'cumulative_burden', 'capability_limits', 'uncertainties')
 CORE_RATING = obj({key: deepcopy(s.GRADE['properties'][key]) for key in CORE_KEYS})
 CORE_RATING['properties'].update(level={'type': 'number', 'enum': list(LEVELS)},
@@ -22,16 +22,19 @@ DRAFT_RATING['required'].append('ready')
 ATTEMPT = deepcopy(s.ATTEMPT)
 ATTEMPT['properties']['provisional_rating'] = DRAFT_RATING
 ATTEMPT['required'].append('provisional_rating')
+ROUTE_BASIS = obj({'basis': enum(['student', 'reference', 'insufficient']),
+                   'reference_id': SHORT, 'comparison': SHORT_REQUIRED})
+TEACHER_ESTIMATE = obj({'route_review': ROUTE_BASIS, 'rating': CORE_RATING})
 REVIEW = deepcopy(s.REVIEW)
-REVIEW['properties'].update(action=enum(['verified', 'continue', 'challenge', 'hint', 'stop']),
-    feedback=SHORT, rating_check=deepcopy(s.RATING_CHECK),
+REVIEW['properties'].update(action=enum(['verified', 'continue', 'challenge', 'hint', 'redirect', 'stop']),
+    feedback=SHORT, rating_check=deepcopy(s.RATING_CHECK), route_review=ROUTE_BASIS,
     rating_response=obj({'position': enum(['accept', 'propose', 'unavailable']),
         'proposal': DRAFT_RATING, 'rationale': SHORT_REQUIRED}))
-REVIEW['required'] += ['action', 'feedback', 'rating_check', 'rating_response']
+REVIEW['required'] += ['action', 'feedback', 'rating_check', 'route_review', 'rating_response']
 
 
 def total_call_limit(config):
-    return config.get('max_total_calls', 0) or 2 * config['max_rounds'] + 1
+    return config.get('max_total_calls', 0) or 2 * config['max_rounds'] + 2
 
 
 def progress_only(student):
@@ -48,7 +51,8 @@ def validate_attempt(student, ledger, assistance, number, rounds=()):
 
 
 def rating_only(rounds):
-    return bool(rounds and rounds[-1]['verification']['status'] == 'verified')
+    return bool(rounds and rounds[-1]['verification']['status'] == 'verified'
+                and rounds[-1]['progress']['action'] != 'redirect')
 
 
 def score_key(grade):
@@ -63,7 +67,7 @@ def student_rating(student, rounds, ledger, coding):
     return None
 
 
-def rating_agreement(student, teacher, ledger, coding, rounds=()):
+def rating_resolution(student, teacher, ledger, coding, rounds=()):
     proposed = available_rating(teacher['rating_response']['proposal'], ledger, coding)
     original = student_rating(student, rounds, ledger, coding)
     position = teacher['rating_response']['position']
@@ -133,9 +137,32 @@ def candidate_key(student, ledger):
     return digest([claim_key(claims[key], claims, memo) if key else '' for key in s.candidate_ids(student['solution'])])
 
 
-def transition(student, teacher, ledger, assistance, rounds, number, can_continue, max_hints=2):
+def validate_route(route, reference_ids):
+    reference_id = route['reference_id']
+    if route['basis'] == 'reference':
+        if reference_id not in reference_ids:
+            raise ValueError('Teacher must identify a supplied reference method')
+    elif reference_id:
+        raise ValueError('Only a reference-based rating can name a reference method')
+
+
+def validate_estimate(estimate, reference_ids, coding):
+    validate(estimate, TEACHER_ESTIMATE)
+    route = estimate['route_review']
+    validate_route(route, reference_ids)
+    if route['basis'] != 'reference':
+        raise ValueError('Independent Teacher estimate must identify a supported reference method')
+    grade = core_rating(estimate['rating'], {}, coding)
+    if rating_issues(grade, {}, coding):
+        raise ValueError('Teacher estimate cites unavailable rating evidence')
+    return estimate
+
+
+def transition(student, teacher, ledger, assistance, rounds, number, can_continue,
+               max_hints=2, reference_ids=()):
     validate(teacher, REVIEW)
-    rating_agreement(student, teacher, ledger, {}, rounds)
+    rating_resolution(student, teacher, ledger, {}, rounds)
+    validate_route(teacher['route_review'], reference_ids)
     review = {key: deepcopy(teacher[key]) for key in s.REVIEW['properties']}
     notes = []
     current_key = candidate_key(student, ledger)
@@ -187,14 +214,16 @@ def transition(student, teacher, ledger, assistance, rounds, number, can_continu
         canonical(hint['message']) == canonical(row['text'])
         or canonical(hint['information_disclosed'] or hint['message']) == canonical(row['information_disclosed'])
         for row in old_hints))
-    hint_allowed = can_continue and not reused_verified and len(old_hints) < max_hints and teacher['action'] == 'hint'
+    hint_allowed = (can_continue and not reused_verified and len(old_hints) < max_hints
+                    and teacher['action'] in ('hint', 'redirect'))
     if hint['message'] and (not hint_allowed or repeated_hint):
         notes.append('Hint withheld because its budget, action or novelty did not permit release.')
         review['hint'] = {'message': '', 'information_disclosed': '', 'strength': 0}
     if student['solution']['state'] == 'candidate':
         review['step_status'] = 'candidate_complete'
-    checked, released, verification = s.apply_review(review, progress_only(student), ledger, number,
-                                                    hint_allowed and not repeated_hint)
+    checked, released, verification = s.apply_review(
+        review, progress_only(student), ledger, number, hint_allowed and not repeated_hint,
+        allow_verified_hint=teacher['action'] == 'redirect')
     known = {key: row['claim'] for key, row in checked.items()}
     previous_keys = {claim_key(row['claim'], known) for row in ledger.values()}
     new_facts = [key for key, row in checked.items() if row['status'] == 'correct'
@@ -204,14 +233,15 @@ def transition(student, teacher, ledger, assistance, rounds, number, can_continu
                    or any(key in ledger and ledger[key]['status'] != 'correct' for key in new_facts))
     stalled = 0 if changed else (rounds[-1]['progress']['stalled_rounds'] if rounds else 0) + 1
     action = teacher['action']
-    if verification['status'] == 'verified':
+    redirected = action == 'redirect' and any(row['kind'] == 'hint' for row in released)
+    if verification['status'] == 'verified' and not redirected:
         action = 'verified'
     elif not can_continue:
         action = 'stop'
     elif action == 'verified':
         action = 'challenge'
         notes.append('Requested verified action was denied by the shared completion gate.')
-    elif action == 'hint' and not any(row['kind'] == 'hint' for row in released):
+    elif action in ('hint', 'redirect') and not any(row['kind'] == 'hint' for row in released):
         action = 'challenge' if changed else 'stop'
     elif action == 'continue' and not changed:
         action = 'stop' if stalled >= 2 else 'challenge'
@@ -223,6 +253,23 @@ def transition(student, teacher, ledger, assistance, rounds, number, can_continu
         'action': action, 'requested_action': teacher['action'], 'new_verified_facts': genuinely_new,
         'candidate_key': current_key, 'candidate_check_reused': reused, 'meaningful_progress': changed,
         'stalled_rounds': stalled, 'repeated_hint_blocked': repeated_hint, 'notes': notes}
+
+
+def verified_step(step, ledger):
+    return (step['verification']['status'] == 'verified'
+            and all(ledger[claim_id]['status'] == 'correct'
+                    for claim_id in s.candidate_ids(step['student']['solution'])))
+
+
+def has_verified_solution(rounds, ledger):
+    return any(verified_step(step, ledger) for step in rounds)
+
+
+def should_stop(student, teacher, ledger, coding, previous_rounds, progress, can_continue):
+    resolution, _ = rating_resolution(student, teacher, ledger, coding, previous_rounds)
+    return (progress['action'] == 'stop' or not can_continue
+            or progress['action'] == 'verified' and (resolution == 'agreed'
+                or student_rating(student, previous_rounds, ledger, coding) is None))
 
 
 ANCHOR_GUIDANCE = '''Use difficulty_anchors only as grading comparisons. Ignore an anchor
@@ -248,23 +295,30 @@ In rating_only mode, submit no claims, review_responses, new approaches or hint 
 previous verified solution IDs unchanged. Only discuss the grade using the frozen experience.
 '''
 TEACHER = s.INSTRUCTIONS['teacher'].replace('No difficulty grade.', '') + '''
-In THIS SAME response check the provisional rating's factual basis and choose action verified,
-continue, challenge, hint or stop. verified requires the shared complete-candidate gate. continue
-requires a concrete independent next direction. challenge identifies a specific error or missing
-proof/cost argument. hint is only for a genuine obstacle and carries one novel minimal cue.
-Stop once verified or when exploration has little value. You need not use all rounds.
+In THIS SAME response check the provisional rating and choose action verified, continue,
+challenge, hint, redirect or stop. verified requires the complete-candidate gate. challenge
+identifies a concrete error or gap. hint gives a bounded cue to a stalled Student. Use redirect
+when the Student materially departs from a simpler viable direction, including when their
+candidate is correct but avoidably complex. Put the actionable next direction in hint; it counts
+as assistance and needs an available hint and another round. Report candidate correctness separately.
+Finish when further exploration has little value. You need not use all rounds.
 Student_view is exactly what Student received. Your private problem contains editorial and code
 which Student has NEVER seen. Do not flag the absence of those private materials as a Student error.
-Discuss K/T/R/C and the CPscore color level using the observed trajectory and unchanged rubric.
-Check the neighboring anchor before accepting Student's level. For a half grade, check both
-defensible contestant backgrounds and the boundary evidence.
-Return rating_response with your complete proposal and a brief evidence-based rationale. Use accept
-only when your level AND every axis score equal Student's proposal. Otherwise use propose and explain
-the disagreement. If rating fields are unavailable, use unavailable. Agreement requires both parties.
-Never infer consent from silence or erase Student's original grade. rating_check covers the factual
-basis of your proposed joint conclusion, including independent failures, hints and alternative routes.
-The rating_response is public. Use only Student-known claims, actual obstacles and numeric C metrics.
-Keep new algorithm information within the targeted corrections or the single permitted hint.
+Compare the Student route with the supplied references and your independent estimate in
+initial_teacher_estimate. In route_review identify the simplest supported full-score route and
+why its burden differs from the Student route, if it does. Use basis reference with the actual
+method_id when a reference is simpler. Avoid giving that reference extra credit as a Student discovery.
+Check the adjacent anchor before accepting a level and explain any change from your initial
+estimate. For a half grade check both backgrounds.
+
+Use accept only when your own checked level and all four scores match Student's. Use propose
+when you judge that a different rating is warranted. State the route comparison and the concrete
+reason for changing the grade or an axis. In rating-only discussion, address Student's response
+to your proposal. Use unavailable if the evidence in the current round cannot support a grade.
+Seek explicit agreement. At the end of the budget, supply your best evidenced proposal for the
+controller to publish if the disagreement persists. Keep Student's original rating in the record.
+Keep private solution steps in route_review. Public feedback and rating_response may describe
+the difference in burden; disclose new solution steps only through a permitted correction or hint.
 In rating_only mode, reuse the controller's verified candidate check, with no new exploration or hint.
 Discuss only the grade. A verified solution and a pending rating are separate states.
 For an unchanged unresolved candidate, retain the prior verdict and focus on new corrections.
@@ -274,9 +328,21 @@ Keep each check and criterion to one short sentence. No full solution reconstruc
 '''
 
 
+TEACHER_INITIAL = '''
+Estimate the difficulty independently from the supplied statement, full-score references,
+implementation metrics and anchors. You have no Student output. Check reference correctness and
+choose the easiest supported full-score route. Identify that method by its supplied method_id in
+route_review and explain its most significant burden. Give a provisional K/T/R/C and CPscore level
+in rating. Leave evidence_claim_ids empty: there are no Student claims. Base the rating on a
+complete supplied reference. If no standard C++ implementation is available, use C = 0.
+'''
+
+
 def prompt(task, context, rubric):
     instructions = STUDENT if task == 'student' else TEACHER if task == 'teacher' else s.INSTRUCTIONS['rate']
-    if task == 'supplement':
+    if task == 'teacher-initial':
+        instructions = TEACHER_INITIAL
+    elif task == 'supplement':
         instructions = '''Exploration has ended and Student's required rating fields are missing.
 Teacher's public rating proposal and rationale are available. Supply a complete K/T/R/C and CPscore
 rating using the frozen evidence. Matching Teacher's level and every axis explicitly accepts that

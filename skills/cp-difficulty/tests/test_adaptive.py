@@ -37,7 +37,12 @@ class Backend:
     def generate(self, request, directory):
         self.requests.append(deepcopy(request))
         context = json.loads(request['prompt'].rsplit('\n\n', 1)[1])
-        if request['schema'] == a.ATTEMPT:
+        if request['schema'] == a.TEACHER_ESTIMATE:
+            response = {'route_review': {'basis': 'reference', 'reference_id': 'm',
+                                         'comparison': 'A single sum is sufficient.'},
+                        'rating': rating(context)}
+            response['rating'].pop('ready')
+        elif request['schema'] == a.ATTEMPT:
             response = attempt(context, self.mode)
             if context['rating_only']:
                 response.update(claims=[], review_responses=[], attempted_approaches=[], needs_hint=False,
@@ -54,6 +59,8 @@ class Backend:
             if action != 'hint':
                 response['hint'] = {'message': '', 'information_disclosed': '', 'strength': 0}
             response.update(action=action, feedback='Address the checked gap or continue the verified invariant.',
+                route_review={'basis': 'student' if passed else 'reference', 'reference_id': '' if passed else 'm',
+                              'comparison': 'Checked the candidate and compared it with the direct reference.'},
                 rating_check={'consistent': True, 'issues': [], 'confidence': 'medium', 'comments': 'Provisional rating facts checked.'})
             original = context['recoverable_student_rating']
             proposed = deepcopy(original) if original else rating(context['student_view'], context['student'])
@@ -82,9 +89,9 @@ class AdaptiveTests(unittest.TestCase):
         audit_case(self.root / 'case')
         return result, backend
 
-    def test_simple_verified_problem_uses_exactly_two_calls(self):
+    def test_simple_verified_problem_uses_one_estimate_and_one_paired_round(self):
         result, backend = self.run_mode()
-        self.assertEqual([request['role'] for request in backend.requests], ['student', 'teacher'])
+        self.assertEqual([request['role'] for request in backend.requests], ['teacher', 'student', 'teacher'])
         self.assertEqual(result['solution_verdict'], 'verified')
         self.assertTrue(result['statistics']['early_exit'])
         self.assertEqual(result['statistics']['extra_reflection_calls'], 0)
@@ -96,9 +103,17 @@ class AdaptiveTests(unittest.TestCase):
     def test_opening_and_teacher_use_the_same_frozen_ten_color_anchors(self):
         _, backend = self.run_mode()
         contexts = [json.loads(r['prompt'].rsplit('\n\n', 1)[1]) for r in backend.requests]
-        anchors = contexts[0]['difficulty_anchors']
+        estimate, student, teacher = contexts
+        anchors = student['difficulty_anchors']
         self.assertEqual([anchor['level'] for anchor in anchors], list(range(1, 11)))
-        self.assertEqual(anchors, contexts[1]['student_view']['difficulty_anchors'])
+        self.assertEqual(anchors, estimate['difficulty_anchors'])
+        self.assertEqual(anchors, teacher['student_view']['difficulty_anchors'])
+        self.assertEqual(set(estimate), {'problem', 'coding_metrics', 'difficulty_anchors'})
+        self.assertIn('PRIVATE_REFERENCE', backend.requests[0]['prompt'])
+        self.assertNotIn('PRIVATE_REFERENCE', backend.requests[1]['prompt'])
+        self.assertNotIn('initial_teacher_estimate', student)
+        self.assertEqual(teacher['initial_teacher_estimate'],
+                         read_json(self.root / 'case/teacher-initial-rating.json'))
         self.assertTrue(all(anchor['task'] and anchor['solution'] and anchor['burden'] for anchor in anchors))
 
         frozen = self.root / 'case/frozen/references/difficulty-anchors.json'
@@ -115,10 +130,66 @@ class AdaptiveTests(unittest.TestCase):
                 item[field] = value
                 backend = Backend()
                 run_case(item, self.root / field, self.config, backend)
-                student = json.loads(backend.requests[0]['prompt'].rsplit('\n\n', 1)[1])
+                student = json.loads(backend.requests[1]['prompt'].rsplit('\n\n', 1)[1])
                 self.assertEqual([anchor['level'] for anchor in student['difficulty_anchors']],
                                  list(range(2, 11)))
                 audit_case(self.root / field)
+
+    def test_unknown_reference_is_rejected_in_independent_estimate(self):
+        def unknown(request, context, response):
+            if request['schema'] == a.TEACHER_ESTIMATE:
+                response['route_review']['reference_id'] = 'unknown'
+            return response
+        with self.assertRaises(ValueError):
+            self.run_mode(mutate=unknown)
+        record = read_json(self.root / 'case/calls/teacher-initial-rating/attempt-1/record.json')
+        self.assertIn('supplied reference method', record['error'])
+
+    def test_teacher_redirect_reopens_a_verified_route_then_agrees_on_simpler_route(self):
+        def redirect(request, context, response):
+            if request['schema'] == a.REVIEW and context['student_view']['round'] == 1:
+                response.update(action='redirect',
+                    route_review={'basis': 'reference', 'reference_id': 'm',
+                                  'comparison': 'Accumulate directly instead of using an auxiliary structure.'},
+                    hint={'message': 'Try keeping a running total.', 'strength': 1,
+                          'information_disclosed': 'Use a single accumulator.'})
+                response['rating_response']['position'] = 'propose'
+                response['rating_response']['proposal'].update(level=1, label='红档')
+            if request['schema'] == a.ATTEMPT and context['round'] == 2:
+                response['claims'][1]['evidence'] = 'A single accumulator replaces the auxiliary structure.'
+                response['claims'][1]['assistance_ids'] = ['H1']
+                response['provisional_rating'].update(level=1, label='红档')
+            return response
+        result, backend = self.run_mode(mutate=redirect)
+        first, second = result['rounds']
+        self.assertEqual(first['verification']['status'], 'verified')
+        self.assertEqual(first['progress']['action'], 'redirect')
+        view = json.loads(backend.requests[3]['prompt'].rsplit('\n\n', 1)[1])
+        self.assertFalse(view['rating_only'])
+        self.assertNotIn('initial_teacher_estimate', view)
+        self.assertNotIn('route_review', view['latest_feedback'])
+        self.assertEqual(view['assistance'][0]['id'], 'H1')
+        self.assertEqual(second['verification']['status'], 'verified')
+        self.assertEqual(first['student']['provisional_rating']['level'], 3)
+        self.assertEqual(result['assessment']['level'], 1)
+        self.assertEqual(result['rating_confidence'], 'medium')
+        self.assertEqual(result['consensus'], 'agreed')
+
+    def test_redirect_without_remaining_budget_releases_no_hint(self):
+        self.config['max_total_calls'] = 3
+        def redirect(request, context, response):
+            if request['schema'] == a.REVIEW:
+                response['action'] = 'redirect'
+                response['hint'] = {'message': 'Try a running total.', 'strength': 1,
+                                    'information_disclosed': 'Use a single accumulator.'}
+                response['rating_response']['position'] = 'propose'
+                response['rating_response']['proposal']['level'] = 1
+            return response
+        result, _ = self.run_mode(mutate=redirect)
+        self.assertEqual(result['solution_verdict'], 'verified')
+        self.assertEqual(result['consensus'], 'adjudicated')
+        self.assertEqual(result['statistics']['hints'], 0)
+        self.assertEqual(read_json(self.root / 'case/prediction.json')['level'], 1)
 
     def test_teacher_counterproposal_is_discussed_before_final_scoring(self):
         def discuss(request, context, response):
@@ -132,28 +203,48 @@ class AdaptiveTests(unittest.TestCase):
         self.assertEqual(result['assessment']['level'], 4)
         self.assertEqual(result['rounds'][0]['student']['provisional_rating']['level'], 3)
         self.assertEqual(result['rounds'][0]['teacher']['rating_response']['proposal']['level'], 4)
-        self.assertEqual(result['statistics']['model_calls'], 4)
+        self.assertEqual(result['statistics']['model_calls'], 5)
         self.assertEqual(result['statistics']['rating_discussion_rounds'], 1)
         self.assertTrue(result['rounds'][1]['progress']['candidate_check_reused'])
-        view = json.loads(backend.requests[2]['prompt'].rsplit('\n\n', 1)[1])
+        view = json.loads(backend.requests[3]['prompt'].rsplit('\n\n', 1)[1])
         self.assertTrue(view['rating_only'])
         self.assertEqual(view['latest_feedback']['rating_response']['proposal']['level'], 4)
 
-    def test_unresolved_scores_preserve_both_proposals_without_export(self):
+    def test_teacher_resolves_disagreement_and_preserves_both_proposals(self):
         def disagreement(request, context, response):
             if request['schema'] == a.REVIEW:
                 response['rating_response']['position'] = 'propose'
                 response['rating_response']['proposal'].update(level=4, label='普及+/提高-')
             return response
         result, _ = self.run_mode('valid', disagreement)
-        self.assertEqual(result['statistics']['model_calls'], 6)
+        self.assertEqual(result['statistics']['model_calls'], 7)
         self.assertEqual(result['solution_verdict'], 'verified')
-        self.assertEqual(result['status'], 'needs_review')
-        self.assertEqual(result['consensus'], 'unresolved')
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(result['consensus'], 'adjudicated')
         self.assertEqual(result['student_evaluation']['level'], 3)
         self.assertEqual(result['teacher_evaluation']['level'], 4)
-        self.assertIsNone(result['assessment'])
-        self.assertFalse((self.root / 'case/prediction.json').exists())
+        self.assertEqual(result['assessment']['level'], 4)
+        self.assertEqual(result['assessment']['source'], 'teacher_review')
+        self.assertEqual(read_json(self.root / 'case/prediction.json')['level'], 4)
+
+    def test_arbitration_prefers_the_most_recent_supported_teacher_proposal(self):
+        self.config['max_rounds'] = 2
+        def disagree(request, context, response):
+            if request['schema'] == a.REVIEW:
+                rating = response['rating_response']
+                rating['position'] = 'propose'
+                if context['student_view']['round'] == 1:
+                    rating['proposal'].update(level=4, label='绿档')
+                else:
+                    rating['proposal'].update(level=5, label='青档')
+                    response['rating_check'].update(consistent=False, issues=['Unsupported grade revision.'])
+            return response
+        result, _ = self.run_mode(mutate=disagree)
+        self.assertEqual(result['consensus'], 'adjudicated')
+        self.assertEqual(result['teacher_evaluation']['level'], 5)
+        self.assertEqual(result['assessment']['level'], 4)
+        self.assertEqual(result['rating_source_round'], 1)
+        self.assertEqual(read_json(self.root / 'case/prediction.json')['level'], 4)
 
     def test_teacher_acceptance_cannot_change_one_axis_or_level(self):
         for field in ('level', 'axis'):
@@ -183,7 +274,7 @@ class AdaptiveTests(unittest.TestCase):
         record = read_json(self.root / 'case/calls/student-02/attempt-1/record.json')
         self.assertIn('retain the verified solution', record['error'])
 
-    def test_supplement_must_agree_with_existing_teacher_proposal(self):
+    def test_supplement_disagreement_is_resolved_by_teacher_without_false_consensus(self):
         def disagree(request, context, response):
             if request['schema'] == a.ATTEMPT:
                 response['provisional_rating'].update(ready=False, level=0, label='', reason='', profile=[])
@@ -192,18 +283,18 @@ class AdaptiveTests(unittest.TestCase):
                 response.update(level=5, label='提高')
             return response
         result, _ = self.run_mode('valid', disagree)
-        self.assertEqual(result['statistics']['model_calls'], 3)
-        self.assertEqual(result['consensus'], 'unresolved')
+        self.assertEqual(result['statistics']['model_calls'], 4)
+        self.assertEqual(result['consensus'], 'adjudicated')
         self.assertEqual(result['teacher_evaluation']['level'], 3)
         self.assertEqual(result['student_evaluation']['level'], 5)
-        self.assertFalse((self.root / 'case/prediction.json').exists())
+        self.assertEqual(read_json(self.root / 'case/prediction.json')['level'], 3)
 
     def test_wrong_algorithm_cannot_early_exit(self):
         result, _ = self.run_mode('wrong')
         self.assertEqual(result['rounds'][0]['ledger']['r1_observation']['status'], 'incorrect')
         self.assertNotEqual(result['rounds'][0]['progress']['action'], 'verified')
         self.assertEqual(result['solution_verdict'], 'verified')
-        self.assertEqual(result['statistics']['model_calls'], 4)
+        self.assertEqual(result['statistics']['model_calls'], 5)
 
     def test_excessive_time_or_space_prevents_early_exit(self):
         for dimension in ('time_complexity', 'space_complexity'):
@@ -266,7 +357,7 @@ class AdaptiveTests(unittest.TestCase):
             return response
         result, _ = self.run_mode('valid', alternate)
         self.assertEqual(result['solution_verdict'], 'verified')
-        self.assertEqual(result['statistics']['model_calls'], 2)
+        self.assertEqual(result['statistics']['model_calls'], 3)
 
     def test_contradictory_verified_and_proof_gap_is_denied(self):
         def contradiction(request, context, response):
@@ -281,15 +372,15 @@ class AdaptiveTests(unittest.TestCase):
 
     def test_repeated_stalls_and_hint_cannot_run_forever(self):
         result, _ = self.run_mode('stalled')
-        self.assertLessEqual(result['statistics']['model_calls'], 6)
+        self.assertLessEqual(result['statistics']['model_calls'], 7)
         self.assertEqual(result['statistics']['hints'], 1)
         self.assertTrue(result['rounds'][-1]['progress']['repeated_hint_blocked'])
         self.assertEqual(result['solution_verdict'], 'incomplete')
 
     def test_maximum_budget_preserves_grade_and_every_teacher_check(self):
-        self.config['max_total_calls'] = 2
+        self.config['max_total_calls'] = 3
         result, backend = self.run_mode('stalled')
-        self.assertEqual(len(backend.requests), 2)
+        self.assertEqual(len(backend.requests), 3)
         self.assertEqual(result['status'], 'complete')
         self.assertEqual(result['assessment']['level'], 3)
         self.assertEqual(result['solution_verdict'], 'incomplete')
@@ -297,8 +388,8 @@ class AdaptiveTests(unittest.TestCase):
 
     def test_no_unnecessary_supplement_or_final_teacher_call(self):
         result, backend = self.run_mode('wrong')
-        self.assertEqual(len(backend.requests), 4)
-        self.assertTrue(all(request['schema'] in (a.ATTEMPT, a.REVIEW) for request in backend.requests))
+        self.assertEqual(len(backend.requests), 5)
+        self.assertTrue(all(request['schema'] in (a.TEACHER_ESTIMATE, a.ATTEMPT, a.REVIEW) for request in backend.requests))
         self.assertEqual(result['statistics']['supplementary_rating_calls'], 0)
 
     def test_prediction_and_profile_remain_benchmark_compatible(self):
@@ -310,17 +401,17 @@ class AdaptiveTests(unittest.TestCase):
 
     def test_independent_obstacles_and_actual_assistance_survive(self):
         result, backend = self.run_mode('gap')
-        second = json.loads(backend.requests[2]['prompt'].rsplit('\n\n', 1)[1])
+        second = json.loads(backend.requests[3]['prompt'].rsplit('\n\n', 1)[1])
         self.assertTrue(second['assistance'])
         self.assertTrue(result['ledger']['r2_proof']['effective_assistance_ids'])
         self.assertEqual(result['rounds'][0]['student']['claims'][0]['assistance_ids'], [])
         self.assertNotIn('previous_steps', second)
-        self.assertNotIn('PRIVATE_REFERENCE', backend.requests[2]['prompt'])
+        self.assertNotIn('PRIVATE_REFERENCE', backend.requests[3]['prompt'])
 
     def test_each_step_has_exactly_one_merged_teacher_call(self):
         result, backend = self.run_mode('wrong')
-        self.assertEqual([request['role'] for request in backend.requests], ['student', 'teacher'] * 2)
-        self.assertEqual(result['statistics']['teacher_calls'], result['statistics']['rounds'])
+        self.assertEqual([request['role'] for request in backend.requests], ['teacher'] + ['student', 'teacher'] * 2)
+        self.assertEqual(result['statistics']['teacher_calls'], result['statistics']['rounds'] + 1)
 
     def test_missing_required_rating_allows_only_one_bounded_supplement(self):
         def absent(request, context, response):
@@ -328,7 +419,7 @@ class AdaptiveTests(unittest.TestCase):
                 response['provisional_rating'].update(ready=False, level=0, label='', reason='', profile=[])
             return response
         result, backend = self.run_mode('valid', absent)
-        self.assertEqual(result['statistics']['model_calls'], 3)
+        self.assertEqual(result['statistics']['model_calls'], 4)
         self.assertEqual(result['statistics']['supplementary_rating_calls'], 1)
         self.assertEqual(result['status'], 'complete')
         self.assertEqual(backend.requests[-1]['schema'], a.CORE_RATING)
@@ -339,7 +430,7 @@ class AdaptiveTests(unittest.TestCase):
                 response['provisional_rating']['ready'] = False
             return response
         result, _ = self.run_mode('valid', flag)
-        self.assertEqual(result['statistics']['model_calls'], 2)
+        self.assertEqual(result['statistics']['model_calls'], 3)
 
     def test_replay_reuses_frozen_outputs_and_detects_state_tampering(self):
         result, backend = self.run_mode('gap')
@@ -384,7 +475,7 @@ class AdaptiveTests(unittest.TestCase):
         self.assertEqual(result['solution_verdict'], 'verified')
 
     def test_total_budget_reserves_the_mandatory_teacher_even_after_retry(self):
-        self.config.update(attempts=2, max_total_calls=3)
+        self.config.update(attempts=2, max_total_calls=4)
         failed = False
         def fail_once(request, context, response):
             nonlocal failed
@@ -393,8 +484,8 @@ class AdaptiveTests(unittest.TestCase):
                 raise ValueError('Transient empty response')
             return response
         result, _ = self.run_mode('valid', fail_once)
-        self.assertEqual(result['statistics']['model_calls'], 3)
-        self.assertEqual(result['statistics']['teacher_calls'], 1)
+        self.assertEqual(result['statistics']['model_calls'], 4)
+        self.assertEqual(result['statistics']['teacher_calls'], 2)
 
     def test_performance_summary_includes_failures_and_adjudication_coverage(self):
         backend = Backend()
@@ -423,19 +514,21 @@ class AdaptiveTests(unittest.TestCase):
             return response
         result, _ = self.run_mode('stalled', strengthen)
         self.assertEqual(result['statistics']['hints'], 2)
-        self.assertEqual(result['statistics']['model_calls'], 6)
+        self.assertEqual(result['statistics']['model_calls'], 7)
         self.assertEqual(result['solution_verdict'], 'incomplete')
 
-    def test_missing_grade_with_no_supplement_budget_is_preserved_for_review(self):
-        self.config['max_total_calls'] = 2
+    def test_teacher_grade_is_published_when_student_cannot_supplement(self):
+        self.config['max_total_calls'] = 3
         def absent(request, context, response):
             if request['schema'] == a.ATTEMPT:
                 response['provisional_rating'].update(ready=False, level=0, label='', reason='', profile=[])
             return response
         result, _ = self.run_mode('valid', absent)
-        self.assertIsNone(result['assessment'])
-        self.assertEqual(result['statistics']['model_calls'], 2)
-        self.assertEqual(result['status'], 'needs_review')
+        self.assertEqual(result['assessment']['level'], 3)
+        self.assertEqual(result['statistics']['model_calls'], 3)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(result['consensus'], 'adjudicated')
+        self.assertIsNone(result['student_evaluation'])
 
     def test_optional_explanatory_fields_do_not_trigger_a_supplement(self):
         def concise(request, context, response):
@@ -443,17 +536,21 @@ class AdaptiveTests(unittest.TestCase):
                 response['provisional_rating'].update(cumulative_burden='', capability_limits='', uncertainties=[])
             return response
         result, _ = self.run_mode('valid', concise)
-        self.assertEqual(result['statistics']['model_calls'], 2)
+        self.assertEqual(result['statistics']['model_calls'], 3)
         self.assertEqual(result['status'], 'complete')
 
-    def test_invalid_evidence_is_flagged_without_regrading(self):
+    def test_invalid_later_evidence_falls_back_to_frozen_teacher_estimate(self):
         def bad_reference(request, context, response):
             if request['schema'] == a.ATTEMPT:
                 response['provisional_rating']['profile'][0]['evidence_claim_ids'] = ['unseen']
             return response
         result, _ = self.run_mode('valid', bad_reference)
-        self.assertEqual(result['statistics']['model_calls'], 2)
-        self.assertEqual(result['status'], 'needs_review')
+        self.assertEqual(result['statistics']['model_calls'], 3)
+        self.assertEqual(result['status'], 'complete')
+        self.assertEqual(result['consensus'], 'adjudicated')
+        self.assertEqual(result['assessment']['source'], 'teacher_initial_estimate')
+        self.assertEqual(result['rating_source_round'], 0)
+        self.assertTrue(result['rating_check']['issues'])
         self.assertEqual(result['student_evaluation']['level'], 3)
         self.assertEqual(result['statistics']['supplementary_rating_calls'], 0)
 
@@ -465,7 +562,7 @@ class AdaptiveTests(unittest.TestCase):
         result, _ = self.run_mode('valid', label)
         self.assertEqual(result['student_evaluation']['level'], 3)
         self.assertEqual(result['assessment']['label'], '黄档')
-        self.assertEqual(result['statistics']['model_calls'], 2)
+        self.assertEqual(result['statistics']['model_calls'], 3)
 
     def test_half_grade_is_frozen_and_drawn_in_two_equal_colors(self):
         def half(request, context, response):
