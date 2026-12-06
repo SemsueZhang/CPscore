@@ -7,7 +7,7 @@ from protocol import BASE, BOOL, DIMENSIONS, SHORT, SHORT_REQUIRED, array, diges
 from difficulty_scale import BANDS, LEVELS, level_label
 import supervision as s
 
-REVISION = 8
+REVISION = 9
 CORE_KEYS = ('level', 'label', 'reason', 'profile', 'cumulative_burden', 'capability_limits', 'uncertainties')
 CORE_RATING = obj({key: deepcopy(s.GRADE['properties'][key]) for key in CORE_KEYS})
 CORE_RATING['properties'].update(level={'type': 'number', 'enum': list(LEVELS)},
@@ -225,6 +225,15 @@ def transition(student, teacher, ledger, assistance, rounds, number, can_continu
         'stalled_rounds': stalled, 'repeated_hint_blocked': repeated_hint, 'notes': notes}
 
 
+ANCHOR_GUIDANCE = '''Use difficulty_anchors only as grading comparisons. Ignore an anchor
+if you recognize the target as that problem or a direct variant. Compare the target's easiest
+supported route with a nearby anchor, and explain the concrete difference in discovery, reasoning,
+or implementation in the rating rationale. Account for clues already present in the statement
+and samples. A short proof that justifies an obvious move is part of the same observation.
+Judge the reasoning burden from what the contestant must establish. Treat the anchor cases as
+grading evidence only, and keep target hints within the established feedback rules.'''
+
+
 STUDENT = s.INSTRUCTIONS['student'] + '''
 Also maintain provisional_rating from the observed trajectory. Use the existing K/T/R/C six-band
 scores and CPscore color rubric. Give an adjacent half grade only when the stated contestant
@@ -247,7 +256,8 @@ Stop once verified or when exploration has little value. You need not use all ro
 Student_view is exactly what Student received. Your private problem contains editorial and code
 which Student has NEVER seen. Do not flag the absence of those private materials as a Student error.
 Discuss K/T/R/C and the CPscore color level using the observed trajectory and unchanged rubric.
-For a half grade, check both defensible contestant backgrounds and the boundary evidence.
+Check the neighboring anchor before accepting Student's level. For a half grade, check both
+defensible contestant backgrounds and the boundary evidence.
 Return rating_response with your complete proposal and a brief evidence-based rationale. Use accept
 only when your level AND every axis score equal Student's proposal. Otherwise use propose and explain
 the disagreement. If rating fields are unavailable, use unavailable. Agreement requires both parties.
@@ -273,5 +283,5 @@ rating using the frozen evidence. Matching Teacher's level and every axis explic
 proposal. Otherwise explain your disagreement. Do no new solving or retrospective essay. Preserve
 initial failures, corrections, actual hints and their limits. No score formula.'''
     anchors = '\n'.join(f"{band['level']} {band['symbol']}档 · {band['anchor']}" for band in BANDS.values())
-    return (BASE + '\n' + instructions + '\n' + rubric + '\n\n' + anchors
+    return (BASE + '\n' + instructions + '\n' + ANCHOR_GUIDANCE + '\n' + rubric + '\n\n' + anchors
             + '\n\n' + json.dumps(context, ensure_ascii=False, indent=2))

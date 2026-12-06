@@ -1,6 +1,6 @@
 # CPscore 色阶难度
 
-根据题面与完整正确解法估计未见过本题的个人选手独立完成的负担。分别核对知识、发现、推导和实现，允许已验证的全分另解。Teacher 与 Student 根据实际探索记录确定整档或由两个相邻颜色构成的半档，例如绿/青 4.5。
+根据题面与完整正确解法估计未见过本题的个人选手独立完成的负担。分别核对知识、发现、推导和实现，允许已验证的全分另解。Teacher 与 Student 根据实际探索记录及邻近锚题确定整档或由两个相邻颜色构成的半档，例如绿/青 4.5。[十色锚题与全分路线](../skills/cp-difficulty/references/difficulty-anchors.json)
 
 ```bash
 python3 skills/cp-difficulty/scripts/teacher_student.py --input problem.json --out run/problem

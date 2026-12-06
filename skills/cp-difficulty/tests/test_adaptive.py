@@ -93,6 +93,33 @@ class AdaptiveTests(unittest.TestCase):
         self.assertEqual(result['prediction_owner'], 'teacher_student_consensus')
         self.assertEqual(result['consensus'], 'agreed')
 
+    def test_opening_and_teacher_use_the_same_frozen_ten_color_anchors(self):
+        _, backend = self.run_mode()
+        contexts = [json.loads(r['prompt'].rsplit('\n\n', 1)[1]) for r in backend.requests]
+        anchors = contexts[0]['difficulty_anchors']
+        self.assertEqual([anchor['level'] for anchor in anchors], list(range(1, 11)))
+        self.assertEqual(anchors, contexts[1]['student_view']['difficulty_anchors'])
+        self.assertTrue(all(anchor['task'] and anchor['solution'] and anchor['burden'] for anchor in anchors))
+
+        frozen = self.root / 'case/frozen/references/difficulty-anchors.json'
+        cases = read_json(frozen)
+        cases[0]['burden'] = 'Modified after the run.'
+        save(frozen, cases)
+        with self.assertRaisesRegex(ValueError, 'Frozen adaptive source changed'):
+            audit_case(self.root / 'case')
+
+    def test_a_known_anchor_is_omitted_by_id_or_statement_title(self):
+        for field, value in [('id', 'ABC174_B'), ('statement_md', '# Distance\n\nSample body.')]:
+            with self.subTest(field=field):
+                item = problem()
+                item[field] = value
+                backend = Backend()
+                run_case(item, self.root / field, self.config, backend)
+                student = json.loads(backend.requests[0]['prompt'].rsplit('\n\n', 1)[1])
+                self.assertEqual([anchor['level'] for anchor in student['difficulty_anchors']],
+                                 list(range(2, 11)))
+                audit_case(self.root / field)
+
     def test_teacher_counterproposal_is_discussed_before_final_scoring(self):
         def discuss(request, context, response):
             if request['schema'] == a.REVIEW and context['student_view']['round'] == 1:
@@ -161,6 +188,7 @@ class AdaptiveTests(unittest.TestCase):
             if request['schema'] == a.ATTEMPT:
                 response['provisional_rating'].update(ready=False, level=0, label='', reason='', profile=[])
             if request['schema'] == a.CORE_RATING:
+                self.assertEqual([anchor['level'] for anchor in context['difficulty_anchors']], list(range(1, 11)))
                 response.update(level=5, label='提高')
             return response
         result, _ = self.run_mode('valid', disagree)

@@ -17,7 +17,7 @@ from model_backend import CodexBackend, Journal, read_json, run_lock, save, usag
 from protocol import (ANSWERS, FINAL, PLAN, PROGRESS, QUESTIONS, REFLECTION, REVIEW,
                       VERSION, digest, prompt, student_material, validate, validate_final,
                       validate_item, validate_plan, validate_review)
-from difficulty_scale import SCALE_ID, level_svg
+from difficulty_scale import BANDS, SCALE_ID, level_label, level_svg
 from protocol import (COLOR_VERSION, LEGACY_VERSION, LAZY_VERSION, PREPARE, LAZY_PROGRESS, LOCAL_ACTION, LAZY_FINAL,
                       lazy_prompt, normalize_progress, validate_prepare, validate_local_action, validate_lazy_final)
 
@@ -28,6 +28,7 @@ import adaptive
 
 SKILL = Path(__file__).resolve().parents[1]
 DIALOGUE_POLICY_REVISION = adaptive.REVISION
+ANCHOR_FILE = Path("references/difficulty-anchors.json")
 
 
 def legacy_default_config():
@@ -117,7 +118,7 @@ def student_settings(config, index):
 def source_files():
     return sorted((SKILL / "scripts").glob("*.py")) + [
         SKILL / "SKILL.md", SKILL / "references/rubric.md", SKILL / "references/expert-rules.json",
-        SKILL / "references/difficulty-scale.json"]
+        SKILL / "references/difficulty-scale.json", SKILL / ANCHOR_FILE]
 
 
 def source_hashes():
@@ -456,7 +457,14 @@ def audit_v3_case(run):
 
 def audit_case(run):
     run = Path(run)
-    version = read_json(run / "result.json").get("version")
+    result = read_json(run / "result.json")
+    version = result.get("version")
+    revision = result.get("dialogue_policy_revision", 1)
+    if (version == COLOR_VERSION and revision == 8) or (version == VERSION and revision in (6, 7)):
+        reader = run / "frozen/scripts/benchmark.py"
+        completed = subprocess.run([sys.executable, str(reader), "audit", "--case", str(run)],
+                                   capture_output=True, text=True, check=True)
+        return json.loads(completed.stdout)
     if version == LEGACY_VERSION:
         return audit_v3_case(run)
     if version == LAZY_VERSION:
@@ -464,12 +472,7 @@ def audit_case(run):
     if version == COLOR_VERSION:
         return audit_adaptive_case(run)
     if version == VERSION:
-        if read_json(run / "result.json").get("dialogue_policy_revision") in (6, 7):
-            reader = run / "frozen/scripts/benchmark.py"
-            completed = subprocess.run([sys.executable, str(reader), "audit", "--case", str(run)],
-                                       capture_output=True, text=True, check=True)
-            return json.loads(completed.stdout)
-        if read_json(run / "result.json").get("dialogue_policy_revision", 1) >= supervision.REVISION:
+        if revision >= supervision.REVISION:
             return audit_supervised_case(run)
         return audit_dialogue_case(run)
     raise ValueError("Unsupported run version; use its frozen reader")
@@ -1583,6 +1586,25 @@ def audit_supervised_case(run):
         "hints": statistics["hints"], "solution_verdict": result["solution_verdict"]}
 
 
+def difficulty_anchors(item, run):
+    cases = read_json(run / "frozen" / ANCHOR_FILE)
+    if [case["level"] for case in cases] != list(BANDS):
+        raise ValueError("Difficulty anchors must cover each whole color once, in scale order")
+
+    def identity(value):
+        return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", value).casefold())
+
+    title = next((line.strip().lstrip("#").strip() for line in item["statement_md"].splitlines()
+                  if line.strip()), "")
+    target = {identity(item["id"]), identity(title)}
+    return [
+        {"level": case["level"], "label": level_label(case["level"]),
+         **{key: case[key] for key in ("name", "task", "solution", "burden")}}
+        for case in cases
+        if target.isdisjoint(identity(name) for name in [case["name"], *case["aliases"]])
+    ]
+
+
 def adaptive_student_context(item, rounds, ledger, assistance, coding, config, number, run):
     first = rounds[0]["student"] if rounds else None
     return {"problem": student_material(item), "round": number, "exploration_limit": config["max_rounds"],
@@ -1592,7 +1614,8 @@ def adaptive_student_context(item, rounds, ledger, assistance, coding, config, n
         "initial_obstacles": first["unresolved_obstacles"] if first else [],
         "independent_attempts": first["attempted_approaches"] if first else [],
         "assistance": assistance, "latest_feedback": rounds[-1]["public_feedback"] if rounds else {},
-        "coding_metrics": coding["public"], "confirmed_experience": confirmed_experience(run)}
+        "coding_metrics": coding["public"], "confirmed_experience": confirmed_experience(run),
+        "difficulty_anchors": difficulty_anchors(item, run)}
 
 
 def adaptive_teacher_context(item, student_view, student, ledger, rounds, can_continue, config, assistance):
@@ -1624,11 +1647,11 @@ def adaptive_can_start(config, student_used, teacher_used):
             and student_used + teacher_used + 2 <= adaptive.total_call_limit(config))
 
 
-def adaptive_grade_context(item, rounds, ledger, assistance, coding):
+def adaptive_grade_context(item, rounds, ledger, assistance, coding, run):
     return {"problem": student_material(item), "ledger": adaptive.compact_ledger(ledger),
         "initial_obstacles": rounds[0]["student"]["unresolved_obstacles"], "assistance": assistance,
         "latest_feedback": rounds[-1]["public_feedback"], "coding_metrics": coding["public"],
-        "solving_ended": True}
+        "solving_ended": True, "difficulty_anchors": difficulty_anchors(item, run)}
 
 
 def adaptive_assessment(rounds, ledger, assistance, coding, supplement=None):
@@ -1746,7 +1769,7 @@ def solve_adaptive(item, run, config, journal, manifest):
             and adaptive_assessment(rounds, ledger, assistance, coding)[1] is not None):
         used = usage_summary(run)["model_calls"]
         if (run / "calls/student-rating-supplement/request.json").exists() or used < adaptive.total_call_limit(config):
-            context = adaptive_grade_context(item, rounds, ledger, assistance, coding)
+            context = adaptive_grade_context(item, rounds, ledger, assistance, coding, run)
             supplement = journal.call("student-rating-supplement", "student", adaptive.prompt("supplement", context, rubric),
                 adaptive.CORE_RATING, lambda value: adaptive.core_rating(value, ledger, coding["public"]), attempts_override=1)
     result = adaptive_case_result(item, config, rounds, ledger, assistance, coding, supplement,
@@ -1889,7 +1912,7 @@ def audit_adaptive_case(run):
     if supplement is not None:
         if adaptive_assessment(rounds, ledger, assistance, coding)[0] is not None:
             raise ValueError("Unnecessary supplementary rating call")
-        context = adaptive_grade_context(item, rounds, ledger, assistance, coding)
+        context = adaptive_grade_context(item, rounds, ledger, assistance, coding, run)
         adaptive.core_rating(supplement, ledger, coding["public"])
         expect("student-rating-supplement", "student", supplement, "supplement", context, adaptive.CORE_RATING, config["student"], 1)
     if set(path.name for path in (run / "calls").iterdir()) != phases or len(set(sessions)) != len(sessions):

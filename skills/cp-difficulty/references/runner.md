@@ -1,6 +1,6 @@
 # 运行接口
 
-需要Python 3.8+标准库和已登录的Codex CLI。单题使用 teacher_student.py，批量评审与审计使用 benchmark.py。协议版本为 `cpscore-difficulty-color-v1-dialogue`，策略修订 8。清单冻结色阶与脚本，旧版运行使用各自的冻结脚本。
+需要Python 3.8+标准库和已登录的Codex CLI。单题使用 teacher_student.py，批量评审与审计使用 benchmark.py。协议版本为 `cpscore-difficulty-color-v1-dialogue`，策略修订 9。清单冻结色阶、公开锚题与脚本，旧版运行使用各自的冻结脚本。
 
 ```sh
 python3 scripts/teacher_student.py --input problem.json --config config.json --out run/problem
@@ -29,6 +29,8 @@ python3 -m unittest discover -s tests -v
 ```
 
 environment、std和template_regions可省略。结构化标签、来源题号及历史预测字段会被拒绝，自由文本中的线索需在准备材料时移除。
+
+Student 的探索、评分讨论与补充评分均收到冻结的锚题摘要，Teacher 可从 Student 上下文核对。同名题或题号命中锚题别名时，程序省略该锚题。构造测试集时需另行排除已匿名化的同题或直接变体。
 
 模板范围按原始源码1起始物理行标注，须按顺序、不重叠且处于源码内。词法计数忽略空行与纯注释行，保留字符串、字符和raw string内的注释符号。只扣除明确标注的模板范围，普通template声明列为未确认候选。Student只收到数值统计，源码、模板标签与完整题解由Teacher读取。
 
