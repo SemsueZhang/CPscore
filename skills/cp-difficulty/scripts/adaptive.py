@@ -7,7 +7,7 @@ from protocol import BASE, BOOL, DIMENSIONS, SHORT, SHORT_REQUIRED, array, diges
 from difficulty_scale import BANDS, LEVELS, level_label
 import supervision as s
 
-REVISION = 10
+REVISION = 11
 CORE_KEYS = ('level', 'label', 'reason', 'profile', 'cumulative_burden', 'capability_limits', 'uncertainties')
 CORE_RATING = obj({key: deepcopy(s.GRADE['properties'][key]) for key in CORE_KEYS})
 CORE_RATING['properties'].update(level={'type': 'number', 'enum': list(LEVELS)},
@@ -142,8 +142,11 @@ def validate_route(route, reference_ids):
     if route['basis'] == 'reference':
         if reference_id not in reference_ids:
             raise ValueError('Teacher must identify a supplied reference method')
+    elif route['basis'] == 'student':
+        if reference_id and reference_id not in reference_ids:
+            raise ValueError('Teacher route comparison names an unknown reference method')
     elif reference_id:
-        raise ValueError('Only a reference-based rating can name a reference method')
+        raise ValueError('An insufficient route must leave reference_id empty')
 
 
 def validate_estimate(estimate, reference_ids, coding):
@@ -308,6 +311,8 @@ Compare the Student route with the supplied references and your independent esti
 initial_teacher_estimate. In route_review identify the simplest supported full-score route and
 why its burden differs from the Student route, if it does. Use basis reference with the actual
 method_id when a reference is simpler. Avoid giving that reference extra credit as a Student discovery.
+Use basis student when the rating relies on the Student candidate. Leave reference_id empty
+unless naming a supplied method for comparison. Use an empty reference_id with basis insufficient.
 Check the adjacent anchor before accepting a level and explain any change from your initial
 estimate. For a half grade check both backgrounds.
 

@@ -462,7 +462,7 @@ def audit_case(run):
     result = read_json(run / "result.json")
     version = result.get("version")
     revision = result.get("dialogue_policy_revision", 1)
-    if (version == COLOR_VERSION and revision in (8, 9)) or (version == VERSION and revision in (6, 7)):
+    if (version == COLOR_VERSION and revision in (8, 9, 10)) or (version == VERSION and revision in (6, 7)):
         reader = run / "frozen/scripts/benchmark.py"
         completed = subprocess.run([sys.executable, str(reader), "audit", "--case", str(run)],
                                    capture_output=True, text=True, check=True)

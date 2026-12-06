@@ -145,6 +145,17 @@ class AdaptiveTests(unittest.TestCase):
         record = read_json(self.root / 'case/calls/teacher-initial-rating/attempt-1/record.json')
         self.assertIn('supplied reference method', record['error'])
 
+    def test_student_route_can_name_its_comparison_reference(self):
+        def compare(request, context, response):
+            if request['schema'] == a.REVIEW:
+                response['route_review']['reference_id'] = 'm'
+            return response
+        result, _ = self.run_mode(mutate=compare)
+        self.assertEqual(result['consensus'], 'agreed')
+        self.assertEqual(result['rating_route']['basis'], 'student')
+        self.assertEqual(result['rating_route']['reference_id'], 'm')
+        self.assertEqual(audit_case(self.root / 'case')['status'], 'pass')
+
     def test_teacher_redirect_reopens_a_verified_route_then_agrees_on_simpler_route(self):
         def redirect(request, context, response):
             if request['schema'] == a.REVIEW and context['student_view']['round'] == 1:

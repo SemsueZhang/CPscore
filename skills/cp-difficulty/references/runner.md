@@ -1,6 +1,6 @@
 # 运行接口
 
-需要Python 3.8+标准库和已登录的Codex CLI。单题使用 teacher_student.py，批量评审与审计使用 benchmark.py。协议版本为 `cpscore-difficulty-color-v1-dialogue`，策略修订 10。清单冻结色阶、公开锚题与脚本，旧版运行使用各自的冻结脚本。
+需要Python 3.8+标准库和已登录的Codex CLI。单题使用 teacher_student.py，批量评审与审计使用 benchmark.py。协议版本为 `cpscore-difficulty-color-v1-dialogue`，策略修订 11。清单冻结色阶、公开锚题与脚本，旧版运行使用各自的冻结脚本。
 
 ```sh
 python3 scripts/teacher_student.py --input problem.json --config config.json --out run/problem
@@ -83,6 +83,8 @@ Teacher候选检查包含完整性、正确性、时间、空间四项及针对�
 ## 最终评分与文件
 
 Student每轮给出精简的provisional_rating，包含 CPscore 整档或半档、K/T/R/C 及已有经历依据。Teacher 在合并检查中核查事实，通过 route_review 记录采用的标准路线或 Student 候选及比较理由，评分提议保存在 rating_response。立场为 accept、propose 或 unavailable。accept须与Student主档和全部四维相同，程序逐项核验。独立失败、首轮障碍、纠错和提示来源由调度器保存，后续理解不能覆盖早先记录。
+
+route_review.basis 为 reference 时须填写所采用的参考解 method_id。为 student 时允许填写用于比较的已提供参考解 ID，评级仍依据 Student 候选核查。为 insufficient 时 reference_id 留空。
 
 程序优先用双方明确确认的提议作为最终评级。Student 可恢复更早的完整暂定评级。除有效 redirect 外，解法验证后进入 rating_only，保留原候选及其核查。讨论占用当前预算，讨论结束仍有分歧时，以最近一份有依据的 Teacher 评分作最终裁定，无有效后续评分时沿用冻结预估。
 
