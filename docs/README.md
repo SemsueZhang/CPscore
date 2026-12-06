@@ -9,7 +9,7 @@
 | std 实现、资源与表达 | [cp-solution-review](cp-solution-review.md) |
 | 原测试集、判定器与错解漏检 | [cp-data-review](cp-data-review.md) |
 | 考点原创性与设计质量 | [cp-quality-review](cp-quality-review.md) |
-| 洛谷八档难度 | [cp-difficulty-luogu](cp-difficulty-luogu.md) |
+| CPscore 色阶难度 | [cp-difficulty](cp-difficulty.md) |
 | 整套赛题组合与体验 | [cp-contest-review](cp-contest-review.md) |
 | 多维选手画像、路线与表现差异 | [cp-performance-predict](cp-performance-predict.md) |
 

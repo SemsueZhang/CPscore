@@ -13,7 +13,7 @@ CPScore 是一套供强推理 LLM 调用的算法竞赛审题 Skills，覆盖题
 | [cp-solution-review](docs/cp-solution-review.md) | 对照题解审核 std 的正确性、资源开销与实现表达。 |
 | [cp-data-review](docs/cp-data-review.md) | 证实错解并核实原集漏检，评价实际计分影响。 |
 | [cp-quality-review](docs/cp-quality-review.md) | 依据人类题解检索先例，评价考点原创性与设计质量。 |
-| [cp-difficulty-luogu](docs/cp-difficulty-luogu.md) | 根据题面和完整正确解法，预测洛谷原生 1～8 档难度。 |
+| [cp-difficulty](docs/cp-difficulty.md) | 用独立探索与师生核查评定 CPscore 整档和相邻双色半档。 |
 | [cp-contest-review](docs/cp-contest-review.md) | 赛前分析整套题的区分度、做题体验与组合质量。 |
 | [cp-performance-predict](docs/cp-performance-predict.md) | 通过多维画像比较完整解法路线，提炼能力瓶颈与表现差异。 |
 

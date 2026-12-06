@@ -1,0 +1,85 @@
+{
+  "id": "cpscore-color-v1",
+  "bands": [
+    {
+      "level": 1,
+      "color": "red",
+      "symbol": "红",
+      "hex": "#df454d",
+      "name": "直接实现",
+      "anchor": "把题面规则直接翻成代码，使用基础语法与简单状态。"
+    },
+    {
+      "level": 2,
+      "color": "orange",
+      "symbol": "橙",
+      "hex": "#ed7b2b",
+      "name": "基础方法",
+      "anchor": "直接使用常见基础方法，一步小观察即可衔接。"
+    },
+    {
+      "level": 3,
+      "color": "yellow",
+      "symbol": "黄",
+      "hex": "#d49b06",
+      "name": "初步建模",
+      "anchor": "需要一次基础转化，或把少量常用方法组合起来。"
+    },
+    {
+      "level": 4,
+      "color": "green",
+      "symbol": "绿",
+      "hex": "#27a269",
+      "name": "灵活应用",
+      "anchor": "在熟悉模型中设计有效状态或不变量，完整解法的推导与实现可控。"
+    },
+    {
+      "level": 5,
+      "color": "cyan",
+      "symbol": "青",
+      "hex": "#08a8bd",
+      "name": "实质转化",
+      "anchor": "需要发现非直接的结构并建立完整算法，或完成有持续负担的推导与实现。"
+    },
+    {
+      "level": 6,
+      "color": "blue",
+      "symbol": "蓝",
+      "hex": "#3b6de0",
+      "name": "多步推导",
+      "anchor": "需要较长的相关推导、多个重要构件的组合或难度较高的维护。"
+    },
+    {
+      "level": 7,
+      "color": "purple",
+      "symbol": "紫",
+      "hex": "#885bd1",
+      "name": "深层结构",
+      "anchor": "需要深层结构发现、创造性建模、困难证明或高级算法的灵活组合。"
+    },
+    {
+      "level": 8,
+      "color": "black",
+      "symbol": "黑",
+      "hex": "#242830",
+      "name": "高难综合",
+      "anchor": "需要非常深的发现、困难的持续推导，或高复杂度的必要实现。"
+    },
+    {
+      "level": 9,
+      "color": "silver",
+      "symbol": "银",
+      "hex": "#aab3bf",
+      "name": "额外突破",
+      "anchor": "已有高难核心以外还需要独立的高难突破，各步骤的组合负担很重。"
+    },
+    {
+      "level": 10,
+      "color": "gold",
+      "symbol": "金",
+      "hex": "#bd8b1e",
+      "name": "极难解题",
+      "anchor": "通常包含多项独立高难突破，或单个极深的结构与论证。"
+    }
+  ]
+}

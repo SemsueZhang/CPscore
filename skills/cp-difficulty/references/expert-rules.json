@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill_version": "cpscore-difficulty-luogu-v2.3.0",
+  "skill_version": "cpscore-difficulty-color-v1-dialogue",
   "rules": [
     {
       "id": "reasoning-beyond-insight",

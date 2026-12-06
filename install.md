@@ -4,6 +4,8 @@ CPScore 遵循[Agent Skills 规范](https://agentskills.io/specification)。各�
 
 先下载仓库 ZIP，或执行 `git clone https://github.com/SemsueZhang/CPscore.git`，再进入 CPscore 目录。
 
+从旧版升级题目难度技能时，把旧的 `cp-difficulty-luogu` 安装目录移出宿主技能搜索路径，然后安装 `cp-difficulty` 整个目录。
+
 ## 选择安装位置
 
 以下为本地宿主的默认位置：
