@@ -10,11 +10,13 @@ from typing import Union
 
 ScoreInput = Union[int, float, Decimal, str]
 
+PASS_SCORE = 75
+EXCELLENT_SCORE = 90
 SHORTFALL_SLOPE = Fraction(2)
-BONUS_SLOPE = Fraction(3, 2)
 LOW_SCORE_SHIFT = Fraction(5, 7)
 # Keep the transformed average of (5, 5, 0) equal to the transform of 1.
-SHORTFALL_CURVATURE = Fraction(20, 133) * (1 + BONUS_SLOPE + 5 * SHORTFALL_SLOPE)
+SHORTFALL_CURVATURE = Fraction(250, 133)
+MAX_BONUS = Fraction(5, 4)
 
 
 def parse_factor(value: ScoreInput) -> Fraction:
@@ -37,9 +39,9 @@ def transform(score: Fraction) -> Fraction:
         return 4 - SHORTFALL_SLOPE * shortfall - (
             SHORTFALL_CURVATURE * shortfall**2 / (score + LOW_SCORE_SHIFT)
         )
-    if score > Fraction(9, 2):
-        return Fraction(9, 2) + BONUS_SLOPE * (score - Fraction(9, 2))
-    return score
+    surplus = score - 4
+    # At 4.8 the normalized bonus is exactly 1/2. At 5 it is 1.
+    return 4 + MAX_BONUS * surplus**3 * (113 + 15 * surplus) / 128
 
 
 def stronger_transform(score: Fraction) -> Fraction:
@@ -51,6 +53,7 @@ def stronger_transform(score: Fraction) -> Fraction:
 ROUNDING_BOUNDARIES = tuple(Fraction(2 * points - 1, 40) for points in range(1, 101))
 ROUNDING_THRESHOLDS = tuple(map(transform, ROUNDING_BOUNDARIES))
 STRONGER_ROUNDING_THRESHOLDS = tuple(map(stronger_transform, ROUNDING_BOUNDARIES))
+CAP_AT_FOUR = Decimal(bisect_right(ROUNDING_THRESHOLDS, (4 + 2 * transform(Fraction(5))) / 3))
 
 
 def quality_score(n: ScoreInput, s: ScoreInput, c: ScoreInput) -> int:
@@ -69,11 +72,10 @@ def quality_score(n: ScoreInput, s: ScoreInput, c: ScoreInput) -> int:
     with localcontext() as context:
         context.prec = 40
         exponent = (Decimal(shortfall.numerator) / shortfall.denominator).sqrt()
-        # Join the uncapped (4, 5, 5) score there and reach 70 at (3, 5, 5).
-        cap_at_four = Decimal(850) / 9
-        cap = cap_at_four * (Decimal(70) / cap_at_four) ** exponent
+        cap = CAP_AT_FOUR * (Decimal(60) / CAP_AT_FOUR) ** exponent
         rounded_cap = int(cap.to_integral_value(rounding=ROUND_HALF_UP))
-    return min(score, rounded_cap)
+    # Equal factors still score 20x, even where the calibrated cap dips below it.
+    return min(score, max(rounded_cap, int(20 * min(factors))))
 
 
 if __name__ == "__main__":
