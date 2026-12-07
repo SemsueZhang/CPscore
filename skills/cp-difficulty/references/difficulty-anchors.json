@@ -1,0 +1,142 @@
+[
+  {
+    "level": 1,
+    "name": "Distance",
+    "aliases": [
+      "abc174_b",
+      "AtCoder ABC174 B",
+      "B - Distance"
+    ],
+    "statement_url": "https://atcoder.jp/contests/abc174/tasks/abc174_b?lang=en",
+    "editorial_url": "https://img.atcoder.jp/abc174/editorial.pdf#page=3",
+    "task": "给出平面上的点和半径，数出距原点不超过该半径的点。",
+    "solution": "逐点比较坐标平方和与半径平方，累加满足条件的点。",
+    "burden": "输入已逐点给出判定对象，比较和计数直接对应题意。平方比较和整数位宽属于基本实现。"
+  },
+  {
+    "level": 2,
+    "name": "Kagami Mochi",
+    "aliases": [
+      "abc085_b",
+      "AtCoder ABC085 B",
+      "B - Kagami Mochi"
+    ],
+    "statement_url": "https://atcoder.jp/contests/abc085/tasks/abc085_b?lang=en",
+    "editorial_url": "https://atcoder.jp/contests/abc085/editorial",
+    "task": "从给定直径的年糕中任意选取一批，按直径严格递减堆叠，最大化层数。",
+    "solution": "每个直径最多用一次，各取一个后按直径排序都能堆上。用标记或集合数不同直径。",
+    "burden": "只需一次从堆叠规则到去重的观察。简短的必要性和可行性证明属于同一步观察。"
+  },
+  {
+    "level": 3,
+    "name": "Enough Array",
+    "aliases": [
+      "abc130_d",
+      "AtCoder ABC130 D",
+      "D - Enough Array"
+    ],
+    "statement_url": "https://atcoder.jp/contests/abc130/tasks/abc130_d?lang=en",
+    "editorial_url": "https://atcoder.jp/contests/abc130/editorial",
+    "task": "给定正整数序列，统计元素和至少达到阈值的连续区间。",
+    "solution": "每个左端点只需找最早达标的右端点，后续右端点都合法。正数保证该边界单调，可双指针扫描。",
+    "burden": "需要把数所有区间转成数单调边界，并用同一性质排除二次枚举。窗口实现是常规应用。"
+  },
+  {
+    "level": 4,
+    "name": "Range Set Query",
+    "aliases": [
+      "abc174_f",
+      "AtCoder ABC174 F",
+      "F - Range Set Query"
+    ],
+    "statement_url": "https://atcoder.jp/contests/abc174/tasks/abc174_f?lang=en",
+    "editorial_url": "https://img.atcoder.jp/abc174/editorial.pdf#page=14",
+    "task": "在静态颜色序列上回答许多区间询问，每个询问统计不同颜色数。",
+    "solution": "按询问右端点扫描，只标记每种颜色在当前前缀中的最后一次出现。树状数组撤旧标新，查询区间标记数。",
+    "burden": "要发现把多重出现压成随右端点变化的单个代表。确定不变量后，离线调度及更新查询都较短。"
+  },
+  {
+    "level": 5,
+    "name": "Simplified Reversi",
+    "aliases": [
+      "abc179_f",
+      "AtCoder ABC179 F",
+      "F - Simplified Reversi"
+    ],
+    "statement_url": "https://atcoder.jp/contests/abc179/tasks/abc179_f?lang=en",
+    "editorial_url": "https://atcoder.jp/contests/abc179/editorial/135?lang=en",
+    "task": "棋盘上的每次操作从一条边向内翻棋，遇到第一枚白棋停止，求最后黑棋数。",
+    "solution": "把相互影响的横纵操作压缩成收缩的活跃矩形。记录脱离矩形的行列的停止位置，每行列至多更新一次。",
+    "burden": "要从局部翻转推出全局边界和脱离后的固定贡献，两种操作共享这个不变量。简单数组实现依赖这一步结构转化。"
+  },
+  {
+    "level": 6,
+    "name": "Elevators",
+    "aliases": [
+      "abc254_g",
+      "AtCoder ABC254 G",
+      "G - Elevators"
+    ],
+    "statement_url": "https://atcoder.jp/contests/abc254/tasks/abc254_g?lang=en",
+    "editorial_url": "https://atcoder.jp/contests/abc254/editorial/4077?lang=en",
+    "task": "在多栋建筑间，可搭电梯在指定区间内换楼层，或在同层换楼，回答多次最少移动费用询问。",
+    "solution": "化为单调楼层移动与最少换楼次数。合并楼内区间、收紧起终点，再对最远可达楼层的贪心转移做离散化和倍增。",
+    "burden": "单调路线、换楼计数、起终点归属和多询问加速相互依赖，须把几个熟悉构件接成完整算法。"
+  },
+  {
+    "level": 7,
+    "name": "Mechanical Doll",
+    "aliases": [
+      "ioi2018doll",
+      "ioi18p4",
+      "IOI 2018 Mechanical Doll"
+    ],
+    "statement_url": "https://ioi2018.jp/tasks/contest2/day2-doll.pdf",
+    "editorial_url": "https://ioinformatics.org/files/booklet-ioi2018.pdf#page=35",
+    "task": "在严格的开关数限制内接线，使交替出口的开关驱动机械球依次访问指定触发器，再回到初态。",
+    "solution": "让触发器共享一棵开关树，按位反转次序接叶子。把空余叶子的出口接回树根并剪掉无用子树，保留整周期复位。",
+    "burden": "须从局部交替状态构造全局访问次序，同时证明路径和复位正确，并用共享与剪枝满足器件预算。"
+  },
+  {
+    "level": 8,
+    "name": "Rectangles",
+    "aliases": [
+      "ioi2019rect",
+      "ioi19p3",
+      "IOI 2019 Rectangles"
+    ],
+    "statement_url": "https://ioi.te.lv/locations/ioi19/contest/day1/Rect/rect.pdf",
+    "editorial_url": "https://ioi.te.lv/locations/ioi19/contest/day1/Rect/review.pdf",
+    "task": "在高度网格中数矩形，要求内部每一格比它所在行和列的四个相邻外框位置都低。",
+    "solution": "把逐格约束转成可行外框端点对，用单调栈枚举并延伸候选边。以角为公共索引匹配宽高，用树状数组批量计数。",
+    "burden": "既要证明候选边的完备性和总规模，又要把四边的兼容条件转成高效匹配，整条几何计数链上有多次非直接推导。"
+  },
+  {
+    "level": 9,
+    "name": "Seats",
+    "aliases": [
+      "ioi2018seats",
+      "ioi18p2",
+      "IOI 2018 Seats"
+    ],
+    "statement_url": "https://ioi2018.jp/tasks/contest1/day1-seats.pdf",
+    "editorial_url": "https://ioinformatics.org/files/booklet-ioi2018.pdf#page=31",
+    "task": "网格填入互异编号，交换任意两个座位后，统计哪些编号前缀恰好组成一个实心矩形。",
+    "solution": "证明有一个或三个前缀内格子的 2×2 邻域共有四个当且仅当前缀是矩形。把局部计数拆为编号阈值贡献，用线段树维护最小前缀值和个数。",
+    "burden": "矩形的局部等价刻画是第一个难点。还须独立发现怎样把交换限制为常数个邻域修改，并在线维护所有编号前缀。"
+  },
+  {
+    "level": 10,
+    "name": "Message",
+    "aliases": [
+      "ioi2024message",
+      "ioi24p2",
+      "IOI 2024 Message"
+    ],
+    "statement_url": "https://ioinformatics.org/files/ioi2024problem2.pdf",
+    "editorial_url": "https://ioi.te.lv/locations/ioi24/contest/day1/message/message_editorial.pdf",
+    "task": "每包 31 位，其中固定 15 个位置可被任意改写，只有发送端知道位置。满分要求用至多 66 包无误传送最多 1024 位的变长消息。",
+    "solution": "在可靠位置编码循环后继间距，接收端找长度为 16 的唯一真环。用以 1 结尾的变长编码表示间距，所有间距编码总长 31 位，剩余 1025 位恰好容纳消息及长度信息。",
+    "burden": "先要用超过半数的真环识别可靠位置，再构造恰好满足最坏通信预算的编码，把可靠位置说明和有效载荷压入同批包。"
+  }
+]

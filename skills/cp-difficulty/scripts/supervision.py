@@ -131,7 +131,7 @@ def pending_ledger(ledger, student, number):
     return result
 
 
-def apply_review(value, student, ledger, number, hint_allowed):
+def apply_review(value, student, ledger, number, hint_allowed, *, allow_verified_hint=False):
     validate(value, REVIEW)
     result = pending_ledger(ledger, student, number)
     checks = {row['claim_id']: row for row in value['claim_checks']}
@@ -219,7 +219,8 @@ def apply_review(value, student, ledger, number, hint_allowed):
             raise ValueError('Step status contradicts the per-claim checks')
     hint = value['hint']
     if hint['message']:
-        if not hint_allowed or verification['status'] == 'verified' or not hint['strength']:
+        if (not hint_allowed or not hint['strength']
+                or verification['status'] == 'verified' and not allow_verified_hint):
             raise ValueError('Hint requires remaining exploration, disclosure and budget')
         assistance.append({'id': f'H{number}', 'kind': 'hint', 'round': number,
             'text': hint['message'], 'strength': hint['strength'],
