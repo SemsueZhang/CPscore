@@ -1,6 +1,8 @@
 # 安装、调用、更新与卸载
 
-CPScore 遵循[Agent Skills 规范](https://agentskills.io/specification)。各技能独立使用，不强制依赖其他技能或额外运行时。安装时复制整个技能目录，包括 `SKILL.md`、引用文件与随包脚本。题目质量评分 `cp-quality-review` 以人类题解为依据，随包检索脚本会探测 Python 3.8+，不可用时使用宿主工具，无需安装额外依赖。
+CPScore 遵循[Agent Skills 规范](https://agentskills.io/specification)。各技能可独立安装。安装时复制整个技能目录，包括 `SKILL.md`、引用文件与随包脚本。题目质量评分 `cp-quality-review` 以人类题解为依据，随包检索脚本会探测 Python 3.8+，不可用时使用宿主工具，无需安装额外依赖。
+
+题目难度评审 `cp-difficulty` 需要 Python 3.8+ 标准库及已登录的 Codex CLI。安装后可用 `codex login status` 检查登录状态。默认使用 Teacher 两阶段独评，深度评审需显式选择。输入格式、预算和故障排查见[运行接口](skills/cp-difficulty/references/runner.md)。
 
 先下载仓库 ZIP，或执行 `git clone https://github.com/SemsueZhang/CPscore.git`，再进入 CPscore 目录。
 

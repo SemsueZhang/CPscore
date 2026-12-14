@@ -63,7 +63,40 @@ def run_lock(directory):
                 fcntl.flock(lock, fcntl.LOCK_UN)
 
 
+def transport_failure(transport, stderr, timeout=None):
+    """Only expose known failure categories, never arbitrary CLI/model text."""
+    stage = "after thread.started" if transport.get("thread_ids") else "before thread.started"
+    reason = f"fixed timeout ({timeout}s)" if timeout else f"exit {transport.get('exit_code')}"
+    errors = [line for line in stderr.lower().splitlines() if not line.startswith(("warning:", "warn "))]
+    details = "\n".join(errors) + json.dumps(transport.get("errors", [])).lower()
+    if "failed to initialize in-process app-server" in details:
+        reason += ", app-server initialization failed"
+    if "operation not permitted" in details or "permission denied" in details:
+        reason += ", permission denied"
+    elif "invalid schema" in details:
+        reason += ", invalid response schema"
+    elif "error loading config" in details or "unknown field" in details or "unexpected argument" in details:
+        reason += ", check CLI version and configuration"
+    elif "unauthorized" in details or "not logged in" in details:
+        reason += ", authentication failed"
+    elif "model" in details and ("not supported" in details or "model_not_found" in details):
+        reason += ", requested model unavailable"
+    return f"Codex transport did not complete {stage}: {reason}"
+
+
+@contextmanager
+def cli_backend(cli="codex"):
+    # A fresh SQLite home makes the CLI rebuild its history index at every startup.
+    # Reuse only the temporary backend directory, never a thread or its working tree.
+    with tempfile.TemporaryDirectory(prefix="cpscore-index-") as home:
+        backend = CodexBackend(cli)
+        backend.sqlite_home = home
+        yield backend
+
+
 class CodexBackend:
+    sqlite_home = None
+
     def __init__(self, cli="codex"):
         self.cli = shutil.which(cli)
         if not self.cli:
@@ -97,9 +130,9 @@ class CodexBackend:
                 "developer_instructions": instructions, "project_doc_max_bytes": 0,
                 "web_search": "disabled", "features.shell_tool": False,
                 "features.view_image": False, "features.multi_agent": False,
-                "features.apps": False, "features.memories": False,
+                "features.apps": False, "features.plugins": False, "features.memories": False,
                 "features.shell_snapshot": False, "skills.bundled.enabled": False,
-                "skills.include_instructions": False, "sqlite_home": empty, "log_dir": empty,
+                "skills.include_instructions": False, "sqlite_home": self.sqlite_home or empty, "log_dir": empty,
             }
             if "max_output_tokens" in request:
                 limit = request["max_output_tokens"]
@@ -139,13 +172,17 @@ class CodexBackend:
                     stdout = stdout.decode("utf-8", errors="replace")
                 if not (directory / "transport.json").exists():
                     save(directory / "transport.json", self.parse_events(stdout))
-                raise ValueError("Codex call exceeded its fixed timeout") from error
+                transport = read_json(directory / "transport.json")
+                log = directory / "stderr.txt"
+                message = transport_failure(transport, log.read_text(encoding="utf-8") if log.exists() else "",
+                                            request["timeout_seconds"])
+                raise ValueError(message) from error
         (directory / "stderr.txt").write_text(result.stderr, encoding="utf-8")
         transport = self.parse_events(result.stdout)
         transport["exit_code"] = result.returncode
         save(directory / "transport.json", transport)
         if result.returncode or not transport["turn_completed"]:
-            raise ValueError("Codex transport did not complete, see transport.json and stderr.txt")
+            raise ValueError(transport_failure(transport, result.stderr))
         if transport["tool_types"] or len(transport["thread_ids"]) != 1:
             raise ValueError("Isolated tool-free protocol was violated")
         validate_usage_budget(transport, request)
@@ -183,12 +220,17 @@ def validate_usage_budget(transport, request):
         raise ValueError("Observed output tokens exceeded the configured sampling-token limit")
 
 
+class ExhaustedAttempts(ValueError):
+    pass
+
+
 class Journal:
     def __init__(self, run, backend, config):
         self.run, self.backend, self.config = Path(run), backend, config
         self.budget_lock = threading.Lock()
 
-    def call(self, name, role, prompt, schema, check=None, settings_override=None, attempts_override=None):
+    def call(self, name, role, prompt, schema, check=None, settings_override=None, attempts_override=None,
+             reserve_calls=0):
         directory = self.run / "calls" / name
         directory.mkdir(parents=True, exist_ok=True)
         settings = settings_override or self.config[role]
@@ -250,7 +292,7 @@ class Journal:
                       "stage": performance_stage(name)}
             with self.budget_lock:
                 existing = list((self.run / "calls").glob("*/attempt-*/record.json"))
-                if len(existing) >= self.config["max_calls"]:
+                if len(existing) + reserve_calls >= self.config["max_calls"]:
                     raise ValueError("Maximum model call budget reached")
                 if (self.config.get("reserve_teacher_after_student") and role == "student"
                         and name != "student-rating-supplement" and len(existing) + 1 >= self.config["max_calls"]):
@@ -283,7 +325,13 @@ class Journal:
                 save(record_path, record)
             if record["status"] == "valid":
                 return response
-        raise ValueError(f"{name}: exhausted fixed attempts, inspect calls/{name}")
+        detail = "no attempts available"
+        if attempts > 0:
+            failure = record.get("error", "")
+            detail = failure if failure.startswith("ValueError: Codex transport") else "see record.json"
+            if failure.startswith("ValueError: Observed output tokens"):
+                detail = "output token budget exceeded"
+        raise ExhaustedAttempts(f"{name}: exhausted fixed attempts ({detail}), inspect {directory}/attempt-{attempts}")
 
 
 def usage_summary(run, exclude_phase=None):
@@ -301,7 +349,7 @@ def usage_summary(run, exclude_phase=None):
 
 
 def performance_stage(name, response=None):
-    if name in ("plan", "teacher-prepare"):
+    if name in ("plan", "teacher-prepare", "teacher-blind"):
         return "teacher_prepare"
     if name == "student-01":
         return "student_initial"

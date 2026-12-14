@@ -11,9 +11,9 @@ from statistics import mean
 import teacher_student
 from difficulty_scale import SCALE_ID, level_label
 
-from model_backend import CodexBackend, read_json, run_lock, save, performance_summary
+from model_backend import cli_backend, read_json, run_lock, save, performance_summary
 from protocol import COLOR_VERSION, LABELS, VERSION, LEGACY_VERSION, LAZY_VERSION, digest, validate_item
-from teacher_student import audit_case, default_config, run_case, source_hashes, validate_config
+from teacher_student import audit_case, cli_config, run_case, source_hashes, validate_config
 
 
 def read_rows(path):
@@ -60,6 +60,9 @@ def run_benchmark(items, out, config, backend, prepare_only=False):
                   "cohort": "evaluation cohort determined by the supplied input selection"}
         if color:
             frozen["scale"] = SCALE_ID
+            frozen["dialogue_policy_revision"] = teacher_student.DIALOGUE_POLICY_REVISION
+            if config["mode"] == "standard":
+                frozen["protocol"] = "two-stage-teacher-v1"
         manifest_path = out / "run.json"
         if manifest_path.exists():
             manifest = read_json(manifest_path)
@@ -101,7 +104,7 @@ def run_benchmark(items, out, config, backend, prepare_only=False):
                 result = run_case(item, case, config, backend)
                 audit_case(case)
                 if result.get("status") != "complete":
-                    raise ValueError("Bounded discussion ended without an agreed prediction; inspect both frozen proposals")
+                    raise ValueError("Rating needs review, inspect report.md and result.json")
                 predictions[item["id"]] = read_json(case / "prediction.json")
                 cases[item["id"]] = {"id": item["id"], **result["statistics"]}
             except (ValueError, OSError) as error:
@@ -324,6 +327,22 @@ def score_frozen_run(run, labels_path, luogubench_root, baseline_path, baseline_
     return report
 
 
+def call_budget(config, revision):
+    rounds = config["max_rounds"]
+    if revision >= 15:
+        limit = teacher_student.adaptive.total_call_limit(config)
+        if config.get("mode") == "standard":
+            return dict(student_exploration=0, student_total=0, teacher_total=limit, total=limit)
+        attempts = config["attempts"]
+        return dict(student_exploration=min(rounds, (limit - 3) // 2),
+                    student_total=min(rounds + attempts, limit - 3),
+                    teacher_total=min(rounds + 2 * attempts, limit - 2), total=limit)
+    return dict(student_exploration=rounds, student_total=rounds + int(revision >= 5),
+                teacher_total=rounds + int(revision == 5),
+                total=(config.get("max_total_calls") or 2 * rounds + 1)
+                    if revision >= 6 else 2 * (rounds + int(revision == 5)))
+
+
 def compare_performance(old_case, lazy_case):
     """Read-only, same-material/model/budget comparison. Never rerates a result."""
     cases = [Path(old_case), Path(lazy_case)]
@@ -334,8 +353,10 @@ def compare_performance(old_case, lazy_case):
     newer_policy = ((old_version == new_version and old_version in (VERSION, COLOR_VERSION)
                      or old_version == VERSION and new_version == COLOR_VERSION)
                     and revisions[0] < revisions[1])
+    cross_mode = (old_version == new_version == COLOR_VERSION and revisions[0] == revisions[1]
+                  and {m["config"].get("mode") for m in manifests} == {"standard", "deep"})
     if (old_version not in (LEGACY_VERSION, LAZY_VERSION)
-            or new_version not in (LAZY_VERSION, VERSION, COLOR_VERSION) or old_version == new_version) and not newer_policy:
+            or new_version not in (LAZY_VERSION, VERSION, COLOR_VERSION) or old_version == new_version) and not (newer_policy or cross_mode):
         raise ValueError("Compare a historical Teacher run against a newer difficulty protocol")
     for path in cases:
         audit_case(path)
@@ -345,11 +366,18 @@ def compare_performance(old_case, lazy_case):
         if manifests[0]["config"][role]["model"] != manifests[1]["config"][role]["model"]:
             raise ValueError("Performance comparison models differ: " + role)
     strict_legacy = new_version == LAZY_VERSION
-    budget_keys = ("teacher", "student", "max_rounds", "stall_rounds", "attempts", "executor", "executor_timeout_seconds")
+    budget_keys = ("teacher", "student", "max_rounds", "stall_rounds", "attempts", "executor",
+                   "executor_timeout_seconds", "max_total_calls")
     budgets_match = all(manifests[0]["config"].get(key) == manifests[1]["config"].get(key) for key in budget_keys)
+    budgets = [call_budget(m["config"], revision) for m, revision in zip(manifests, revisions)]
+    budgets_match = budgets_match and budgets[0] == budgets[1]
     if (revisions[0] >= 5) != (revisions[1] >= 5):
         budgets_match = False
     if (revisions[0] >= 6) != (revisions[1] >= 6):
+        budgets_match = False
+    if (revisions[0] >= 9) != (revisions[1] >= 9):
+        budgets_match = False
+    if (revisions[0] >= 10) != (revisions[1] >= 10):
         budgets_match = False
     if strict_legacy and not budgets_match:
         raise ValueError("Legacy performance comparison requires matching model settings and budgets")
@@ -380,14 +408,8 @@ def compare_performance(old_case, lazy_case):
     return {"old_case": str(cases[0].resolve()), "lazy_case": str(cases[1].resolve()),
             "old_version": manifests[0]["version"], "lazy_version": manifests[1]["version"],
             "policy_revisions": revisions,
-            "role_call_limits": [m["config"]["max_rounds"] + int(revision >= 5)
-                                 for m, revision in zip(manifests, revisions)],
-            "call_budget_contracts": [{"student_exploration": m["config"]["max_rounds"],
-                "student_total": m["config"]["max_rounds"] + int(revision >= 5),
-                "teacher_total": m["config"]["max_rounds"] + int(revision == 5),
-                "total": (m["config"].get("max_total_calls", 0) or 2 * m["config"]["max_rounds"] + 1)
-                    if revision >= 6 else 2 * (m["config"]["max_rounds"] + int(revision == 5))}
-                for m, revision in zip(manifests, revisions)],
+            "role_call_limits": [b["student_total"] for b in budgets],
+            "call_budget_contracts": budgets,
             "models_and_materials_and_budgets_matched": budgets_match, "backend_matched": True,
             "models_and_materials_matched": True,
             "reasoning_efforts_matched": all(manifests[0]["config"][role]["reasoning_effort"] == manifests[1]["config"][role]["reasoning_effort"] for role in ("teacher", "student")),
@@ -395,7 +417,7 @@ def compare_performance(old_case, lazy_case):
             "completed_and_audited": True, "uninterrupted_comparison": comparable,
             "failed_attempts": failed, "transport_error_events": transport_errors, "measurements": metrics,
             "wall_minus_monotonic_call_seconds": clock_gaps,
-            "observed_old_over_lazy": {key: values[0] / values[1] if values[1] else None
+            "observed_old_over_lazy": {key: values[0] / values[1] if values[0] is not None and values[1] else None
                                         for key, values in metrics.items()},
             "old_performance": measured[0], "lazy_performance": measured[1],
             "ratings": [r["assessment"]["level"] for r in results],
@@ -410,6 +432,7 @@ def main():
     p.add_argument("--inputs", type=Path, required=True, help="inputs.jsonl or exported requests.jsonl")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--config", type=Path)
+    p.add_argument("--mode", choices=teacher_student.MODES, help="Override config mode (default: standard)")
     p.add_argument("--cli", default="codex")
     p.add_argument("--ids", nargs="+")
     p.add_argument("--limit", type=int)
@@ -439,8 +462,8 @@ def main():
                 if args.limit <= 0:
                     raise ValueError("limit must be positive")
                 items = items[:args.limit]
-            result = run_benchmark(items, args.out, read_json(args.config) if args.config else default_config(),
-                                   CodexBackend(args.cli), args.prepare_only)
+            with cli_backend(args.cli) as backend:
+                result = run_benchmark(items, args.out, cli_config(args), backend, args.prepare_only)
         elif args.command == "score":
             result = score_run(args.run, args.labels, args.luogubench_root, args.baseline, args.baseline_run, args.allow_partial)
         elif args.command == "audit":

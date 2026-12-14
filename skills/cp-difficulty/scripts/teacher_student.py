@@ -1,7 +1,8 @@
-"""Run one resumable, label-blind Teacher–Student difficulty evaluation."""
+"""Run a two-stage Teacher evaluation or a deep Teacher–Student review."""
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 from copy import deepcopy
 import json
 import os
@@ -13,7 +14,7 @@ import sys
 import time
 import unicodedata
 
-from model_backend import CodexBackend, Journal, read_json, run_lock, save, usage_summary, performance_summary
+from model_backend import cli_backend, ExhaustedAttempts, Journal, read_json, run_lock, save, usage_summary, performance_summary
 from protocol import (ANSWERS, FINAL, PLAN, PROGRESS, QUESTIONS, REFLECTION, REVIEW,
                       VERSION, digest, prompt, student_material, validate, validate_final,
                       validate_item, validate_plan, validate_review)
@@ -65,9 +66,13 @@ def validate_legacy_config(config):
     return config
 
 
-def default_config():
-    return {"teacher": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": 90, "max_output_tokens": 2500},
-            "student": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": 90, "max_output_tokens": 3500},
+MODES = ("standard", "deep")
+
+
+def default_config(mode="standard"):
+    timeout = 180 if DIALOGUE_POLICY_REVISION >= 16 else 90
+    return {"mode": mode, "teacher": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": timeout, "max_output_tokens": 2500},
+            "student": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": timeout, "max_output_tokens": 3500},
             "max_rounds": 3, "max_hints": 2, "attempts": 1, "student_stage_budgets": [], "max_total_calls": 0}
 
 
@@ -84,10 +89,13 @@ def validate_role(settings):
 
 
 def validate_config(config):
-    required = set(default_config()) - {"student_stage_budgets", "max_total_calls"}
-    if not isinstance(config, dict) or not required <= set(config) or set(config) - set(default_config()):
-        raise ValueError("Use a v4 dialogue configuration. Historical configurations use their frozen runner")
-    config.setdefault("student_stage_budgets", [])
+    defaults = default_config()
+    if not isinstance(config, dict) or set(config) - set(defaults):
+        raise ValueError("Invalid configuration. Historical configurations use their frozen runner")
+    for key, value in defaults.items():
+        config.setdefault(key, value)
+    if config["mode"] not in MODES:
+        raise ValueError("mode must be standard or deep")
     for role in ("teacher", "student"):
         validate_role(config[role])
     if type(config["max_rounds"]) is not int or config["max_rounds"] < 1:
@@ -99,6 +107,8 @@ def validate_config(config):
     limit = config.get("max_total_calls", 0)
     if type(limit) is not int or limit < 0 or limit == 1:
         raise ValueError("max_total_calls must be 0 for automatic, or at least 2")
+    if config["mode"] == "deep" and 0 < limit < 5:
+        raise ValueError("Deep review needs at least five calls")
     stages = config["student_stage_budgets"]
     if not isinstance(stages, list) or stages and len(stages) != config["max_rounds"]:
         raise ValueError("Provide no stage overrides, or one override per configured Student stage")
@@ -107,6 +117,13 @@ def validate_config(config):
             raise ValueError("Stage overrides can only change effort, token limit and timeout")
         validate_role({**config["student"], **overrides})
     return config
+
+
+def cli_config(args):
+    config = read_json(args.config) if args.config else {}
+    if args.mode and isinstance(config, dict):
+        config["mode"] = args.mode
+    return validate_config(config)
 
 
 def student_settings(config, index):
@@ -456,20 +473,29 @@ def audit_v3_case(run):
 
 def audit_case(run):
     run = Path(run)
-    version = read_json(run / "result.json").get("version")
+    result = read_json(run / "result.json")
+    version = result.get("version")
+    revision = result.get("dialogue_policy_revision", 1)
     if version == LEGACY_VERSION:
         return audit_v3_case(run)
     if version == LAZY_VERSION:
         return audit_lazy_case(run)
+    different_color_protocol = (
+        version == COLOR_VERSION and
+        (revision != adaptive.REVISION
+         or read_json(run / "manifest.json")["source_sha256"] != source_hashes())
+    )
+    if version == VERSION and revision in (6, 7) or different_color_protocol:
+        reader = run / "frozen/scripts/benchmark.py"
+        if reader.resolve() == Path(__file__).with_name("benchmark.py").resolve():
+            raise ValueError("Frozen reader does not support the recorded revision")
+        completed = subprocess.run([sys.executable, str(reader), "audit", "--case", str(run)],
+                                   capture_output=True, text=True, check=True)
+        return json.loads(completed.stdout)
     if version == COLOR_VERSION:
         return audit_adaptive_case(run)
     if version == VERSION:
-        if read_json(run / "result.json").get("dialogue_policy_revision") in (6, 7):
-            reader = run / "frozen/scripts/benchmark.py"
-            completed = subprocess.run([sys.executable, str(reader), "audit", "--case", str(run)],
-                                       capture_output=True, text=True, check=True)
-            return json.loads(completed.stdout)
-        if read_json(run / "result.json").get("dialogue_policy_revision", 1) >= supervision.REVISION:
+        if revision >= supervision.REVISION:
             return audit_supervised_case(run)
         return audit_dialogue_case(run)
     raise ValueError("Unsupported run version; use its frozen reader")
@@ -644,9 +670,9 @@ def run_case(item, run, config=None, backend=None):
     item, config = deepcopy(item), deepcopy(config or default_config())
     validate_item(item)
     validate_config(config)
-    backend = backend or CodexBackend()
     run = Path(run).resolve()
-    with run_lock(run):
+    provider = cli_backend() if backend is None else nullcontext(backend)
+    with run_lock(run), provider as backend:
         manifest = freeze_run(run, item, config, backend)
         supervised = manifest["dialogue_policy_revision"] >= supervision.REVISION
         adaptive_flow = manifest["dialogue_policy_revision"] >= adaptive.REVISION
@@ -654,15 +680,14 @@ def run_case(item, run, config=None, backend=None):
         journal_config = dict(config, max_calls=2 * role_budget,
                               max_role_calls={"student": role_budget, "teacher": role_budget})
         if adaptive_flow:
-            journal_config.update(max_calls=adaptive.total_call_limit(config),
-                max_role_calls={"student": config["max_rounds"] + 1, "teacher": config["max_rounds"]},
-                final_phases=["student-rating-supplement"], reserved_role_calls={"student": 1, "teacher": 0},
-                reserve_teacher_after_student=True)
+            journal_config.update(max_calls=adaptive.total_call_limit(config), max_role_calls={})
         elif supervised:
             journal_config["final_phases"] = ["student-rating", "teacher-rating-check"]
         journal = Journal(run, backend, journal_config)
         try:
             if adaptive_flow:
+                if config["mode"] == "standard":
+                    return solve_standard(item, run, config, journal, manifest)
                 return solve_adaptive(item, run, config, journal, manifest)
             return solve_supervised(item, run, config, journal, manifest) if supervised else solve(item, run, config, journal, manifest)
         except Exception as error:
@@ -1586,8 +1611,6 @@ def audit_supervised_case(run):
 def adaptive_student_context(item, rounds, ledger, assistance, coding, config, number, run):
     first = rounds[0]["student"] if rounds else None
     return {"problem": student_material(item), "round": number, "exploration_limit": config["max_rounds"],
-        "rating_only": adaptive.rating_only(rounds),
-        "verified_solution": rounds[-1]["student"]["solution"] if adaptive.rating_only(rounds) else {},
         "budget": student_settings(config, number - 1), "ledger": adaptive.compact_ledger(ledger),
         "initial_obstacles": first["unresolved_obstacles"] if first else [],
         "independent_attempts": first["attempted_approaches"] if first else [],
@@ -1596,11 +1619,10 @@ def adaptive_student_context(item, rounds, ledger, assistance, coding, config, n
 
 
 def adaptive_teacher_context(item, student_view, student, ledger, rounds, can_continue, config, assistance):
-    return {"problem": item, "student_view": student_view, "student": student,
+    return {"problem": item, "student_view": student_view, "student": adaptive.progress_only(student),
         "pending_ledger": supervision.pending_ledger(ledger, student, student_view["round"]),
         "required_claim_ids": [row["id"] for row in student["claims"]] + [row["claim_id"]
             for row in student["review_responses"] if row["position"] == "dispute"],
-        "recoverable_student_rating": adaptive.student_rating(student, rounds, ledger, student_view["coding_metrics"]),
         "controller": {"can_continue": can_continue, "hint_allowed": can_continue and sum(
             row["kind"] == "hint" for row in assistance) < config["max_hints"],
             "candidate_key": adaptive.candidate_key(student, ledger),
@@ -1610,8 +1632,7 @@ def adaptive_teacher_context(item, student_view, student, ledger, rounds, can_co
 
 
 def adaptive_snapshot(number, student, teacher, effective, ledger, released, verification, progress, rounds):
-    public = {**effective, "action": progress["action"], "feedback": teacher["feedback"],
-              "rating_check": teacher["rating_check"], "rating_response": teacher["rating_response"]}
+    public = {**effective, "action": progress["action"], "feedback": teacher["feedback"]}
     result = {"number": number, "student": student, "teacher": teacher, "effective_teacher": effective,
         "public_feedback": public, "ledger": ledger, "released_assistance": released,
         "verification": verification, "progress": progress,
@@ -1619,58 +1640,91 @@ def adaptive_snapshot(number, student, teacher, effective, ledger, released, ver
     return dict(result, sha256=digest(result))
 
 
-def adaptive_can_start(config, student_used, teacher_used):
-    return (student_used < config["max_rounds"] and teacher_used < config["max_rounds"]
-            and student_used + teacher_used + 2 <= adaptive.total_call_limit(config))
+def adaptive_attempt_limit(config, used, reserved, role_used=None):
+    limits = [config["attempts"], adaptive.total_call_limit(config) - used - reserved]
+    if role_used is not None:
+        limits.append(config["max_rounds"] - role_used)
+    return min(limits)
 
 
-def adaptive_grade_context(item, rounds, ledger, assistance, coding):
-    return {"problem": student_material(item), "ledger": adaptive.compact_ledger(ledger),
-        "initial_obstacles": rounds[0]["student"]["unresolved_obstacles"], "assistance": assistance,
+def adaptive_can_start(config, preparation_calls, student_used, teacher_used):
+    used = preparation_calls + student_used + teacher_used
+    return (adaptive_attempt_limit(config, used, 3, student_used) > 0
+            and teacher_used < config["max_rounds"])
+
+
+def adaptive_interruption(number, phase):
+    return {"round": number, "phase": phase,
+            "role": "teacher" if phase.startswith("teacher-") else "student"}
+
+
+def adaptive_phase_calls(run, phase):
+    return len(list((run / "calls" / phase).glob("attempt-*/record.json")))
+
+
+def adaptive_prepare_context(item, coding, run):
+    return {"problem": item, "coding_metrics": coding["public"], "confirmed_experience": confirmed_experience(run)}
+
+
+def adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, interruption=None):
+    initial, _, _ = adaptive.normalize_teacher_rating(preliminary["rating"], {}, coding["public"])
+    student = adaptive.student_rating(rounds[-1]["student"], rounds[:-1], ledger, coding["public"])
+    initial_scores = {"level": initial["level"], "profile": [
+        {"dimension": row["dimension"], "score": row["score"]} for row in initial["profile"]]} if initial else None
+    return {"problem": student_material(item), "teacher_preliminary_scores": initial_scores,
+        "student_blind_rating": student, "ledger": adaptive.compact_ledger(ledger), "assistance": assistance,
+        "student_rounds": [{"attempts": step["student"]["attempted_approaches"],
+                            "obstacles": step["student"]["unresolved_obstacles"]} for step in rounds],
         "latest_feedback": rounds[-1]["public_feedback"], "coding_metrics": coding["public"],
-        "solving_ended": True}
+        "exploration_interruption": interruption}
 
 
-def adaptive_assessment(rounds, ledger, assistance, coding, supplement=None):
-    last = rounds[-1]
-    student = adaptive.student_rating(last["student"], rounds[:-1], ledger, coding["public"])
-    agreement, proposal = adaptive.rating_agreement(last["student"], last["teacher"], ledger, coding["public"], rounds[:-1])
-    if supplement is not None:
-        student = adaptive.core_rating(supplement, ledger, coding["public"])
-        agreement = "agreed" if proposal and adaptive.score_key(student) == adaptive.score_key(proposal) else "pending"
-    check = deepcopy(last["teacher"]["rating_check"])
-    issues = adaptive.rating_issues(proposal, ledger, coding["public"]) if proposal else ["Teacher尚未形成完整评分提议。"]
+def adaptive_final_context(item, preliminary, rounds, ledger, assistance, coding, discussion, run, interruption=None):
+    context = adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, interruption)
+    context["problem"] = item
+    initial, reference, _ = adaptive.normalize_teacher_rating(preliminary["rating"], {}, coding["public"])
+    preliminary_view = deepcopy(preliminary)
+    if initial:
+        preliminary_view["rating"].update(initial, reference_range=reference["reference_range"])
+        if "level" in reference["corrections"]:
+            preliminary_view["rating"]["reference_override_reason"] = ""
+    context["teacher_preliminary"] = preliminary_view
+    context["discussion"] = discussion
+    context["student_candidate_verification"] = rounds[-1]["verification"]
+    context["confirmed_experience"] = confirmed_experience(run)
+    return context
+
+
+def adaptive_case_result(item, config, rounds, ledger, assistance, coding, preliminary, discussion, final, statistics, interruption=None):
+    check = deepcopy(final["rating_check"])
+    grade, reference, issues = adaptive.normalize_teacher_rating(final["rating"], ledger, coding["public"])
+    initial, initial_reference, _ = adaptive.normalize_teacher_rating(preliminary["rating"], {}, coding["public"])
+    check.update(reference)
+    check["preliminary_corrections"] = initial_reference.get("corrections", {})
+    check["adjustment"] = adaptive.rating_adjustment(initial, grade)
+    if final["route_status"] == "insufficient":
+        issues.append("满分路线证据不足。")
     if issues:
         check.update(consistent=False, confidence="low", issues=list(dict.fromkeys(check["issues"] + issues)))
-    if agreement != "agreed":
-        check.update(confidence="low")
-    return student, proposal, check, agreement
-
-
-def adaptive_case_result(item, config, rounds, ledger, assistance, coding, supplement, statistics):
-    student, proposal, check, agreement = adaptive_assessment(rounds, ledger, assistance, coding, supplement)
+    assessment = dict(grade, source="teacher_final_rating") if grade and check["consistent"] else None
     verified = rounds[-1]["verification"]["status"] == "verified"
     verdict = "verified" if verified else "unverified" if rounds[-1]["student"]["solution"]["state"] == "candidate" else "incomplete"
-    assessment = dict(proposal, source="teacher_student_consensus") if agreement == "agreed" else None
-    if assessment and verdict != "verified":
-        assessment["reason"] += " 最终核查状态为 " + verdict + "。" + rounds[-1]["teacher"]["feedback"]
     return {"version": COLOR_VERSION, "scale": SCALE_ID, "dialogue_policy_revision": adaptive.REVISION, "id": item["id"],
-        "status": "complete" if assessment and check["consistent"] else "needs_review", "config": config,
-        "prediction_owner": "teacher_student_consensus", "consensus": "agreed" if agreement == "agreed" else "unresolved",
-        "rounds": rounds, "ledger": ledger, "assistance": assistance,
-        "coding_metrics": coding, "student_evaluation": student, "teacher_evaluation": proposal, "assessment": assessment,
-        "rating_check": check, "rating_check_source": "merged_teacher_review",
-        "rating_source_round": rounds[-1]["number"], "supplementary_rating": supplement,
-        "rating_confidence": check["confidence"] if check["consistent"] and assessment else "low",
+        "status": "complete" if assessment else "needs_review", "config": config,
+        "prediction_owner": "teacher", "rounds": rounds, "ledger": ledger, "assistance": assistance,
+        "teacher_preliminary": preliminary, "rating_discussion": discussion, "teacher_final": final,
+        "assessment": assessment, "rating_check": check, "coding_metrics": coding,
+        "rating_confidence": check["confidence"] if assessment else "low",
         "student_frozen_sha256": digest(rounds), "solution_verdict": verdict,
-        "stop_reason": "verified_and_agreed" if verified and assessment else "adaptive_stop_or_budget",
+        "stop_reason": "verified" if verified else "exploration_call_failed" if interruption else "adaptive_stop_or_budget",
+        "exploration_interruption": interruption,
         "process_evidence": [{"claim_id": key, "status": row["status"],
             "origin": "assisted" if row["effective_assistance_ids"] else "independent",
             "assistance_ids": row["effective_assistance_ids"]} for key, row in ledger.items()],
         "statistics": statistics}
 
 
-def adaptive_statistics(run, manifest, rounds, supplement=None):
+def adaptive_statistics(run, manifest, rounds):
     statistics = usage_summary(run)
     finished = time.time()
     per_round = []
@@ -1683,49 +1737,94 @@ def adaptive_statistics(run, manifest, rounds, supplement=None):
             for record in records:
                 for key, value in record.get("usage", {}).items():
                     usage[key] = usage.get(key, 0) + value
-            row[role] = {"calls": len(records), "elapsed_seconds": sum(record["elapsed_seconds"] for record in records),
+            row[role] = {"calls": len(records), "elapsed_seconds": sum(record.get("elapsed_seconds", 0) for record in records),
                          "usage": usage, "calls_without_usage": sum(not record.get("usage") for record in records)}
         per_round.append(row)
-    supplement_calls = len(list((run / "calls/student-rating-supplement").glob("attempt-*/record.json")))
-    verified = rounds[-1]["verification"]["status"] == "verified"
-    agreement = adaptive_assessment(rounds, rounds[-1]["ledger"], [], read_json(run / "coding-metrics.json"), supplement)[3]
+    verified = bool(rounds) and rounds[-1]["verification"]["status"] == "verified"
     statistics.update(rounds=len(rounds), hints=sum(row["kind"] == "hint" for step in rounds for row in step["released_assistance"]),
         corrections=sum(row["kind"] in ("correction", "candidate_check") for step in rounds for row in step["released_assistance"]),
         student_calls=actual_role_calls(run, "student"), teacher_calls=actual_role_calls(run, "teacher"),
         wall_seconds=finished - manifest["created_unix"],
         performance=performance_summary(run, manifest["created_unix"], finished), per_round=per_round,
-        first_round_verified=rounds[0]["verification"]["status"] == "verified",
-        early_exit=verified and agreement == "agreed" and len(rounds) < manifest["config"]["max_rounds"],
-        rating_discussion_rounds=sum(adaptive.rating_only(rounds[:index]) for index in range(len(rounds))),
-        extra_reflection_calls=0, supplementary_rating_calls=supplement_calls,
+        first_round_verified=bool(rounds) and rounds[0]["verification"]["status"] == "verified",
+        early_exit=verified and len(rounds) < manifest["config"]["max_rounds"],
+        rating_discussion_rounds=int(bool(rounds)), extra_reflection_calls=0, supplementary_rating_calls=0,
         denied_verified_requests=sum(step["teacher"]["action"] == "verified" and step["verification"]["status"] != "verified" for step in rounds))
     return statistics
+
+
+def standard_context(item, coding, run, blind):
+    return {**adaptive_prepare_context(item, coding, run), "blind_reading": blind}
+
+
+def standard_case_result(item, config, coding, blind, final, statistics):
+    grade, reference, issues = adaptive.normalize_teacher_rating(final["rating"], {}, coding["public"])
+    if final["route_status"] != "sufficient" or not final["route_steps"]:
+        issues.append("满分路线证据不足。")
+    if grade and not grade["reason"].strip():
+        issues.append("缺少定档理由。")
+    assessment = dict(grade, source="teacher_final_rating") if grade and not issues else None
+    confidence = final["confidence"] if assessment else "low"
+    return {"version": COLOR_VERSION, "scale": SCALE_ID, "dialogue_policy_revision": adaptive.REVISION,
+        "id": item["id"], "config": config, "status": "complete" if assessment else "needs_review",
+        "prediction_owner": "teacher", "teacher_blind": blind, "teacher_final": final,
+        "rating_check": dict(reference, consistent=not issues, issues=issues, confidence=confidence),
+        "assessment": assessment, "coding_metrics": coding, "rating_confidence": confidence,
+        "rounds": [], "solution_verdict": "not_attempted", "statistics": statistics}
+
+
+def solve_standard(item, run, config, journal, manifest):
+    blind = journal.call("teacher-blind", "teacher", adaptive.prompt("blind", student_material(item), ""),
+        adaptive.BLIND, attempts_override=adaptive_attempt_limit(config, 0, 1), reserve_calls=1)
+    freeze_value(run / "teacher-blind.json", blind)
+    coding = freeze_value(run / "coding-metrics.json", coding_metrics(item))
+    rubric = (run / "frozen/references/rubric.md").read_text(encoding="utf-8")
+    used = adaptive_phase_calls(run, "teacher-blind")
+    final = journal.call("teacher-final-rating", "teacher",
+        adaptive.prompt("standard", standard_context(item, coding, run, blind), rubric),
+        adaptive.STANDARD_FINAL, attempts_override=adaptive_attempt_limit(config, used, 0))
+    result = standard_case_result(item, config, coding, blind, final, adaptive_statistics(run, manifest, []))
+    return publish_rating(run, result)
 
 
 def solve_adaptive(item, run, config, journal, manifest):
     coding = freeze_value(run / "coding-metrics.json", coding_metrics(item))
     rubric = (run / "frozen/references/rubric.md").read_text(encoding="utf-8")
+    preliminary = journal.call("teacher-prepare", "teacher",
+        adaptive.prompt("prepare", adaptive_prepare_context(item, coding, run), rubric),
+        adaptive.PRELIMINARY, lambda value: adaptive.validate_preliminary(value, coding["public"]),
+        attempts_override=adaptive_attempt_limit(config, 0, 4), reserve_calls=4)
+    preparation_calls = adaptive_phase_calls(run, "teacher-prepare")
     rounds, ledger, assistance = [], {}, []
+    interruption = None
     for index in range(config["max_rounds"]):
         used_s = supervised_role_calls(run, "student", index)
         used_t = supervised_role_calls(run, "teacher", index)
-        if not adaptive_can_start(config, used_s, used_t):
+        if not adaptive_can_start(config, preparation_calls, used_s, used_t):
             break
         number = index + 1
         view = adaptive_student_context(item, rounds, ledger, assistance, coding, config, number, run)
-        student = journal.call(f"student-{number:02d}", "student", adaptive.prompt("student", view, rubric),
-            adaptive.ATTEMPT, lambda value: adaptive.validate_attempt(value, ledger, assistance, number, rounds),
-            settings_override=student_settings(config, index))
-        freeze_value(run / "snapshots" / f"student-{number:02d}.json", student)
-        used_s = supervised_role_calls(run, "student", number)
-        # Reserve this round's mandatory Teacher check before considering another pair.
-        can_continue = adaptive_can_start(config, used_s, used_t + 1)
-        context = adaptive_teacher_context(item, view, student, ledger, rounds, can_continue, config, assistance)
-        teacher = journal.call(f"teacher-step-{number:02d}", "teacher", adaptive.prompt("teacher", context, rubric),
-            adaptive.REVIEW, lambda value: adaptive.transition(student, value, ledger, assistance, rounds,
-                number, can_continue, config["max_hints"]))
-        can_continue = adaptive_can_start(config, supervised_role_calls(run, "student", number),
-                                          supervised_role_calls(run, "teacher", number))
+        phase = f"student-{number:02d}"
+        try:
+            student = journal.call(phase, "student", adaptive.prompt("student", view, rubric),
+                adaptive.ATTEMPT, lambda value: adaptive.validate_attempt(value, ledger, assistance, number),
+                settings_override=student_settings(config, index), reserve_calls=3,
+                attempts_override=adaptive_attempt_limit(config, preparation_calls + used_s + used_t, 3, used_s))
+            freeze_value(run / "snapshots" / f"student-{number:02d}.json", student)
+            used_s = supervised_role_calls(run, "student", number)
+            can_continue = adaptive_can_start(config, preparation_calls, used_s, used_t + 1)
+            context = adaptive_teacher_context(item, view, student, ledger, rounds, can_continue, config, assistance)
+            phase = f"teacher-step-{number:02d}"
+            teacher = journal.call(phase, "teacher", adaptive.prompt("teacher", context, rubric),
+                adaptive.REVIEW, lambda value: adaptive.transition(student, value, ledger, assistance, rounds,
+                    number, can_continue, config["max_hints"]), reserve_calls=2,
+                attempts_override=adaptive_attempt_limit(config, preparation_calls + used_s + used_t, 2, used_t))
+        except ExhaustedAttempts:
+            if not rounds:
+                raise
+            interruption = adaptive_interruption(number, phase)
+            break
+        can_continue = adaptive_can_start(config, preparation_calls, used_s, supervised_role_calls(run, "teacher", number))
         ledger, released, verification, effective, progress = adaptive.transition(
             student, teacher, ledger, assistance, rounds, number, can_continue, config["max_hints"])
         step = adaptive_snapshot(number, student, teacher, effective, ledger, released, verification, progress, rounds)
@@ -1733,24 +1832,36 @@ def solve_adaptive(item, run, config, journal, manifest):
         rounds.append(step)
         assistance += released
         save(run / "state.json", {"rounds": rounds, "ledger": ledger, "assistance": assistance})
-        agreement = adaptive.rating_agreement(student, teacher, ledger, coding["public"], rounds[:-1])[0]
-        if (progress["action"] == "stop" or not can_continue
-                or progress["action"] == "verified" and (agreement == "agreed"
-                    or adaptive.student_rating(student, rounds[:-1], ledger, coding["public"]) is None)):
+        if progress["action"] in ("stop", "verified") or not can_continue:
             break
     if not rounds:
         raise ValueError("No Student step received its mandatory Teacher check")
     freeze_value(run / "student-frozen.json", {"steps": rounds, "sha256": digest(rounds)})
-    supplement = None
-    if (adaptive_assessment(rounds, ledger, assistance, coding)[0] is None
-            and adaptive_assessment(rounds, ledger, assistance, coding)[1] is not None):
-        used = usage_summary(run)["model_calls"]
-        if (run / "calls/student-rating-supplement/request.json").exists() or used < adaptive.total_call_limit(config):
-            context = adaptive_grade_context(item, rounds, ledger, assistance, coding)
-            supplement = journal.call("student-rating-supplement", "student", adaptive.prompt("supplement", context, rubric),
-                adaptive.CORE_RATING, lambda value: adaptive.core_rating(value, ledger, coding["public"]), attempts_override=1)
-    result = adaptive_case_result(item, config, rounds, ledger, assistance, coding, supplement,
-                                  adaptive_statistics(run, manifest, rounds, supplement))
+    used = preparation_calls + sum(supervised_role_calls(run, role, config["max_rounds"]) for role in ("student", "teacher"))
+    discussion_context = adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, interruption)
+    discussion = journal.call("student-rating-discussion", "student",
+        adaptive.prompt("discussion", discussion_context, rubric), adaptive.DISCUSSION,
+        attempts_override=adaptive_attempt_limit(config, used, 1), reserve_calls=1)
+    used += adaptive_phase_calls(run, "student-rating-discussion")
+    final_context = adaptive_final_context(item, preliminary, rounds, ledger, assistance, coding, discussion, run, interruption)
+    final = journal.call("teacher-final-rating", "teacher",
+        adaptive.prompt("final", final_context, rubric), adaptive.FINAL_RATING,
+        lambda value: adaptive.validate_final_rating(value, preliminary, ledger, coding["public"]),
+        attempts_override=adaptive_attempt_limit(config, used, 0))
+    result = adaptive_case_result(item, config, rounds, ledger, assistance, coding, preliminary, discussion, final,
+                                  adaptive_statistics(run, manifest, rounds), interruption)
+    return publish_rating(run, result)
+
+
+def publish_rating(run, result):
+    sessions = set()
+    for path in run.glob("calls/*/attempt-*/record.json"):
+        record = read_json(path)
+        if record["status"] == "valid":
+            ids = record.get("thread_ids", [])
+            if len(ids) != 1 or not ids[0] or ids[0] in sessions:
+                raise ValueError("Missing or reused model context")
+            sessions.add(ids[0])
     if (run / "result.json").exists():
         old = read_json(run / "result.json")
         if any(old[key] != result[key] for key in result if key != "statistics"):
@@ -1759,11 +1870,11 @@ def solve_adaptive(item, run, config, journal, manifest):
     else:
         save(run / "result.json", result)
     if result["status"] == "complete":
-        freeze_value(run / "prediction.json", {"id": item["id"], "scale": SCALE_ID,
+        freeze_value(run / "prediction.json", {"id": result["id"], "scale": SCALE_ID,
             **{key: result["assessment"][key] for key in ("level", "label", "reason")}})
     elif (run / "prediction.json").exists():
         raise ValueError("Unreviewed rating exported as a final prediction")
-    display = result["assessment"] or result["student_evaluation"] or result["teacher_evaluation"]
+    display = result["assessment"]
     if display:
         (run / "difficulty.svg").write_text(level_svg(display["level"]), encoding="utf-8")
     (run / "report.md").write_text(render_adaptive_report(result), encoding="utf-8")
@@ -1772,33 +1883,66 @@ def solve_adaptive(item, run, config, journal, manifest):
 
 
 def render_adaptive_report(result):
-    display = result["assessment"] or result["student_evaluation"] or result["teacher_evaluation"]
-    if display:
-        text = render_supervised_report(dict(result, student_evaluation=display))
-        text = text.replace("# 逐步监督难度报告", "# 自适应监督难度报告", 1)
-        title = "双方确认评级为" if result["consensus"] == "agreed" else "当前暂定评级为"
-        text = text.replace("Student 评级为", title, 1)
-        first, rest = text.split("\n", 1)
-        text = f"{first}\n\n![{display['label']}](difficulty.svg)\n{rest}"
+    grade, final, stats = result["assessment"], result["teacher_final"], result["statistics"]
+    lines = ["# CPscore 难度报告", "", result["id"], ""]
+    check = result["rating_check"]
+    final_corrections = check.get("corrections", {})
+    preliminary_corrections = check.get("preliminary_corrections", {})
+    if grade:
+        subject = "自动校正后的最终评级" if "level" in final_corrections else "Teacher 最终评级"
+        lines += [f"![{grade['label']}](difficulty.svg)", "",
+                  f"{subject}为 {grade['level']} · {grade['label']}。", "", grade["reason"], "",
+                  "| 维度 | 七级判断 | 依据 |", "| --- | ---: | --- |"]
+        for row in grade["profile"]:
+            explanation = row["explanation"].replace("|", "\\|").replace("\n", " ")
+            lines.append(f"| {row['dimension']} | {row['score']} | {explanation} |")
+        lines += ["", "分项采用 1～7 级，0 表示证据不足。"]
     else:
-        text = "# 自适应监督难度报告\n\n预算内未获得必需的有效评分字段，原始轨迹已保留。\n"
-    text += "\n## 师生评分讨论\n\n"
-    text += "评分共识为 " + result["consensus"] + "。\n\n"
-    for step in result["rounds"]:
-        response = step["teacher"]["rating_response"]
-        text += (f"- 第{step['number']}轮，Student暂定{step['student']['provisional_rating']['level']}档，"
-                 f"Teacher提议{response['proposal']['level']}档，回应为{response['position']}。{response['rationale']}\n")
-    if result["supplementary_rating"]:
-        text += "\nStudent一次补充评分为 " + str(result["supplementary_rating"]["level"]) + " 档，原始答复另存于JSON。\n"
-    stats = result["statistics"]
-    text += "\n## 调度与评分来源\n\n"
-    text += f"Early Exit 为 {stats['early_exit']}，额外复盘调用 {stats['extra_reflection_calls']} 次，必要补充评分 {stats['supplementary_rating_calls']} 次。\n\n"
-    text += "双方依据公开经历讨论评分，所有原始提议、分歧及核查事实保存在逐轮记录与报告中。\n\n"
-    text += "| 轮次 | 动作 | 新确认事实 | 候选核查复用 | 连续停滞 |\n| --- | --- | ---: | --- | ---: |\n"
-    for step in result["rounds"]:
-        p = step["progress"]
-        text += f"| {step['number']} | {p['action']} | {len(p['new_verified_facts'])} | {p['candidate_check_reused']} | {p['stalled_rounds']} |\n"
-    return text
+        lines += ["待复核。" + " ".join(result["rating_check"]["issues"])]
+    reference = check.get("reference_range")
+    if reference:
+        low, high = reference
+        display = f"{low:g}" if low == high else f"{low:g}–{high:g}"
+        lines += ["", f"组合表参考档为 {display}。"]
+        if grade and not low <= grade["level"] <= high:
+            lines += ["", final["rating"]["reference_override_reason"]]
+    for stage, corrections in (("初评", preliminary_corrections), ("终评", final_corrections)):
+        if "reference_range" in corrections:
+            lines += ["", f"{stage}填写的组合参考档已按评分表校正。"]
+        if "level" in corrections:
+            correction = corrections["level"]
+            lines += ["", f"{stage}综合评级已从 {correction['original']:g} 校正为 {correction['corrected']:g}。"]
+    standard = result["config"]["mode"] == "standard"
+    if standard:
+        lines += ["", "## Teacher 盲读与题解对照", "", final["blind_comparison"], ""]
+    else:
+        lines += ["", "## Teacher 最终评议", "", final["student_summary"], "", final["detour_assessment"], "",
+                  final["discussion_summary"], ""]
+        if not preliminary_corrections and not final_corrections:
+            lines += [final["adjustment_reason"], ""]
+    lines += ["### 满分路线", ""]
+    for row in final["route_steps"]:
+        step = row["step"].rstrip("。.")
+        lines.append(f"- **{step}**。{row['difficulty']} {row.get('student_evidence', '')}".rstrip())
+    lines += ["", "## 运行条件与限制", ""]
+    if standard:
+        lines += [f"Teacher 两阶段独评，调用 {stats['teacher_calls']} 次，未运行 Student。"
+                  f"评分依据可信度为 {result['rating_confidence']}。"]
+        settings = result["config"]["teacher"]
+    else:
+        lines += [f"候选验证为 {result['solution_verdict']}，评分依据可信度为 {result['rating_confidence']}。",
+                  f"探索 {stats['rounds']} 轮，Student 调用 {stats['student_calls']} 次，Teacher 调用 {stats['teacher_calls']} 次，"
+                  f"Hint {stats['hints']} 条，纠错及候选反馈 {stats['corrections']} 条。"]
+        settings = result["config"]
+    lines += ["模型配置为 " + json.dumps(settings, ensure_ascii=False) + "。",
+              "CLI 用量为 " + json.dumps(stats["usage"], ensure_ascii=False) + "。", ""]
+    if result.get("exploration_interruption"):
+        interruption = result["exploration_interruption"]
+        phase = "Student 作答" if interruption["role"] == "student" else "Teacher 核查"
+        lines += [f"第 {interruption['round']} 轮{phase}未得到有效响应，终评使用此前已核查的作答。", ""]
+    if grade:
+        lines.extend("- " + uncertainty for uncertainty in grade["uncertainties"])
+    return "\n".join(lines) + "\n"
 
 
 def audit_adaptive_case(run):
@@ -1819,20 +1963,23 @@ def audit_adaptive_case(run):
     rubric = (run / "frozen/references/rubric.md").read_text(encoding="utf-8")
     records, sessions, phases = [], [], set()
 
-    def expect(phase, role, value, task, context, schema, settings, max_attempts=None):
+    def expect(phase, role, value, task, context, schema, settings, max_attempts):
         phases.add(phase)
         directory = run / "calls" / phase
         request = {"role": role, **settings, "prompt": adaptive.prompt(task, context, rubric), "schema": schema}
         if read_json(directory / "request.json") != request:
             raise ValueError("Adaptive role, context or budget changed")
         accepted = 0
-        attempts = list(directory.glob("attempt-*/record.json"))
-        if not attempts or len(attempts) > (max_attempts or config["attempts"]):
+        attempts = sorted(directory.glob("attempt-*/record.json"),
+                          key=lambda path: int(path.parent.name[len("attempt-"):]))
+        if not attempts or len(attempts) > max_attempts:
             raise ValueError("Attempt budget changed")
-        for path in attempts:
+        for number, path in enumerate(attempts, 1):
             record = read_json(path)
             records.append(record)
-            if record["request_sha256"] != digest(request) or record["role"] != role:
+            if (record["request_sha256"] != digest(request) or record["role"] != role
+                    or record["phase"] != phase or record["attempt"] != number
+                    or record["status"] not in ("valid", "failed") or accepted):
                 raise ValueError("Adaptive journal changed")
             if record["status"] == "valid":
                 raw = validate(read_json(path.parent / "accepted.json"), schema)
@@ -1844,67 +1991,42 @@ def audit_adaptive_case(run):
                     raise ValueError("Fresh context identity missing")
                 if (path.parent / "transport.json").exists():
                     transport = read_json(path.parent / "transport.json")
-                    if transport.get("tool_types") or not transport.get("turn_completed"):
+                    if (transport.get("tool_types") or not transport.get("turn_completed")
+                            or transport.get("thread_ids") != record["thread_ids"]):
                         raise ValueError("Isolated transport violated")
                 sessions.extend(record["thread_ids"])
                 accepted += 1
-        if accepted != 1:
+        if value is None:
+            if accepted or len(attempts) != max_attempts or any(
+                    read_json(path)["status"] != "failed" for path in attempts):
+                raise ValueError("Interrupted phase must contain exhausted failed attempts")
+        elif accepted != 1:
             raise ValueError("Expected one accepted response per phase")
 
-    rounds, ledger, assistance = [], {}, []
-    for index, step in enumerate(result["rounds"]):
-        number = index + 1
-        used_s = sum(record["role"] == "student" for record in records)
-        used_t = sum(record["role"] == "teacher" for record in records)
-        if not adaptive_can_start(config, used_s, used_t) or step["number"] != number:
-            raise ValueError("Exploration exceeded its budget")
-        student = adaptive.validate_attempt(step["student"], ledger, assistance, number, rounds)
-        view = adaptive_student_context(item, rounds, ledger, assistance, coding, config, number, run)
-        expect(f"student-{number:02d}", "student", student, "student", view, adaptive.ATTEMPT, student_settings(config, index))
-        if read_json(run / "snapshots" / f"student-{number:02d}.json") != student:
-            raise ValueError("Pre-review Student snapshot changed")
-        used_s = sum(record["role"] == "student" for record in records)
-        can_continue = adaptive_can_start(config, used_s, used_t + 1)
-        context = adaptive_teacher_context(item, view, student, ledger, rounds, can_continue, config, assistance)
-        expect(f"teacher-step-{number:02d}", "teacher", step["teacher"], "teacher", context, adaptive.REVIEW, config["teacher"])
-        can_continue = adaptive_can_start(config, sum(record["role"] == "student" for record in records),
-                                          sum(record["role"] == "teacher" for record in records))
-        ledger, released, verification, effective, progress = adaptive.transition(
-            student, step["teacher"], ledger, assistance, rounds, number, can_continue, config["max_hints"])
-        expected = adaptive_snapshot(number, student, step["teacher"], effective, ledger, released, verification, progress, rounds)
-        if step != expected or read_json(run / "snapshots" / f"checked-{number:02d}.json") != step:
-            raise ValueError("Progress, verification, feedback or snapshot chain changed")
-        rounds.append(step)
-        assistance += released
-        agreement = adaptive.rating_agreement(student, step["teacher"], ledger, coding["public"], rounds[:-1])[0]
-        terminal = (progress["action"] == "stop" or not can_continue
-                    or progress["action"] == "verified" and (agreement == "agreed"
-                        or adaptive.student_rating(student, rounds[:-1], ledger, coding["public"]) is None))
-        if terminal and number != len(result["rounds"]):
-            raise ValueError("Calls continued after terminal action")
-    if (read_json(run / "state.json") != {"rounds": rounds, "ledger": ledger, "assistance": assistance}
-            or read_json(run / "student-frozen.json") != {"steps": rounds, "sha256": digest(rounds)}):
-        raise ValueError("Frozen adaptive trajectory changed")
-    supplement = result["supplementary_rating"]
-    if supplement is not None:
-        if adaptive_assessment(rounds, ledger, assistance, coding)[0] is not None:
-            raise ValueError("Unnecessary supplementary rating call")
-        context = adaptive_grade_context(item, rounds, ledger, assistance, coding)
-        adaptive.core_rating(supplement, ledger, coding["public"])
-        expect("student-rating-supplement", "student", supplement, "supplement", context, adaptive.CORE_RATING, config["student"], 1)
+    stats = result["statistics"]
+    if config["mode"] == "standard":
+        blind = read_json(run / "teacher-blind.json")
+        expect("teacher-blind", "teacher", blind, "blind", student_material(item), adaptive.BLIND,
+               config["teacher"], adaptive_attempt_limit(config, 0, 1))
+        final = result["teacher_final"]
+        expect("teacher-final-rating", "teacher", final, "standard", standard_context(item, coding, run, blind),
+               adaptive.STANDARD_FINAL, config["teacher"], adaptive_attempt_limit(config, len(records), 0))
+        expected = standard_case_result(item, config, coding, blind, final, stats)
+    else:
+        expected = replay_deep(run, item, config, coding, result, expect, records)
+    rounds = expected["rounds"]
+    for previous, current in zip(records, records[1:]):
+        if previous.get("finished_unix", previous["started_unix"]) > current["started_unix"]:
+            raise ValueError("Review phases must be sequential")
     if set(path.name for path in (run / "calls").iterdir()) != phases or len(set(sessions)) != len(sessions):
         raise ValueError("Unexpected calls or reused model contexts")
-    if (len(records) > adaptive.total_call_limit(config)
-            or sum(row["role"] == "teacher" for row in records) > config["max_rounds"]
-            or sum(row["role"] == "student" for row in records) > config["max_rounds"] + int(supplement is not None)):
-        raise ValueError("Total or role call budget exceeded")
-    stats = result["statistics"]
-    expected = adaptive_case_result(item, config, rounds, ledger, assistance, coding, supplement, stats)
+    if len(records) > adaptive.total_call_limit(config):
+        raise ValueError("Total call budget exceeded")
     if result != expected:
         raise ValueError("Final provisional score or state changed")
     if any(stats[key] != value for key, value in usage_summary(run).items()):
         raise ValueError("Actual usage changed")
-    measured = adaptive_statistics(run, manifest, rounds, supplement)
+    measured = adaptive_statistics(run, manifest, rounds)
     # Wall time is frozen at completion, so rebuild its deterministic performance view.
     measured["wall_seconds"] = stats["wall_seconds"]
     measured["performance"] = performance_summary(run, manifest["created_unix"], manifest["created_unix"] + stats["wall_seconds"])
@@ -1916,9 +2038,98 @@ def audit_adaptive_case(run):
             raise ValueError("Prediction changed")
     elif (run / "prediction.json").exists():
         raise ValueError("Invalid rating exported")
+    if (run / "report.md").read_text(encoding="utf-8") != render_adaptive_report(result):
+        raise ValueError("User report differs from the frozen rating")
+    if read_json(run / "status.json") != {"status": result["status"], "statistics": stats}:
+        raise ValueError("Reported status differs from the frozen rating")
+    grade = result["assessment"]
+    svg = run / "difficulty.svg"
+    expected_svg = level_svg(grade["level"]) if grade else None
+    actual_svg = svg.read_text(encoding="utf-8") if svg.exists() else None
+    if actual_svg != expected_svg:
+        raise ValueError("Difficulty graphic differs from the frozen rating")
     return {"id": item["id"], "version": COLOR_VERSION, "dialogue_policy_revision": adaptive.REVISION,
-        "status": "pass", "rounds": len(rounds), "model_calls": len(records), "session_ids": sessions,
+        "mode": config["mode"], "status": "pass", "rounds": len(rounds), "model_calls": len(records), "session_ids": sessions,
         "early_exit": stats["early_exit"], "solution_verdict": result["solution_verdict"]}
+
+
+def replay_deep(run, item, config, coding, result, expect, records):
+    preliminary = adaptive.validate_preliminary(result["teacher_preliminary"], coding["public"])
+    expect("teacher-prepare", "teacher", preliminary, "prepare", adaptive_prepare_context(item, coding, run),
+           adaptive.PRELIMINARY, config["teacher"], adaptive_attempt_limit(config, 0, 4))
+    preparation_calls = len(records)
+    rounds, ledger, assistance = [], {}, []
+
+    def exploration_counts():
+        student_calls = sum(record["role"] == "student" for record in records)
+        return student_calls, len(records) - preparation_calls - student_calls
+
+    def replay_student(number, student):
+        used_s, used_t = exploration_counts()
+        if not adaptive_can_start(config, preparation_calls, used_s, used_t):
+            raise ValueError("Exploration exceeded its budget")
+        view = adaptive_student_context(item, rounds, ledger, assistance, coding, config, number, run)
+        expect(f"student-{number:02d}", "student", student, "student", view, adaptive.ATTEMPT,
+               student_settings(config, number - 1), adaptive_attempt_limit(config, len(records), 3, used_s))
+        if student is not None and read_json(run / "snapshots" / f"student-{number:02d}.json") != student:
+            raise ValueError("Pre-review Student snapshot changed")
+        return view
+
+    def replay_teacher(number, student, teacher, view):
+        used_s, used_t = exploration_counts()
+        can_continue = adaptive_can_start(config, preparation_calls, used_s, used_t + 1)
+        context = adaptive_teacher_context(item, view, student, ledger, rounds, can_continue, config, assistance)
+        expect(f"teacher-step-{number:02d}", "teacher", teacher, "teacher", context, adaptive.REVIEW, config["teacher"],
+               adaptive_attempt_limit(config, len(records), 2, used_t))
+
+    if not result["rounds"]:
+        raise ValueError("Missing checked exploration")
+    for number, step in enumerate(result["rounds"], 1):
+        if step["number"] != number:
+            raise ValueError("Exploration round numbering changed")
+        student = adaptive.validate_attempt(step["student"], ledger, assistance, number)
+        view = replay_student(number, student)
+        replay_teacher(number, student, step["teacher"], view)
+        can_continue = adaptive_can_start(config, preparation_calls, *exploration_counts())
+        ledger, released, verification, effective, progress = adaptive.transition(
+            student, step["teacher"], ledger, assistance, rounds, number, can_continue, config["max_hints"])
+        expected = adaptive_snapshot(number, student, step["teacher"], effective, ledger, released, verification, progress, rounds)
+        if step != expected or read_json(run / "snapshots" / f"checked-{number:02d}.json") != step:
+            raise ValueError("Progress, verification, feedback or snapshot chain changed")
+        rounds.append(step)
+        assistance += released
+        terminal = progress["action"] in ("stop", "verified") or not can_continue
+        if terminal and number != len(result["rounds"]):
+            raise ValueError("Calls continued after terminal action")
+    if (read_json(run / "state.json") != {"rounds": rounds, "ledger": ledger, "assistance": assistance}
+            or read_json(run / "student-frozen.json") != {"steps": rounds, "sha256": digest(rounds)}):
+        raise ValueError("Frozen adaptive trajectory changed")
+    interruption = result["exploration_interruption"]
+    if interruption:
+        number = len(rounds) + 1
+        phase = interruption["phase"]
+        if (terminal or phase not in (f"student-{number:02d}", f"teacher-step-{number:02d}")
+                or interruption != adaptive_interruption(number, phase)):
+            raise ValueError("Unexpected exploration interruption")
+        if interruption["role"] == "student":
+            replay_student(number, None)
+        else:
+            student = adaptive.validate_attempt(read_json(run / "snapshots" / f"student-{number:02d}.json"),
+                                                ledger, assistance, number)
+            view = replay_student(number, student)
+            replay_teacher(number, student, None, view)
+    elif not terminal:
+        raise ValueError("Exploration stopped without a terminal action or logged interruption")
+    discussion = result["rating_discussion"]
+    expect("student-rating-discussion", "student", discussion, "discussion",
+           adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, interruption),
+           adaptive.DISCUSSION, config["student"], adaptive_attempt_limit(config, len(records), 1))
+    final = adaptive.validate_final_rating(result["teacher_final"], preliminary, ledger, coding["public"])
+    expect("teacher-final-rating", "teacher", final, "final",
+           adaptive_final_context(item, preliminary, rounds, ledger, assistance, coding, discussion, run, interruption),
+           adaptive.FINAL_RATING, config["teacher"], adaptive_attempt_limit(config, len(records), 0))
+    return adaptive_case_result(item, config, rounds, ledger, assistance, coding, preliminary, discussion, final,
+                                result["statistics"], interruption)
 
 
 def main():
@@ -1926,12 +2137,13 @@ def main():
     parser.add_argument("--input", type=Path, required=True, help="One label-free problem JSON")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--config", type=Path)
+    parser.add_argument("--mode", choices=MODES, help="Override config mode (default: standard)")
     parser.add_argument("--cli", default="codex")
     args = parser.parse_args()
     try:
-        result = run_case(read_json(args.input), args.out,
-                          read_json(args.config) if args.config else None, CodexBackend(args.cli))
-        print(json.dumps({"id": result["id"], "level": result["assessment"]["level"] if result["assessment"] else None,
+        with cli_backend(args.cli) as backend:
+            result = run_case(read_json(args.input), args.out, cli_config(args), backend)
+        print(json.dumps({"id": result["id"], "mode": result["config"]["mode"], "level": result["assessment"]["level"] if result["assessment"] else None,
                           "statistics": result["statistics"], "report": str(args.out.resolve() / "report.md")},
                          ensure_ascii=False))
         return int(result["status"] != "complete")

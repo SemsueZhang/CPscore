@@ -13,7 +13,7 @@ CPScore 是一套供强推理 LLM 调用的算法竞赛审题 Skills，覆盖题
 | [cp-solution-review](docs/cp-solution-review.md) | 对照题解审核 std 的正确性、资源开销与实现表达。 |
 | [cp-data-review](docs/cp-data-review.md) | 证实错解并核实原集漏检，评价实际计分影响。 |
 | [cp-quality-review](docs/cp-quality-review.md) | 依据人类题解检索先例，评价考点原创性与设计质量。 |
-| [cp-difficulty](docs/cp-difficulty.md) | 用独立探索与师生核查评定 CPscore 整档和相邻双色半档。 |
+| [cp-difficulty](docs/cp-difficulty.md) | 默认 Teacher 两阶段独评，可选师生深度评审，支持 CPscore 整档和相邻双色半档。 |
 | [cp-contest-review](docs/cp-contest-review.md) | 赛前分析整套题的区分度、做题体验与组合质量。 |
 | [cp-performance-predict](docs/cp-performance-predict.md) | 通过多维画像比较完整解法路线，提炼能力瓶颈与表现差异。 |
 
@@ -34,7 +34,7 @@ cp -R skills/cp-editorial-review "$HOME/.agents/skills/"
 $cp-editorial-review 结合 statement.md 审核 editorial.md，给出评分、证据和修改建议。
 ```
 
-默认在对话中交付 Markdown 报告，要求保存时才写文件。各 Skill 使用宿主已有工具；随包 Python 脚本仅作可选辅助，要求 Python 3.8+ 标准库，无需额外依赖。没有 Python 时仍可由宿主 LLM 按 Reference 完成可核验的审核，并说明未完成范围。
+审核类 Skill 默认在对话中交付 Markdown 报告，要求保存时才写文件。题目难度评审使用 Python 3.8+ 和已登录的 Codex CLI，自动保存可恢复的评审记录。单题和批量均可加 `--mode deep` 启用深度评审，详见[运行接口](skills/cp-difficulty/references/runner.md)。
 
 [安装、更新与卸载](install.md)说明 Codex、Claude Code、OpenCode 和 DeepSeek Harness 的安装位置与调用方式。[使用文档](docs/README.md)说明各项材料、输出和边界。[标程审核示例](examples/solution-review.md)演示缺陷定位与评分。
 

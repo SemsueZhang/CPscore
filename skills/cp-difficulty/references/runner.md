@@ -1,9 +1,10 @@
 # 运行接口
 
-需要Python 3.8+标准库和已登录的Codex CLI。单题使用 teacher_student.py，批量评审与审计使用 benchmark.py。协议版本为 `cpscore-difficulty-color-v1-dialogue`，策略修订 8。清单冻结色阶与脚本，旧版运行使用各自的冻结脚本。
+需要Python 3.8+标准库和已登录的Codex CLI。单题使用 teacher_student.py，批量评审与审计使用 benchmark.py。协议版本为 `cpscore-difficulty-color-v1-dialogue`，策略修订 16。各阶段评分的分项均使用整数 1～7，未知填 0。清单冻结色阶与脚本，旧版运行使用各自的冻结脚本，历史分项不自动换算。
 
 ```sh
-python3 scripts/teacher_student.py --input problem.json --config config.json --out run/problem
+python3 scripts/teacher_student.py --input problem.json --out run/problem
+python3 scripts/teacher_student.py --input problem.json --mode deep --out run/deep
 python3 scripts/benchmark.py audit --case run/problem
 python3 -m unittest discover -s tests -v
 ```
@@ -32,12 +33,15 @@ environment、std和template_regions可省略。结构化标签、来源题号�
 
 模板范围按原始源码1起始物理行标注，须按顺序、不重叠且处于源码内。词法计数忽略空行与纯注释行，保留字符串、字符和raw string内的注释符号。只扣除明确标注的模板范围，普通template声明列为未确认候选。Student只收到数值统计，源码、模板标签与完整题解由Teacher读取。
 
-## 预算与状态流
+## 模式与预算
+
+单题与批量均支持 `--mode standard|deep`，命令行优先于配置。新运行省略模式时默认 `standard`，包括沿用未写 mode 的旧配置时。配置可省略，或仅写需要覆盖的顶层字段。指定角色时提供该角色的完整设置。两种模式分别使用独立输出目录。
 
 ```json
 {
-  "teacher": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": 90, "max_output_tokens": 2500},
-  "student": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": 90, "max_output_tokens": 3500},
+  "mode": "standard",
+  "teacher": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": 180, "max_output_tokens": 2500},
+  "student": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": 180, "max_output_tokens": 3500},
   "max_rounds": 3,
   "max_hints": 2,
   "attempts": 1,
@@ -46,19 +50,19 @@ environment、std和template_regions可省略。结构化标签、来源题号�
 }
 ```
 
-max_rounds为Student探索实际调用上限，默认3。max_hints为0～2。student_stage_budgets为空或逐阶段覆盖reasoning_effort、timeout_seconds、max_output_tokens。模型与基础预算仍可按角色分别配置。
-
-每次Student输出后都执行一次Teacher合并检查。Student本轮同时维护provisional_rating，Teacher将逐项核查、候选验证、反例挑战、必要纠错／Hint及评分依据核查放在同一次调用中。动作是verified、continue、challenge、hint或stop。verified后停止解题探索，评分一致时立即结束并直接生成报告。
-
-max_total_calls是每题总调用上限，0按 `2*max_rounds+1` 自动计算，默认7。通常最多6次调用，简单题首次通过只用2次。只在必需评分字段缺失且没有可恢复的历史暂定评级时，允许一次Student补充评分，总上限仍生效。每次探索预留本轮Teacher调用，重试消耗角色及总预算，补充评分也只有一次实际尝试。
-
-调度器保留首次障碍、断言与来源、援助历史，Student只接收精简账本和最新公开反馈。相同方案换ID不算新进展，未修复候选复用未通过的核查。新的证明、重要修正、新争议或Teacher撤回误判允许重新验证。重复Hint被阻止，弱Hint无效时可在预算内升级。
-
-停止后有候选但未验证时记unverified，无完整候选时记incomplete。报告保存双方评分提议，达成一致后使用共同结论，并确定性附上最新核查事实。总预算不足且所有暂定评级都缺少必要字段时保留待复核及完整记录，输出有效率据实计入。
+普通模式默认两次 Teacher 调用。`teacher-blind` 仅传题面和环境，不传题号、实现统计、经验、量规或参考解。`teacher-final-rating` 在新会话读取冻结盲读、完整材料、统计和评分依据，核实路线后定档。无学生作答，`solution_verdict=not_attempted`。每阶段最多尝试 `attempts` 次，总上限默认 `2*attempts`，可用 `max_total_calls` 进一步限制，至少两次，盲读为终评预留一次。
 
 max_output_tokens通过CLI rollout budget配置，采样权重1、输入权重0、enforce_limit开启。接口报告超限用量时拒收响应。精确中途截断粒度尚未验证，超时或预算耗尽可能缺少最终用量。CLI功能及字段需由所用版本支持。[配置说明](https://learn.chatgpt.com/docs/config-file/config-sample) · [配置schema](https://learn.chatgpt.com/docs/config-schema.json)
 
-## 断言与每轮监督
+## 深度评审
+
+运行顺序为 Teacher 独立初评、Student 盲解与逐轮核查、Student 评分回应、Teacher 最终定档。Teacher 初评阶段没有 Student 输入。Student 的每轮探索在核查前冻结，候选通过即停止探索。评分回应只收到两份数值评分中的 Teacher 初评分数及 Student 自己的评估和公开轨迹。
+
+`max_rounds` 默认 3，每轮各一次 Student 探索和 Teacher 核查。`max_hints` 为 0～2。Teacher 核查动作是 verified、continue、challenge、hint 或 stop。`student_stage_budgets` 可逐轮覆盖推理强度、超时和输出预算，讨论沿用 Student 基础预算。
+
+`max_total_calls=0` 使用 `2*max_rounds+3`，默认最多 9 次，至少需要 5 次。各阶段可以在 `attempts` 与剩余总预算内重试。解题和核查的重试还消耗各自的探索预算，并为必须完成的后续阶段预留调用。已有核查记录时，后续作答或核查耗尽尝试只结束探索，终评使用此前已核查的作答。中断和未经核查的当轮响应留档。讨论或终评耗尽有效尝试时保留记录和失败状态。Teacher 最终判分与候选验证分别记录。
+
+### 断言与每轮监督
 
 Student的claims包含唯一且不可复用的ID，推荐用当前轮 `rN_` 前缀、kind、text、evidence、depends_on和assistance_ids。kind覆盖observation、algorithm、proof、time_complexity、space_complexity。新断言可引用本轮或先前断言，依赖必须已知且无环。旧断言不可覆盖。
 
@@ -70,7 +74,7 @@ Teacher的纠错及必要Hint全部公开给下一轮Student。每条纠错或�
 
 Student可通过review_responses接受核查，或给理由质疑Teacher的结论、证明要求和反例。未解决争议保留disputed。Teacher撤回错误检查且确认原断言时恢复正确状态，原始误判和争议记录继续保存。
 
-## 候选完成门槛
+### 候选完成门槛
 
 Student用solution中的algorithm_id、proof_ids、time_id及space_id指定自己的候选路线。非空引用必须指向Student已有断言。verified需要类型对应的完整算法、证明、最坏时间和空间，proof_ids至少包含一条proof断言，也可包含已论证的支持性质，例如数值安全界。候选缺少构件时仍交给Teacher核查，程序保持unverified并记录缺口。
 
@@ -80,27 +84,26 @@ Teacher候选检查包含完整性、正确性、时间、空间四项及针对�
 
 ## 最终评分与文件
 
-Student每轮给出精简的provisional_rating，包含 CPscore 整档或半档、K/T/R/C 及已有经历依据。Teacher在合并检查中核查事实，通过rating_response给出评分提议、accept／propose／unavailable立场及理由。accept须与Student主档和全部四维相同，程序逐项核验。独立失败、首轮障碍、纠错和提示来源由调度器保存，后续理解不能覆盖早先记录。
-
-程序将双方确认的提议作为最终评级。Student可恢复更早的完整暂定评级，Teacher输入明确包含该份内容。存在分歧时继续有预算的讨论，解法已verified后进入rating_only，保留原候选与核查结果，仅更新评分。讨论占用原有Student／Teacher调用预算。预算耗尽仍有分歧时标unresolved并保存双方意见。
-
-仅当Student必需评分字段缺失且无法恢复时，允许一次补充评分，使用基础Student预算。Teacher已有完整提议及事实核查，Student补充答复与其主档和全部四维相同才构成接受。存在分歧时保留待复核。原始评级及各轮提议均保留。
-
-result保留原始评级、rating_source_round、process_evidence与置信度。事实依据有问题或评分未达成一致时标needs_review。达成一致且依据通过时输出带 `scale` 的 prediction.json。解法状态与难度已评价分别记录。
+深度模式下，Teacher 对照自己的初评、Student 盲评和评分回应，结合参考解与作答轨迹评估必要步骤、未覆盖瓶颈、可避免的绕路和更简另解。最终评级和理由由 Teacher 给出，结果标明评分依据可信度和候选状态。两种模式均按[组合表](rubric.md#全组合参考档)计算参考区间，并校正初评和终评中的查表错误。若教师给出的档位超出唯一参考值且无明确的偏离依据，程序按参考值校正综合档位。校正后的初评用于讨论，校正后的终评用于导出，原始回复和校正明细保留在审计记录里。偏离参考区间须有满分路线依据并满足分项下限。低于下限的初评不予接受，暂评不用于讨论，终评标为 `needs_review`。终评无依据偏离且无法唯一校正，或评分依据不足时，同样标为 `needs_review`。
 
 | 文件 | 内容 |
 | --- | --- |
-| manifest.json、item.json、frozen/ | 材料、版本、配置、CLI及源码冻结 |
+| manifest.json、item.json、frozen/ | 材料、版本、配置、CLI 及源码冻结 |
 | coding-metrics.json | 标准程序统计与公开数值子集 |
-| snapshots/student-NN.json | Teacher检查前已冻结的Student输出 |
-| snapshots/checked-NN.json | 完整本轮核查、断言账本、援助与哈希链 |
-| calls/阶段/ | 实际请求、schema、预算、首个有效响应、失败和用量 |
-| state.json、student-frozen.json | 已检查进度与完整冻结轨迹 |
-| result.json、report.md | 双方评分提议、共识、Teacher 核查、候选状态及统计 |
-| difficulty.svg | 当前已确认或暂定主档的可访问颜色圆 |
+| teacher-blind.json | 普通模式的冻结盲读记录 |
+| snapshots/、state.json、student-frozen.json | 深度模式的学生断言、核查、援助及冻结轨迹 |
+| calls/阶段/ | 实际请求、预算、首个有效响应、失败和用量 |
+| result.json | 模式配置、Teacher 最终评级及对应模式的证据 |
+| report.md、difficulty.svg | Teacher 最终评分及综合理由 |
 | prediction.json、status.json | 可导出预测与运行状态 |
 
-锁避免同目录并发写入。恢复重放有效响应并核对材料、配置、源码及快照；预算不重置。升级后使用原目录frozen/scripts/teacher_student.py恢复原协议。audit核对逐项覆盖、依赖传播、援助来源、候选门槛、评分身份、实际调用和完整记录。
+恢复重放已接受的响应并核对材料、配置和快照；预算不重置。历史运行用各自的 `frozen/scripts/teacher_student.py` 恢复。audit 按模式重建每次请求和评级，检查盲读或作答轨迹、隔离、顺序、用量及用户报告。
+
+## 启动与失败定位
+
+每次调用启动独立临时会话，单次命令内复用临时 SQLite 目录，避免反复重建 CLI 索引。各调用另建工作目录与日志，退出时清理临时目录。默认单次超时 180 秒，包含 CLI 启动。自定义超时仍按配置执行。
+
+先看 `status.json` 或批量 `run.json` 的失败阶段，再查对应 `calls/阶段/attempt-N/` 下的 `record.json`、`stderr.txt` 和 `transport.json`。`before thread.started` 表示尚未收到会话 ID，单凭超时不能认定原因。若同时出现 app-server 初始化权限错误，检查启动环境是否允许 Codex CLI 运行。`after thread.started` 表示已收到会话 ID，可进一步查看服务错误与用量。失败尝试计入预算，耗尽后原目录只重放失败。排除故障后重跑需新目录。
 
 ## 批量评审与性能
 
@@ -110,4 +113,4 @@ python3 scripts/benchmark.py score --run run/batch --labels reference.jsonl
 python3 scripts/benchmark.py compare-performance --old-case old-case --new-case new-case --out performance.json
 ```
 
-参考评级每行含 `id`、`scale`、`level`，例如 `{"id":"demo","scale":"cpscore-color-v1","level":4.5}`。批量运行冻结预测后才评分。只比较同一色阶的标签，旧题库上的历史评级用原协议和冻结脚本复现。放宽到部分结果时仍保留覆盖率和失败记录。
+同一修订下可用 compare-performance 比较同题、同模型的两种模式，单次成本对照不能证明准确率变化。参考评级每行含 `id`、`scale`、`level`，例如 `{"id":"demo","scale":"cpscore-color-v1","level":4.5}`。批量运行冻结预测后才评分。只比较同一色阶的标签，旧题库上的历史评级用原协议和冻结脚本复现。放宽到部分结果时仍保留覆盖率和失败记录。
