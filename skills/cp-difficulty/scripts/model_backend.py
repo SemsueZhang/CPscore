@@ -301,7 +301,7 @@ def usage_summary(run, exclude_phase=None):
 
 
 def performance_stage(name, response=None):
-    if name in ("plan", "teacher-prepare"):
+    if name in ("plan", "teacher-prepare", "teacher-initial-rating"):
         return "teacher_prepare"
     if name == "student-01":
         return "student_initial"
