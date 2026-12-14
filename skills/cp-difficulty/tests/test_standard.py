@@ -1,6 +1,7 @@
 """Two-stage Teacher evaluation through single, batch and audit entry points."""
 import io
 import json
+import os
 from contextlib import redirect_stdout
 from pathlib import Path
 import sys
@@ -46,6 +47,73 @@ class StandardTests(unittest.TestCase):
         result = runner.run_case(item or problem(), self.case, config, self.backend)
         self.assertEqual(runner.audit_case(self.case)['status'], 'pass')
         return result
+
+    def test_k_is_computed_before_the_table_and_blind_input_stays_clean(self):
+        def alter(response):
+            if 'rating' in response:
+                grade = response['rating']
+                grade.update(level=9, reference_range=[8, 8], reference_override_reason='Wrong K basis')
+                grade['profile'][0]['score'] = 7
+                grade['required_knowledge'] += [dict(name=n, reason='needed') for n in ('树状数组', '并查集')]
+        self.backend.mutate = alter
+        result = self.run_standard()
+        blind, final = self.backend.requests
+        self.assertNotIn('线段树', blind['prompt'])
+        self.assertIn('线段树', final['prompt'])
+        self.assertNotIn('P3372', final['prompt'])
+        self.assertNotIn('problem_difficulty', (self.case / 'frozen/knowledge.json').read_text())
+        self.assertEqual(result['teacher_final']['rating']['profile'][0]['score'], 7)
+        self.assertEqual(result['rating_check']['corrections']['K'], dict(original=7, corrected=3))
+        self.assertEqual(result['assessment']['profile'][0]['score'], 3)
+        self.assertEqual(result['assessment']['level'], 3)
+        self.assertIn('oiwiki.ds.seg', (self.case / 'report.md').read_text())
+
+    def test_unknown_is_distinct_from_elementary(self):
+        for name, expected in [('未收录的算法', 0), ('', 1), ('可持久化线段树', 5)]:
+            with self.subTest(name=name):
+                self.case = self.root / str(expected)
+                def change(response):
+                    if 'rating' in response:
+                        response['rating']['required_knowledge'] = [dict(name=name, reason='needed')] if name else []
+                self.backend.mutate = change
+                result = self.run_standard()
+                self.assertEqual(result['rating_check']['knowledge']['K'], expected)
+                self.assertEqual((self.case / 'prediction.json').exists(), bool(expected))
+                if expected == 0:
+                    self.assertEqual(result['status'], 'needs_review')
+
+    def test_missing_and_invalid_catalog(self):
+        with patch.object(runner.knowledge, 'load_catalog', return_value={}):
+            result = self.run_standard()
+            self.assertEqual(result['status'], 'needs_review')
+            self.assertIn('CPSCORE_CATALOG', (self.case / 'report.md').read_text())
+        with patch.dict(os.environ, CPSCORE_CATALOG=str(self.root)):
+            for invalid in (True, None, 8):
+                save(self.root / 'catalog.json', dict(schema_version=1, entries=[
+                    dict(id='oiwiki.ds.seg', name='线段树', cp_k=invalid)]))
+                with self.assertRaisesRegex(ValueError, 'cp_k'):
+                    runner.knowledge.load_catalog()
+
+    def test_catalog_drift_blocks_resume_but_preserves_historical_audit(self):
+        self.run_standard()
+        config = runner.default_config()
+        batch = self.root / 'batch'
+        benchmark.run_benchmark([problem()], batch, config, self.backend, prepare_only=True)
+        with patch.object(runner.knowledge, 'load_catalog', return_value={}):
+            self.assertEqual(runner.audit_case(self.case)['status'], 'pass')
+            with self.assertRaisesRegex(ValueError, 'Resume refused'):
+                runner.run_case(problem(), self.case, config, self.backend)
+            with self.assertRaisesRegex(ValueError, 'Frozen benchmark'):
+                benchmark.run_benchmark([problem()], batch, config, self.backend)
+        save(self.case / 'frozen/knowledge.json', {})
+        with self.assertRaisesRegex(ValueError, 'knowledge catalog'):
+            runner.audit_case(self.case)
+
+    def test_default_models_for_all_roles(self):
+        for config in (runner.default_config(), runner.default_config('deep'), runner.legacy_default_config()):
+            for role in ('teacher', 'student'):
+                self.assertEqual((config[role]['model'], config[role]['reasoning_effort']),
+                                 ('gpt-6.3-astra', 'medium'))
 
     def test_two_fresh_sessions_and_resume(self):
         result = self.run_standard()

@@ -9,6 +9,7 @@ import sys
 from statistics import mean
 
 import teacher_student
+import knowledge
 from difficulty_scale import SCALE_ID, level_label
 
 from model_backend import cli_backend, read_json, run_lock, save, performance_summary
@@ -58,7 +59,9 @@ def run_benchmark(items, out, config, backend, prepare_only=False):
                   "ids": [i["id"] for i in items],
                   "protocol": "bounded-dialogue-v1", "luogubench_import_protocol": "external-agent-v1",
                   "cohort": "evaluation cohort determined by the supplied input selection"}
+        catalog = knowledge.load_catalog() if color else None
         if color:
+            frozen["knowledge_sha256"] = digest(catalog)
             frozen["scale"] = SCALE_ID
             frozen["dialogue_policy_revision"] = teacher_student.DIALOGUE_POLICY_REVISION
             if config["mode"] == "standard":
@@ -101,7 +104,7 @@ def run_benchmark(items, out, config, backend, prepare_only=False):
         for item in items:
             case = out / "cases" / item["id"]
             try:
-                result = run_case(item, case, config, backend)
+                result = run_case(item, case, config, backend, catalog=catalog)
                 audit_case(case)
                 if result.get("status") != "complete":
                     raise ValueError("Rating needs review, inspect report.md and result.json")
@@ -254,6 +257,10 @@ def score_frozen_run(run, labels_path, luogubench_root, baseline_path, baseline_
     if digest(inputs) != manifest["items_sha256"] or [i["id"] for i in inputs] != manifest["ids"]:
         raise ValueError("Frozen input material mismatch")
     ids = [i for i in manifest["ids"] if i in predicted]
+    if manifest.get("dialogue_policy_revision", 0) >= 17:
+        if any(read_json(run / "cases" / i / "manifest.json").get("knowledge_sha256") !=
+               manifest["knowledge_sha256"] for i in ids):
+            raise ValueError("Benchmark knowledge catalog mismatch")
     audits = [audit_case(run / "cases" / item_id) for item_id in ids]
     sessions = [s for audit in audits for s in audit["session_ids"]]
     if len(sessions) != len(set(sessions)):

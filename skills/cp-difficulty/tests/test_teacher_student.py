@@ -1367,6 +1367,9 @@ class PerformanceComparisonTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.cases = [Path(self.temp.name) / name for name in ("lazy", "dialogue")]
         configs = [legacy_default_config(), default_config()]
+        # Simulate a historical high-effort run independently of today’s defaults.
+        for role in ("teacher", "student"):
+            configs[0][role]["reasoning_effort"] = "high"
         for path, version, config, phase, duration in zip(
             self.cases,
             (LAZY_VERSION, VERSION),

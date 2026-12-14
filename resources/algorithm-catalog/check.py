@@ -37,13 +37,13 @@ class CatalogChecks(unittest.TestCase):
                 k in ('id', 'name', 'aliases', 'category', 'source_url', 'section')} for e in C['entries']]}
         digest = hashlib.sha256(json.dumps(core, ensure_ascii=False, sort_keys=True,
                                           separators=(',', ':')).encode()).hexdigest()
-        self.assertEqual(digest, '6e25479fa366e4e7b27206c39f226b3b9ff833d31e388fb8176c61513cc43eca')
-        self.assertEqual(len(core['entries']), 635)
+        self.assertEqual(digest, '0469ba7e925a6e8ac0d185c6c287584df8448825f172386c02ee26eedd12dde0')
+        self.assertEqual(len(core['entries']), 721)
 
     def test_public_snapshot_and_complete_entry_shapes(self):
         report = m.validate(C)
         self.assertEqual(report['luogu_algorithm_tags'], 262)
-        self.assertEqual(report['mapped_entries'] + report['unmapped_entries'], 635)
+        self.assertEqual(report['mapped_entries'] + report['unmapped_entries'], 721)
         self.assertEqual(report['problem_samples'], 34)
         self.assertEqual(report['knowledge_references'], 42)
         self.assertEqual(report['provisional_knowledge_references'], 43)
@@ -128,7 +128,7 @@ class CatalogChecks(unittest.TestCase):
         self.assertEqual(view['knowledge_level']['confidence'], 'unknown')
         self.assertIsNone(view['knowledge_level']['range'])
         identity = m.entry_view(e, C, identity_only=True)
-        self.assertFalse({'luogu_tags', 'knowledge_level', 'problem_difficulty'} & set(identity))
+        self.assertFalse({'cp_k', 'luogu_tags', 'knowledge_level', 'problem_difficulty'} & set(identity))
         self.assertNotIn('problem_difficulty', m.entry_view(e, C, knowledge_only=True))
 
     def test_oiwiki_rebuild_preserves_annotations_and_new_ids_stay_unknown(self):
@@ -143,7 +143,28 @@ class CatalogChecks(unittest.TestCase):
                 self.assertEqual(old[key], rebuilt[key])
         self.assertEqual(result['entries'][-1]['luogu_tags'], [])
         self.assertEqual(result['entries'][-1]['knowledge_level']['confidence'], 'unknown')
+        with self.assertRaisesRegex(ValueError, 'oiwiki.example.new'):
+            m.assign_k(result, C['entries'], [])
+        m.assign_k(result, C['entries'], ['oiwiki.example.new=4'])
+        self.assertEqual([e['cp_k'] for e in result['entries']], [e['cp_k'] for e in C['entries']] + [4])
         m.validate(result)
+
+    def test_fixed_k_requires_integers_and_covers_all_entries(self):
+        self.assertEqual(set(m.validate(C)['cp_k_counts']), set(range(1, 8)))
+        for invalid in (None, 0, True, 8, 3.0, '4', [2, 3]):
+            data = copy.deepcopy(C)
+            data['entries'][0]['cp_k'] = invalid
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, 'cp_k'):
+                m.validate(data)
+
+    def test_route_takes_maximum_and_avoids_ambiguous_aliases(self):
+        result = m.route_k(C, ['线段树', 'oiwiki.ds.seg', '线段树懒惰标记', '可持久化线段树'])
+        self.assertEqual([e['cp_k'] for e in result['required_knowledge']], [3, 3, 5])
+        self.assertEqual(result['K'], 5)
+        self.assertEqual(m.route_k(C, [])['K'], 1)
+        self.assertEqual(m.route_k(C, ['区间最值操作'])['K'], 6)
+        with self.assertRaises(ValueError):
+            m.route_k(C, ['SA'])
 
     def test_invalid_mappings_statistics_and_intervals_are_rejected(self):
         for kind in ('non-algorithm', 'nonexistent', 'duplicate', 'fixed-grade', 'stale-statistics', 'category-equivalence'):
@@ -187,6 +208,10 @@ class CatalogChecks(unittest.TestCase):
                                      text=True, capture_output=True)
             self.assertEqual(process.returncode, 0, process.stderr)
             return json.loads(process.stdout)
+        groups = run(HERE / 'catalog.py', 'k')
+        self.assertEqual(sum(map(len, groups.values())), len(ENTRIES))
+        self.assertIn('线段树', groups['3'])
+        self.assertEqual(run(HERE / 'catalog.py', 'k', '树状数组', '线段树')['K'], 3)
         tag = run(HERE / 'catalog.py', 'tag', '42')
         self.assertIn('oiwiki.ds.seg', {e['id'] for e in tag['entries']})
         self.assertEqual(run(HERE / 'catalog.py', 'get', 'oiwiki.ds.seg')['luogu_tags'][0]['id'], 42)

@@ -772,6 +772,136 @@ catalan|括号序列计数|合法括号序列计数|Balanced Bracket Counting
 contest/common-tricks.md
 differential-testing|对拍|对拍|Differential Testing
 memory-pool|内存池|内存池|Memory Pool
+basic/binary.md
+real|实数二分|实数二分答案|Floating Point Binary Search
+golden|黄金分割搜索|优化：黄金分割法|Golden Section Search
+basic/prefix-sum.md
+multi-diff|多维差分|二维/多维差分|二维差分;Multidimensional Difference Array
+subtree|子树和|子树和|Subtree Sum
+dp/basic.md
+linear|线性 DP|基本思路|线性动态规划;Linear DP
+dp/knapsack/basic.md
+count|背包方案计数|求方案数|背包计数
+ds/dsu.md
+delete|带删除并查集|带删除并查集|Almost Union Find
+ds/binary-heap.md
+heapify|线性建堆|方法二：向下调整|Heapify
+ds/heap.md
+priority-queue|优先队列|堆的分类|priority_queue;Priority Queue
+ds/fenwick.md
+range|树状数组区间加区间和|区间加区间和|双树状数组;Range Update Range Query BIT
+frequency|权值树状数组|权值树状数组及应用|Frequency Fenwick Tree
+kth|树状数组二分|单点修改，查询全局第 $k$ 小|树状数组倍增;Fenwick Lower Bound
+linear|树状数组线性建树|$\Theta(n)$ 建树|Linear Fenwick Build
+ds/seg.md
+iterative|非递归线段树|非递归实现|zkw 线段树;Iterative Segment Tree
+permanent|标记永久化|标记永久化|Permanent Lazy Tags
+walk|线段树二分|线段树二分|Segment Tree Walking
+graph|线段树优化建图|应用：线段树优化建图|线段树建图;Segment Tree Graph
+ds/seg-beats.md
+historical|历史最值标记|历史最值问题|历史最大值;Historical Extrema
+ds/persistent-seg.md
+dsu|可持久化并查集|拓展：基于主席树的可持久化并查集|Persistent DSU
+ds/splay.md
+sequence|隐式 Splay|序列操作|文艺平衡树;Implicit Splay
+ds/treap.md
+implicit|隐式 Treap|按排名分裂|Implicit Treap;隐式树堆
+geometry/2d.md
+cosine|余弦定理|余弦定理|Law of Cosines
+sine|正弦定理|正弦定理|Law of Sines
+orientation|平面方向判定|判断一个点在直线的哪边|转向测试;Orientation Test
+intersection|直线求交|求两条直线的交点|Line Intersection
+area|多边形有向面积|求任意多边形的面积|鞋带公式;Shoelace Formula
+line-circle|直线与圆求交|求直线与圆的交点|Line Circle Intersection
+circles|两圆求交|求两圆交点|Circle Intersection
+graph/concept.md
+components|无向图连通块|无向图|连通分量;Connected Components
+complement|补图|补图|Complement Graph
+pseudotree|基环树|特殊的图|Pseudotree;单环图
+functional|函数图|特殊的图|基环内向森林;基环内向树;Functional Graph
+cactus|仙人掌图|特殊的图|Cactus;仙人掌
+independent|独立集|独立集|Independent Set
+cover|点覆盖|点覆盖|Vertex Cover
+clique|团|团|Clique
+graph/dfs.md
+euler|树的进出栈序|括号序列|括号序;Entry Exit Tour
+graph/save.md
+matrix|邻接矩阵|邻接矩阵|Adjacency Matrix
+list|邻接表|邻接表|Adjacency List
+star|链式前向星|链式前向星|Forward Star
+graph/bi-graph.md
+coloring|二分图染色判定|判定|二染色;Bipartite Check
+graph/shortest-path.md
+negative-cycle|负环检测|Bellman–Ford 算法|判负环;Negative Cycle Detection
+graph/mst.md
+bottleneck|最小瓶颈路|最小瓶颈路|Minimax Path
+bottleneck-tree|瓶颈生成树|瓶颈生成树|Minimum Bottleneck Spanning Tree
+graph/tree-basic.md
+binary|二叉树|二叉树|Binary Tree
+traversal|树的遍历|树的遍历|Tree Traversal
+reconstruct|二叉树遍历序列重建|反推|Binary Tree Reconstruction
+graph/tree-divide.md
+centroid-tree|点分树|点分树|Centroid Tree
+graph/lca.md
+naive|朴素 LCA|朴素算法|Naive LCA
+math/bignum.md
+addition|高精度加法|加法|Big Integer Addition
+multiply|高精度乘法|高精度—高精度|Schoolbook Multiplication
+division|高精度除法|除法|Long Division
+math/combinatorics/combination.md
+sum-product|加法与乘法原理|加法 & 乘法原理|加法原理;乘法原理;Sum and Product Rules
+circular|圆排列|圆排列|Circular Permutation
+multi-combination|多重集组合数|多重集的组合数 1|Multiset Combination
+math/combinatorics/stirling.md
+row|整行第二类斯特林数快速计算|同一行第二类斯特林数的计算|Stirling Row Convolution
+math/linear-algebra/product.md
+small-det|二阶与三阶行列式|二阶与三阶行列式|二阶行列式;三阶行列式;Small Determinant
+math/linear-algebra/matrix.md
+inverse|矩阵求逆|方阵的逆|Matrix Inversion
+power|矩阵快速幂|定长路径统计|Matrix Exponentiation
+math/linear-algebra/vector-space.md
+rank|矩阵的秩|极大线性无关组、秩|Matrix Rank
+kernel|核空间与像空间|矩阵的核空间与像空间|零空间;Null Space;Column Space
+math/number-theory/basic.md
+divisors|整除与约数|约数|因数;Divisibility
+floor|上下取整|取整函数|Floor;Ceiling
+congruence|同余|同余|Congruence
+math/number-theory/inverse.md
+linear|线性预处理逆元|线性时间预处理逆元|线性求逆元
+math/number-theory/sieve.md
+phi|欧拉函数筛法|筛法求欧拉函数|筛欧拉函数
+mu|莫比乌斯函数筛法|筛法求莫比乌斯函数|筛莫比乌斯函数
+tau|约数个数定理|约数个数定理|Divisor Count Formula
+sigma|约数和筛法|筛法求约数和|Sum of Divisors Sieve
+math/permutation.md
+cycles|置换环分解|轮换表示|循环分解;Cycle Decomposition
+parity|排列奇偶性|奇偶性|Permutation Parity
+rank|康托展开|排名|Lehmer Code;排列排名;Cantor Expansion
+math/poly/intro.md
+multiply|朴素多项式乘法|多项式的乘法|朴素卷积;Naive Convolution
+derivative|多项式求导|导数|Polynomial Derivative
+math/probability/exp-var.md
+linear|期望线性性|线性性|期望的线性性;Linearity of Expectation
+misc/space-optimization.md
+entropy|信息熵|信息熵|Shannon Entropy
+misc/two-pointer.md
+window|滑动窗口|维护区间信息|Sliding Window
+string/basic.md
+lexicographic|字典序|字典序|Lexicographical Order
+palindrome|回文串|回文串|Palindrome
+hamming|汉明距离|汉明距离|Hamming Distance
+string/hash.md
+double|双哈希|多值 Hash|Double Hashing
+string/kmp.md
+period|字符串周期|字符串的周期|最小周期;Periodicity
+string/trie.md
+merge|01 字典树合并|01-trie 合并|01 Trie Merge
+string/sa.md
+height|后缀数组的 height 数组|height 数组|Kasai 算法;LCP Array
+string/sam.md
+link-tree|后缀链接树|后缀链接树|Parent Tree;Suffix Link Tree
+topic/segment-tree-offline.md
+rollback|可撤销并查集|例题|可回滚并查集;Rollback DSU;DSU with Rollback
 """
 SPLITS = {}
 for _line in SPLIT_RULES.strip().splitlines():
@@ -1117,7 +1247,36 @@ def write_catalog(path, catalog):
     temporary.replace(path)
 
 
-def validate(catalog, source=None):
+def assign_k(catalog, previous, assignments):
+    """Retain reviewed scores by stable ID. Never infer a score during import."""
+    scores = {e['id']: e['cp_k'] for e in previous}
+    missing = {e['id'] for e in catalog['entries']} - scores.keys()
+    for item in assignments:
+        key, _, score = item.partition('=')
+        if key not in missing or score not in ('1', '2', '3', '4', '5', '6', '7'):
+            raise ValueError('Expected one new ID=1..7 per assignment: ' + item)
+        scores[key] = int(score)
+        missing.remove(key)
+    if missing:
+        raise ValueError('Assign --new-k ID=N for new entries before publishing: ' + ', '.join(sorted(missing)))
+    # Keep the native rating beside the name, apart from external annotations.
+    catalog['entries'] = [{'id': e['id'], 'name': e['name'], 'cp_k': scores[e['id']], **e}
+                          for e in catalog['entries']]
+
+
+def route_k(catalog, keys):
+    index = {key: e for e in catalog['entries'] for key in (e['id'], e['name'])}
+    required = {}
+    for key in keys:
+        if key not in index:
+            raise ValueError('Use an exact ID or canonical name: ' + key)
+        entry = index[key]
+        required[entry['id']] = {k: entry[k] for k in ('id', 'name', 'cp_k')}
+    return {'K': max((e['cp_k'] for e in required.values()), default=1),
+            'required_knowledge': list(required.values())}
+
+
+def validate(catalog, source=None, *, identities_only=False):
     ids, names = set(), set()
     if not isinstance(catalog, dict):
         raise ValueError('Catalog must be an object')
@@ -1131,8 +1290,10 @@ def validate(catalog, source=None):
         if 'section' in entry and (not isinstance(entry['section'], str) or not entry['section'].strip()):
             raise ValueError('Invalid source section')
         if set(entry) - {'id', 'name', 'aliases', 'category', 'source_url', 'section',
-                         'luogu_tags', 'knowledge_level', 'problem_difficulty'}:
+                         'luogu_tags', 'knowledge_level', 'problem_difficulty', 'cp_k'}:
             raise ValueError('Unexpected entry fields')
+        if not identities_only and (type(entry.get('cp_k')) is not int or not 1 <= entry['cp_k'] <= 7):
+            raise ValueError('Missing or invalid cp_k (integer 1..7): ' + str(entry.get('id')))
         for key in ('id', 'name', 'source_url'):
             if not isinstance(entry.get(key), str) or not entry[key].strip():
                 raise ValueError('Missing entry field: ' + key)
@@ -1173,6 +1334,7 @@ def validate(catalog, source=None):
     if not ROOTS.issubset({e['category'][0] for e in catalog['entries']}):
         raise ValueError('Incomplete major category coverage')
     return {'entries': len(ids), 'categories': dict(sorted(Counter(e['category'][0] for e in catalog['entries']).items())),
+            **({} if identities_only else {'cp_k_counts': dict(sorted(Counter(e['cp_k'] for e in catalog['entries']).items()))}),
             **validate_luogu(catalog)}
 
 
@@ -1224,7 +1386,7 @@ def build(source):
         'attribution': 'OI Wiki Team and contributors; names and classifications extracted and normalized by CPScore',
         'license': 'CC BY-SA 4.0 with upstream SATA notice; see docs/algorithm-catalog.md',
     }, 'entries': sorted(entries, key=lambda e: e['id'])}
-    validate(result, source)
+    validate(result, source, identities_only=True)
     return result
 
 
@@ -1247,6 +1409,8 @@ def main():
     search.add_argument('--exclude-problem', action='append', default=[])
     search.add_argument('--knowledge-only', action='store_true')
     search.add_argument('--identity-only', action='store_true', help='hide all external annotations in blind evaluation')
+    route = commands.add_parser('k', help='Maximum CPscore K for necessary IDs or canonical names')
+    route.add_argument('keys', nargs='*')
     get = commands.add_parser('get'); get.add_argument('id')
     get.add_argument('--exclude-problem', action='append', default=[])
     get.add_argument('--knowledge-only', action='store_true')
@@ -1261,6 +1425,8 @@ def main():
     commands.add_parser('categories')
     check = commands.add_parser('validate'); check.add_argument('--source', type=Path)
     update = commands.add_parser('update'); update.add_argument('--source', required=True, type=Path)
+    update.add_argument('--new-k', action='append', default=[], metavar='ID=N',
+                        help='Manually reviewed K for one new ID, repeat for every addition')
     update.add_argument('--accept-source-moves', action='store_true',
                         help='Accept audited URL/section moves; dropped IDs are still rejected')
     refresh = commands.add_parser('refresh-luogu', help='bounded, explicit refresh; stop on taxonomy changes or access restrictions')
@@ -1275,6 +1441,7 @@ def main():
             args.catalog = args.catalog / 'catalog.json'
         if args.command == 'update':
             result = build(args.source)
+            previous = []
             if args.catalog.exists():
                 old = read_catalog(args.catalog)
                 identities = {e['id']: (e['source_url'], e.get('section')) for e in result['entries']}
@@ -1284,6 +1451,8 @@ def main():
                 if dropped or (moved and not args.accept_source_moves):
                     raise ValueError('Review ID migration before replacing catalog: ' + str(dropped + moved))
                 result = preserve_luogu(old, result)
+                previous = old['entries']
+            assign_k(result, previous, args.new_k)
             write_catalog(args.catalog, result)
             emit(validate(result, args.source)); return
         catalog = read_catalog(args.catalog)
@@ -1310,6 +1479,11 @@ def main():
         elif args.command == 'categories':
             counts = Counter('/'.join(e['category'][:n]) for e in catalog['entries'] for n in range(1, len(e['category']) + 1))
             emit(dict(sorted(counts.items())))
+        elif args.command == 'k':
+            if args.keys:
+                emit(route_k(catalog, args.keys))
+            else:
+                emit({k: [e['name'] for e in catalog['entries'] if e['cp_k'] == k] for k in range(1, 8)})
         elif args.command == 'get':
             match = next((e for e in catalog['entries'] if e['id'] == args.id), None)
             if match is None:

@@ -6,8 +6,9 @@ import unicodedata
 from protocol import BASE, BOOL, DIMENSIONS, SHORT, SHORT_REQUIRED, array, digest, enum, obj, validate
 from difficulty_scale import AXIS_MAX, BANDS, LEVELS, level_label, minimum_level, reference_range
 import supervision as s
+import knowledge
 
-REVISION = 16
+REVISION = 17
 CORE_KEYS = ('level', 'label', 'reason', 'profile', 'cumulative_burden', 'capability_limits', 'uncertainties')
 CORE_RATING = obj({key: deepcopy(s.GRADE['properties'][key]) for key in CORE_KEYS})
 # Keep the historical supervision schema unchanged for six-point runs.
@@ -20,7 +21,8 @@ DRAFT_RATING['properties'].update(ready=BOOL, level={'type': 'number', 'enum': [
     label=SHORT, reason=SHORT, cumulative_burden=SHORT, capability_limits=SHORT,
     uncertainties=array(SHORT_REQUIRED, 0, 8))
 DRAFT_RATING['properties']['profile'].update(minItems=0)
-DRAFT_RATING['required'].append('ready')
+DRAFT_RATING['properties']['required_knowledge'] = array(obj({'name': SHORT_REQUIRED, 'reason': SHORT_REQUIRED}))
+DRAFT_RATING['required'] += ['ready', 'required_knowledge']
 ATTEMPT = deepcopy(s.ATTEMPT)
 ATTEMPT['properties']['provisional_rating'] = DRAFT_RATING
 ATTEMPT['required'].append('provisional_rating')
@@ -72,9 +74,20 @@ def validate_attempt(student, ledger, assistance, number):
     return student
 
 
-def student_rating(student, rounds, ledger, coding):
+def student_rating(student, rounds, ledger, coding, catalog):
     for value in [student, *(step['student'] for step in reversed(rounds))]:
-        grade = available_rating(value['provisional_rating'], ledger, coding)
+        rating = value['provisional_rating']
+        grade = available_rating(rating, ledger, coding)
+        if grade:
+            resolved, correction = apply_knowledge(grade, rating, catalog)
+            if not resolved['K']:
+                continue
+            if correction:
+                low, high = reference_range({r['dimension']: r['score'] for r in grade['profile']})
+                if low != high and not low <= grade['level'] <= high:
+                    continue
+                if low == high:
+                    grade.update(level=low, label=level_label(low))
         if grade and not rating_issues(grade, ledger, coding) and not floor_issue(grade):
             return grade
     return None
@@ -82,6 +95,7 @@ def student_rating(student, rounds, ledger, coding):
 
 def core_rating(value, ledger, coding):
     grade = {key: value[key] for key in CORE_KEYS}
+    grade['profile'] = deepcopy(grade['profile'])
     validate(grade, CORE_RATING)
     grade['label'] = level_label(grade['level'])
     if sorted(row['dimension'] for row in grade['profile']) != sorted(DIMENSIONS):
@@ -114,25 +128,41 @@ def available_rating(value, ledger, coding):
         return None
 
 
-def normalize_teacher_rating(rating, ledger, coding):
+def apply_knowledge(grade, rating, catalog):
+    resolved = knowledge.resolve(rating['required_knowledge'], catalog)
+    row = next(r for r in grade['profile'] if r['dimension'] == 'K')
+    original, score = row['score'], resolved['K']
+    row['score'] = score
+    if original == score:
+        return resolved, {}
+    row['explanation'] = '按满分路线必要知识查表取最高级。' if score else '必要知识未收录。'
+    return resolved, {'K': {'original': original, 'corrected': score}}
+
+
+def normalize_teacher_rating(rating, ledger, coding, catalog):
     """Resolve deterministic table mistakes without changing the accepted reply."""
     grade = available_rating(rating, ledger, coding)
     if not grade:
         return None, {}, ['Teacher尚未形成完整评分。']
 
+    resolved, corrections = apply_knowledge(grade, rating, catalog)
+    reference = {'knowledge': resolved, 'corrections': corrections}
+    if not resolved['K']:
+        issue = '必要知识未收录，K 待复核。' if catalog else '缺少共享算法目录，请配置 CPSCORE_CATALOG。'
+        return None, reference, [issue + '、'.join(resolved['unmapped'])]
     scores = {row['dimension']: row['score'] for row in grade['profile']}
     expected = reference_range(scores)
     low, high = expected
     display = f'{low:g}' if low == high else f'{low:g}–{high:g}'
     stated_range = rating['reference_range']
     original_level = grade['level']
-    corrections = {}
+    reference['reference_range'] = expected
     issues = rating_issues(grade, ledger, coding)
     if stated_range != expected:
         corrections['reference_range'] = {'original': stated_range, 'corrected': expected}
     override_reason = rating['reference_override_reason'].strip()
     # A level the Teacher described as inside the table cannot be an intentional departure.
-    if len(stated_range) == 2 and stated_range[0] <= original_level <= stated_range[1]:
+    if 'K' in corrections or (len(stated_range) == 2 and stated_range[0] <= original_level <= stated_range[1]):
         override_reason = ''
     if not low <= original_level <= high and not override_reason:
         if low == high:
@@ -147,14 +177,14 @@ def normalize_teacher_rating(rating, ledger, coding):
     issue = floor_issue(grade)
     if issue:
         issues.append(issue)
-    return grade, {'reference_range': expected, 'corrections': corrections}, issues
+    return grade, reference, issues
 
 
-def validate_preliminary(value, coding):
+def validate_preliminary(value, coding, catalog):
     validate(value, PRELIMINARY)
     if value['rating']['ready']:
-        _, _, issues = normalize_teacher_rating(value['rating'], {}, coding)
-        if issues:
+        _, reference, issues = normalize_teacher_rating(value['rating'], {}, coding, catalog)
+        if issues and not reference.get('knowledge', {}).get('unmapped'):
             raise ValueError('Invalid independent Teacher preliminary rating: ' + ' '.join(issues))
     return value
 
@@ -169,13 +199,13 @@ def rating_adjustment(initial, final):
     return 'retained'
 
 
-def validate_final_rating(value, preliminary, ledger, coding):
+def validate_final_rating(value, preliminary, ledger, coding, catalog):
     validate(value, FINAL_RATING)
     reported = available_rating(value['rating'], ledger, coding)
     if value['rating']['ready'] and not reported:
         raise ValueError('Teacher final rating requires a complete profile')
-    grade, _, _ = normalize_teacher_rating(value['rating'], ledger, coding)
-    initial, _, _ = normalize_teacher_rating(preliminary['rating'], {}, coding)
+    grade, _, _ = normalize_teacher_rating(value['rating'], ledger, coding, catalog)
+    initial, _, _ = normalize_teacher_rating(preliminary['rating'], {}, coding, catalog)
     directions = {rating_adjustment(initial, reported), rating_adjustment(initial, grade)}
     if value['adjustment'] not in directions:
         raise ValueError('Teacher adjustment disagrees with the frozen preliminary grade')
@@ -389,7 +419,7 @@ reference fields empty.
 """
 
 
-def prompt(task, context, rubric):
+def prompt(task, context, rubric, catalog=None):
     if task == 'blind':
         return BASE + BLIND_READ + '\n\n' + json.dumps(context, ensure_ascii=False, indent=2)
     if task == 'standard':
@@ -398,6 +428,8 @@ def prompt(task, context, rubric):
                     'discussion': DISCUSS, 'final': FINAL}[task]
     if task in ('prepare', 'final', 'standard'):
         instructions += REFERENCE_INSTRUCTIONS
+    if task in ('prepare', 'final', 'standard', 'student'):
+        instructions += knowledge.instructions(catalog)
     anchors = '\n'.join(f"{band['level']} {band['symbol']}档 · {band['anchor']}" for band in BANDS.values())
     return (BASE + '\n' + instructions + '\n' + rubric + '\n\n' + anchors
             + '\n\n' + json.dumps(context, ensure_ascii=False, indent=2))

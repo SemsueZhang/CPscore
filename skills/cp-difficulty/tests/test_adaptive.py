@@ -22,6 +22,7 @@ def rating(context, student=None):
     if student:
         ids += [row['id'] for row in student['claims']]
     return {'ready': True, 'level': 3, 'label': '普及', 'reason': 'Actual discoveries, errors and assistance inform the provisional rating.',
+        'required_knowledge': [{'name': '线段树', 'reason': 'Synthetic K3 fixture'}],
         'profile': [{'dimension': key, 'score': 3 if key == 'K' else 2,
             'explanation': 'Observed evidence', 'evidence_claim_ids': ids[:1]} for key in 'KTRC'],
         'cumulative_burden': 'Original failures remain visible.', 'capability_limits': 'Finite model budget',
@@ -111,6 +112,24 @@ class AdaptiveTests(unittest.TestCase):
         self.assertTrue(initial['confirmed_experience'])
         self.assertEqual(final['confirmed_experience'], initial['confirmed_experience'])
 
+    def test_changed_route_recomputes_k_in_deep_discussion_and_final(self):
+        def alter(request, context, response):
+            if request['schema'] in (a.PRELIMINARY, a.ATTEMPT):
+                grade = response.get('rating', response.get('provisional_rating'))
+                grade['required_knowledge'][0]['name'] = '可持久化线段树'
+            if request['schema'] == a.DISCUSSION:
+                for key in ('teacher_preliminary_scores', 'student_blind_rating'):
+                    self.assertEqual(context[key]['profile'][0]['score'], 5)
+                    self.assertEqual(context[key]['level'], 6)
+            if request['schema'] == a.FINAL_RATING:
+                response['adjustment'] = 'lowered'
+            return response
+        result, _ = self.run_mode(mutate=alter)
+        self.assertEqual(result['rating_check']['preliminary_knowledge']['K'], 5)
+        self.assertEqual(result['rating_check']['knowledge']['K'], 3)
+        self.assertEqual(result['teacher_preliminary']['rating']['profile'][0]['score'], 3)
+        self.assertEqual(result['assessment']['level'], 3)
+
     def test_teacher_can_raise_or_lower_rating_without_student_agreement(self):
         for level, direction in ((4, 'raised'), (2, 'lowered')):
             with self.subTest(direction=direction):
@@ -121,6 +140,7 @@ class AdaptiveTests(unittest.TestCase):
                         self.assertIn('detours', context['discussion'])
                         if direction == 'lowered':
                             response['rating']['profile'][0]['score'] = 2
+                            response['rating']['required_knowledge'][0]['name'] = '并查集'
                         response['rating']['level'] = level
                         response['rating']['reference_override_reason'] = (
                             'The full route requires one additional nonstandard invariant.'
@@ -209,6 +229,7 @@ class AdaptiveTests(unittest.TestCase):
                 grade = response.get('rating', response.get('provisional_rating'))
                 for row in grade['profile']:
                     row['score'] = 7
+                grade['required_knowledge'][0]['name'] = '一般图最大权匹配'
                 grade['level'] = 10
                 if 'reference_range' in grade:
                     grade['reference_range'] = [10, 10]
@@ -218,7 +239,7 @@ class AdaptiveTests(unittest.TestCase):
             return response
 
         result, _ = self.run_mode(mutate=highest)
-        self.assertEqual(result['dialogue_policy_revision'], 16)
+        self.assertEqual(result['dialogue_policy_revision'], 17)
         self.assertEqual(result['assessment']['level'], 10)
         self.assertIn('七级判断', (self.root / 'case/report.md').read_text())
         self.assertEqual(s.GRADE['properties']['profile']['items']['properties']['score']['maximum'], 6)
@@ -234,11 +255,13 @@ class AdaptiveTests(unittest.TestCase):
         for axis in 'KTRC':
             grade = rating({})
             grade['profile']['KTRC'.index(axis)]['score'] = 7
+            if axis == 'K':
+                grade['required_knowledge'][0]['name'] = '一般图最大权匹配'
             grade.update(level=6.5, reference_range=[], reference_override_reason='A shorter proof.')
             with self.assertRaisesRegex(ValueError, '下限'):
                 a.validate_preliminary(dict(rating=grade, route='route', expected_bottlenecks=['step']),
-                                       {'available': True})
-            self.assertIsNone(a.student_rating({'provisional_rating': grade}, [], {}, {'available': True}))
+                                       {'available': True}, a.knowledge.load_catalog())
+            self.assertIsNone(a.student_rating({'provisional_rating': grade}, [], {}, {'available': True}, a.knowledge.load_catalog()))
 
         def below_floor(request, context, response):
             if request['schema'] == a.FINAL_RATING:

@@ -1,6 +1,6 @@
 # 运行接口
 
-需要Python 3.8+标准库和已登录的Codex CLI。单题使用 teacher_student.py，批量评审与审计使用 benchmark.py。协议版本为 `cpscore-difficulty-color-v1-dialogue`，策略修订 16。各阶段评分的分项均使用整数 1～7，未知填 0。清单冻结色阶与脚本，旧版运行使用各自的冻结脚本，历史分项不自动换算。
+需要Python 3.8+标准库和已登录的Codex CLI。单题使用 teacher_student.py，批量评审与审计使用 benchmark.py。协议版本为 `cpscore-difficulty-color-v1-dialogue`，策略修订 17。各阶段评分的分项均使用整数 1～7，未知填 0。清单冻结色阶与脚本，旧版运行使用各自的冻结脚本，历史分项不自动换算。
 
 ```sh
 python3 scripts/teacher_student.py --input problem.json --out run/problem
@@ -8,6 +8,14 @@ python3 scripts/teacher_student.py --input problem.json --mode deep --out run/de
 python3 scripts/benchmark.py audit --case run/problem
 python3 -m unittest discover -s tests -v
 ```
+
+## 固定 K 与运行快照
+
+从仓库运行时自动查找 `resources/algorithm-catalog/catalog.json`。独立安装可从 CPscore 根目录调用，或将 `CPSCORE_CATALOG` 指向共享目录或 JSON 文件。显式路径优先，文件错误直接报告。未找到默认目录时仍可记录评审，涉及目录知识的终评待复核。独立运行测试请提供共享目录。
+
+评分回复在 `required_knowledge` 逐项给出规范名 `name` 和必要性 `reason`，见[评分规范](rubric.md#四维)。程序按精确名称核对，先校正 K，再查组合表。K 变化时原有偏离理由失效，无法唯一校正的越界评分待复核。报告列出依据，`rating_check.knowledge` 保存稳定 ID、K、未匹配项，`corrections` 保存改动。未经复核的缺项不导出预测。
+
+单题将名称、ID、K 冻结到 `frozen/knowledge.json`，批次与单题清单均记录 `knowledge_sha256`。恢复须匹配原表，历史审计只读冻结快照。洛谷注释更新不影响 K 快照。第一阶段盲读不提供知识表。
 
 ## 输入与C统计
 
@@ -40,8 +48,8 @@ environment、std和template_regions可省略。结构化标签、来源题号�
 ```json
 {
   "mode": "standard",
-  "teacher": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": 180, "max_output_tokens": 2500},
-  "student": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": 180, "max_output_tokens": 3500},
+  "teacher": {"model": "gpt-6.3-astra", "reasoning_effort": "medium", "timeout_seconds": 180, "max_output_tokens": 2500},
+  "student": {"model": "gpt-6.3-astra", "reasoning_effort": "medium", "timeout_seconds": 180, "max_output_tokens": 3500},
   "max_rounds": 3,
   "max_hints": 2,
   "attempts": 1,

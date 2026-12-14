@@ -376,6 +376,7 @@
     {
       "id": "oiwiki.basic.amortized-analysis",
       "name": "均摊复杂度",
+      "cp_k": 3,
       "aliases": [
         "Amortized Analysis",
         "摊还分析"
@@ -411,6 +412,7 @@
     {
       "id": "oiwiki.basic.amortized-analysis.accounting",
       "name": "记账分析法",
+      "cp_k": 4,
       "aliases": [
         "Accounting Method"
       ],
@@ -446,6 +448,7 @@
     {
       "id": "oiwiki.basic.amortized-analysis.aggregate",
       "name": "聚合分析法",
+      "cp_k": 3,
       "aliases": [
         "Aggregate Analysis"
       ],
@@ -481,6 +484,7 @@
     {
       "id": "oiwiki.basic.amortized-analysis.potential",
       "name": "势能分析法",
+      "cp_k": 4,
       "aliases": [
         "Potential Method"
       ],
@@ -516,6 +520,7 @@
     {
       "id": "oiwiki.basic.binary",
       "name": "二分查找",
+      "cp_k": 1,
       "aliases": [
         "二分",
         "Binary Search",
@@ -572,6 +577,7 @@
     {
       "id": "oiwiki.basic.binary-lifting",
       "name": "倍增",
+      "cp_k": 2,
       "aliases": [
         "Binary Lifting"
       ],
@@ -624,6 +630,7 @@
     {
       "id": "oiwiki.basic.binary.answer",
       "name": "二分答案",
+      "cp_k": 2,
       "aliases": [
         "Binary Search on Answer"
       ],
@@ -677,8 +684,67 @@
       }
     },
     {
+      "id": "oiwiki.basic.binary.golden",
+      "name": "黄金分割搜索",
+      "cp_k": 3,
+      "aliases": [
+        "Golden Section Search"
+      ],
+      "category": [
+        "算法基础"
+      ],
+      "source_url": "https://oi-wiki.org/basic/binary/",
+      "section": "优化：黄金分割法",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.basic.binary.real",
+      "name": "实数二分",
+      "cp_k": 2,
+      "aliases": [
+        "Floating Point Binary Search"
+      ],
+      "category": [
+        "算法基础"
+      ],
+      "source_url": "https://oi-wiki.org/basic/binary/",
+      "section": "实数二分答案",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.basic.binary.ternary",
       "name": "三分法",
+      "cp_k": 2,
       "aliases": [
         "Ternary Search"
       ],
@@ -713,6 +779,7 @@
     {
       "id": "oiwiki.basic.bubble-sort",
       "name": "冒泡排序",
+      "cp_k": 1,
       "aliases": [
         "Bubble Sort"
       ],
@@ -764,6 +831,7 @@
     {
       "id": "oiwiki.basic.bucket-sort",
       "name": "桶排序",
+      "cp_k": 1,
       "aliases": [
         "Bucket Sort"
       ],
@@ -815,6 +883,7 @@
     {
       "id": "oiwiki.basic.complexity",
       "name": "复杂度分析",
+      "cp_k": 1,
       "aliases": [
         "复杂度简介"
       ],
@@ -843,6 +912,7 @@
     {
       "id": "oiwiki.basic.complexity.master-theorem",
       "name": "主定理",
+      "cp_k": 3,
       "aliases": [
         "Master Theorem"
       ],
@@ -872,6 +942,7 @@
     {
       "id": "oiwiki.basic.construction",
       "name": "构造",
+      "cp_k": 1,
       "aliases": [
         "Constructive Algorithm",
         "构造法"
@@ -906,6 +977,7 @@
     {
       "id": "oiwiki.basic.counting-sort",
       "name": "计数排序",
+      "cp_k": 1,
       "aliases": [
         "Counting Sort"
       ],
@@ -957,6 +1029,7 @@
     {
       "id": "oiwiki.basic.divide-and-conquer",
       "name": "分治",
+      "cp_k": 2,
       "aliases": [
         "Divide and Conquer",
         "分而治之"
@@ -991,6 +1064,7 @@
     {
       "id": "oiwiki.basic.divide-and-conquer.recursion",
       "name": "递归",
+      "cp_k": 1,
       "aliases": [
         "Recursion"
       ],
@@ -1041,6 +1115,7 @@
     {
       "id": "oiwiki.basic.enumerate",
       "name": "枚举",
+      "cp_k": 1,
       "aliases": [
         "Enumeration",
         "暴力枚举"
@@ -1081,6 +1156,7 @@
     {
       "id": "oiwiki.basic.greedy",
       "name": "贪心",
+      "cp_k": 1,
       "aliases": [
         "Greedy Algorithm"
       ],
@@ -1135,6 +1211,7 @@
     {
       "id": "oiwiki.basic.greedy.regret",
       "name": "反悔贪心",
+      "cp_k": 3,
       "aliases": [
         "后悔贪心"
       ],
@@ -1187,6 +1264,7 @@
     {
       "id": "oiwiki.basic.heap-sort",
       "name": "堆排序",
+      "cp_k": 2,
       "aliases": [
         "Heap Sort"
       ],
@@ -1238,6 +1316,7 @@
     {
       "id": "oiwiki.basic.insertion-sort",
       "name": "插入排序",
+      "cp_k": 1,
       "aliases": [
         "Insertion Sort"
       ],
@@ -1289,6 +1368,7 @@
     {
       "id": "oiwiki.basic.insertion-sort.binary-insertion",
       "name": "折半插入排序",
+      "cp_k": 1,
       "aliases": [
         "Binary Insertion Sort"
       ],
@@ -1335,6 +1415,7 @@
     {
       "id": "oiwiki.basic.merge-sort",
       "name": "归并排序",
+      "cp_k": 2,
       "aliases": [
         "Merge Sort"
       ],
@@ -1386,6 +1467,7 @@
     {
       "id": "oiwiki.basic.merge-sort.inversions",
       "name": "逆序对计数",
+      "cp_k": 2,
       "aliases": [
         "Inversion Counting"
       ],
@@ -1432,6 +1514,7 @@
     {
       "id": "oiwiki.basic.prefix-sum",
       "name": "前缀和",
+      "cp_k": 1,
       "aliases": [
         "Prefix Sum",
         "前缀累加"
@@ -1472,6 +1555,7 @@
     {
       "id": "oiwiki.basic.prefix-sum.difference",
       "name": "差分",
+      "cp_k": 2,
       "aliases": [
         "Difference Array",
         "差分数组"
@@ -1514,6 +1598,7 @@
     {
       "id": "oiwiki.basic.prefix-sum.difference-on-tree",
       "name": "树上差分",
+      "cp_k": 3,
       "aliases": [],
       "category": [
         "算法基础"
@@ -1544,8 +1629,39 @@
       }
     },
     {
+      "id": "oiwiki.basic.prefix-sum.multi-diff",
+      "name": "多维差分",
+      "cp_k": 2,
+      "aliases": [
+        "二维差分",
+        "Multidimensional Difference Array"
+      ],
+      "category": [
+        "算法基础"
+      ],
+      "source_url": "https://oi-wiki.org/basic/prefix-sum/",
+      "section": "二维/多维差分",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.basic.prefix-sum.multidimensional",
       "name": "多维前缀和",
+      "cp_k": 2,
       "aliases": [
         "二维前缀和",
         "Multidimensional Prefix Sum"
@@ -1581,6 +1697,7 @@
     {
       "id": "oiwiki.basic.prefix-sum.prefix-on-tree",
       "name": "树上前缀和",
+      "cp_k": 2,
       "aliases": [],
       "category": [
         "算法基础"
@@ -1613,6 +1730,7 @@
     {
       "id": "oiwiki.basic.prefix-sum.subset-sum",
       "name": "子集和动态规划",
+      "cp_k": 4,
       "aliases": [
         "SOS DP",
         "Sum over Subsets DP"
@@ -1657,8 +1775,38 @@
       }
     },
     {
+      "id": "oiwiki.basic.prefix-sum.subtree",
+      "name": "子树和",
+      "cp_k": 2,
+      "aliases": [
+        "Subtree Sum"
+      ],
+      "category": [
+        "算法基础"
+      ],
+      "source_url": "https://oi-wiki.org/basic/prefix-sum/",
+      "section": "子树和",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.basic.quick-sort",
       "name": "快速排序",
+      "cp_k": 2,
       "aliases": [
         "Quicksort",
         "快排"
@@ -1711,6 +1859,7 @@
     {
       "id": "oiwiki.basic.quick-sort.bfprt",
       "name": "中位数的中位数算法",
+      "cp_k": 4,
       "aliases": [
         "BFPRT",
         "Median of Medians"
@@ -1747,6 +1896,7 @@
     {
       "id": "oiwiki.basic.quick-sort.introsort",
       "name": "内省排序",
+      "cp_k": 4,
       "aliases": [
         "Introsort"
       ],
@@ -1793,6 +1943,7 @@
     {
       "id": "oiwiki.basic.quick-sort.three-way",
       "name": "三路快速排序",
+      "cp_k": 3,
       "aliases": [
         "Three-Way Quicksort"
       ],
@@ -1839,6 +1990,7 @@
     {
       "id": "oiwiki.basic.radix-sort",
       "name": "基数排序",
+      "cp_k": 3,
       "aliases": [
         "Radix Sort"
       ],
@@ -1884,6 +2036,7 @@
     {
       "id": "oiwiki.basic.radix-sort.lsd",
       "name": "低位优先基数排序",
+      "cp_k": 3,
       "aliases": [
         "LSD Radix Sort"
       ],
@@ -1930,6 +2083,7 @@
     {
       "id": "oiwiki.basic.radix-sort.msd",
       "name": "高位优先基数排序",
+      "cp_k": 3,
       "aliases": [
         "MSD Radix Sort"
       ],
@@ -1976,6 +2130,7 @@
     {
       "id": "oiwiki.basic.selection-sort",
       "name": "选择排序",
+      "cp_k": 1,
       "aliases": [
         "Selection Sort"
       ],
@@ -2027,6 +2182,7 @@
     {
       "id": "oiwiki.basic.shell-sort",
       "name": "希尔排序",
+      "cp_k": 2,
       "aliases": [
         "Shell Sort"
       ],
@@ -2072,6 +2228,7 @@
     {
       "id": "oiwiki.basic.simulate",
       "name": "模拟",
+      "cp_k": 1,
       "aliases": [
         "Simulation"
       ],
@@ -2124,6 +2281,7 @@
     {
       "id": "oiwiki.basic.sort-intro",
       "name": "排序",
+      "cp_k": 1,
       "aliases": [
         "排序简介"
       ],
@@ -2175,6 +2333,7 @@
     {
       "id": "oiwiki.basic.tim-sort",
       "name": "Tim 排序",
+      "cp_k": 4,
       "aliases": [
         "Timsort"
       ],
@@ -2220,6 +2379,7 @@
     {
       "id": "oiwiki.basic.tournament-sort",
       "name": "锦标赛排序",
+      "cp_k": 3,
       "aliases": [
         "Tournament Sort"
       ],
@@ -2265,6 +2425,7 @@
     {
       "id": "oiwiki.contest.common-tricks.differential-testing",
       "name": "对拍",
+      "cp_k": 1,
       "aliases": [
         "Differential Testing"
       ],
@@ -2293,6 +2454,7 @@
     {
       "id": "oiwiki.contest.common-tricks.memory-pool",
       "name": "内存池",
+      "cp_k": 2,
       "aliases": [
         "Memory Pool"
       ],
@@ -2321,6 +2483,7 @@
     {
       "id": "oiwiki.contest.dictionary",
       "name": "分段打表",
+      "cp_k": 3,
       "aliases": [],
       "category": [
         "竞赛技巧"
@@ -2346,6 +2509,7 @@
     {
       "id": "oiwiki.contest.io",
       "name": "读入输出优化",
+      "cp_k": 1,
       "aliases": [
         "读入、输出优化"
       ],
@@ -2373,6 +2537,7 @@
     {
       "id": "oiwiki.dp.basic",
       "name": "动态规划",
+      "cp_k": 2,
       "aliases": [
         "动态规划基础",
         "DP",
@@ -2429,6 +2594,7 @@
     {
       "id": "oiwiki.dp.basic.lcs",
       "name": "最长公共子序列",
+      "cp_k": 2,
       "aliases": [
         "LCS",
         "Longest Common Subsequence"
@@ -2475,8 +2641,45 @@
       }
     },
     {
+      "id": "oiwiki.dp.basic.linear",
+      "name": "线性 DP",
+      "cp_k": 2,
+      "aliases": [
+        "线性动态规划",
+        "Linear DP"
+      ],
+      "category": [
+        "动态规划"
+      ],
+      "source_url": "https://oi-wiki.org/dp/basic/",
+      "section": "基本思路",
+      "luogu_tags": [
+        {
+          "id": 444,
+          "relation": "equivalent",
+          "note": "对应线性 DP的标准知识。"
+        }
+      ],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.dp.basic.lis",
       "name": "最长上升子序列",
+      "cp_k": 2,
       "aliases": [
         "LIS",
         "Longest Increasing Subsequence"
@@ -2525,6 +2728,7 @@
     {
       "id": "oiwiki.dp.basic.lnds",
       "name": "最长不下降子序列",
+      "cp_k": 2,
       "aliases": [
         "LNDS",
         "Longest Nondecreasing Subsequence"
@@ -2573,6 +2777,7 @@
     {
       "id": "oiwiki.dp.count",
       "name": "计数 DP",
+      "cp_k": 2,
       "aliases": [
         "Counting DP",
         "计数动态规划"
@@ -2620,6 +2825,7 @@
     {
       "id": "oiwiki.dp.dag",
       "name": "DAG 上的 DP",
+      "cp_k": 2,
       "aliases": [
         "DAG DP",
         "有向无环图动态规划"
@@ -2667,6 +2873,7 @@
     {
       "id": "oiwiki.dp.dp-of-dp",
       "name": "DP 套 DP",
+      "cp_k": 6,
       "aliases": [
         "DP of DP"
       ],
@@ -2700,6 +2907,7 @@
     {
       "id": "oiwiki.dp.dynamic",
       "name": "动态 DP",
+      "cp_k": 6,
       "aliases": [
         "DDP",
         "动态动态规划",
@@ -2735,6 +2943,7 @@
     {
       "id": "oiwiki.dp.interval",
       "name": "区间 DP",
+      "cp_k": 3,
       "aliases": [
         "Interval DP"
       ],
@@ -2774,6 +2983,7 @@
     {
       "id": "oiwiki.dp.knapsack.advanced",
       "name": "泛化物品背包",
+      "cp_k": 4,
       "aliases": [
         "背包 DP 进阶"
       ],
@@ -2819,6 +3029,7 @@
     {
       "id": "oiwiki.dp.knapsack.advanced.dependent",
       "name": "有依赖的背包",
+      "cp_k": 4,
       "aliases": [
         "Dependent Knapsack"
       ],
@@ -2865,6 +3076,7 @@
     {
       "id": "oiwiki.dp.knapsack.advanced.grouped",
       "name": "分组背包",
+      "cp_k": 2,
       "aliases": [
         "Grouped Knapsack"
       ],
@@ -2911,6 +3123,7 @@
     {
       "id": "oiwiki.dp.knapsack.advanced.kth-best",
       "name": "背包第 k 优解",
+      "cp_k": 4,
       "aliases": [],
       "category": [
         "动态规划",
@@ -2955,6 +3168,7 @@
     {
       "id": "oiwiki.dp.knapsack.advanced.mixed",
       "name": "混合背包",
+      "cp_k": 3,
       "aliases": [
         "Mixed Knapsack"
       ],
@@ -3001,6 +3215,7 @@
     {
       "id": "oiwiki.dp.knapsack.advanced.multidimensional",
       "name": "二维费用背包",
+      "cp_k": 3,
       "aliases": [
         "Multidimensional Knapsack"
       ],
@@ -3047,6 +3262,7 @@
     {
       "id": "oiwiki.dp.knapsack.advanced.rollback",
       "name": "回退背包",
+      "cp_k": 4,
       "aliases": [],
       "category": [
         "动态规划",
@@ -3091,6 +3307,7 @@
     {
       "id": "oiwiki.dp.knapsack.basic",
       "name": "背包动态规划",
+      "cp_k": 2,
       "aliases": [
         "背包 DP 基础"
       ],
@@ -3143,6 +3360,7 @@
     {
       "id": "oiwiki.dp.knapsack.basic.binary-grouping",
       "name": "多重背包二进制分组",
+      "cp_k": 3,
       "aliases": [
         "Binary Grouping"
       ],
@@ -3189,6 +3407,7 @@
     {
       "id": "oiwiki.dp.knapsack.basic.bounded",
       "name": "多重背包",
+      "cp_k": 3,
       "aliases": [
         "Bounded Knapsack"
       ],
@@ -3233,8 +3452,39 @@
       }
     },
     {
+      "id": "oiwiki.dp.knapsack.basic.count",
+      "name": "背包方案计数",
+      "cp_k": 3,
+      "aliases": [
+        "背包计数"
+      ],
+      "category": [
+        "动态规划",
+        "背包 DP"
+      ],
+      "source_url": "https://oi-wiki.org/dp/knapsack/basic/",
+      "section": "求方案数",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.dp.knapsack.basic.monotonic-queue",
       "name": "多重背包单调队列优化",
+      "cp_k": 4,
       "aliases": [],
       "category": [
         "动态规划",
@@ -3279,6 +3529,7 @@
     {
       "id": "oiwiki.dp.knapsack.basic.unbounded",
       "name": "完全背包",
+      "cp_k": 2,
       "aliases": [
         "Unbounded Knapsack"
       ],
@@ -3332,6 +3583,7 @@
     {
       "id": "oiwiki.dp.knapsack.basic.zero-one",
       "name": "0-1 背包",
+      "cp_k": 2,
       "aliases": [
         "0/1 Knapsack"
       ],
@@ -3385,6 +3637,7 @@
     {
       "id": "oiwiki.dp.memo",
       "name": "记忆化搜索",
+      "cp_k": 2,
       "aliases": [
         "Memoization",
         "记忆化递归"
@@ -3419,6 +3672,7 @@
     {
       "id": "oiwiki.dp.number",
       "name": "数位 DP",
+      "cp_k": 4,
       "aliases": [
         "Digit DP",
         "数位动态规划"
@@ -3453,6 +3707,7 @@
     {
       "id": "oiwiki.dp.opt.monotonic-queue-stack",
       "name": "单调队列/单调栈优化",
+      "cp_k": 3,
       "aliases": [],
       "category": [
         "动态规划",
@@ -3485,6 +3740,7 @@
     {
       "id": "oiwiki.dp.opt.quadrangle",
       "name": "四边形不等式优化",
+      "cp_k": 5,
       "aliases": [
         "Quadrangle Inequality Optimization",
         "四边形不等式"
@@ -3520,6 +3776,7 @@
     {
       "id": "oiwiki.dp.opt.quadrangle.divide-conquer",
       "name": "分治优化动态规划",
+      "cp_k": 5,
       "aliases": [
         "Divide and Conquer DP Optimization"
       ],
@@ -3560,6 +3817,7 @@
     {
       "id": "oiwiki.dp.opt.quadrangle.larsch",
       "name": "LARSCH 算法",
+      "cp_k": 7,
       "aliases": [
         "LARSCH"
       ],
@@ -3600,6 +3858,7 @@
     {
       "id": "oiwiki.dp.opt.slope",
       "name": "斜率优化",
+      "cp_k": 5,
       "aliases": [
         "Convex Hull Trick",
         "CHT"
@@ -3635,6 +3894,7 @@
     {
       "id": "oiwiki.dp.opt.slope-trick",
       "name": "Slope Trick 优化",
+      "cp_k": 6,
       "aliases": [
         "Slope Trick"
       ],
@@ -3669,6 +3929,7 @@
     {
       "id": "oiwiki.dp.opt.state",
       "name": "状态设计优化",
+      "cp_k": 4,
       "aliases": [],
       "category": [
         "动态规划",
@@ -3695,6 +3956,7 @@
     {
       "id": "oiwiki.dp.opt.wqs-binary-search",
       "name": "WQS 二分",
+      "cp_k": 5,
       "aliases": [
         "Aliens Trick"
       ],
@@ -3729,6 +3991,7 @@
     {
       "id": "oiwiki.dp.plug",
       "name": "插头 DP",
+      "cp_k": 6,
       "aliases": [
         "Plug DP"
       ],
@@ -3762,6 +4025,7 @@
     {
       "id": "oiwiki.dp.plug.contour",
       "name": "轮廓线动态规划",
+      "cp_k": 5,
       "aliases": [
         "轮廓线 DP",
         "Contour DP"
@@ -3797,6 +4061,7 @@
     {
       "id": "oiwiki.dp.probability",
       "name": "概率 DP",
+      "cp_k": 4,
       "aliases": [
         "Probability DP",
         "概率动态规划"
@@ -3844,6 +4109,7 @@
     {
       "id": "oiwiki.dp.probability.expectation",
       "name": "期望动态规划",
+      "cp_k": 4,
       "aliases": [
         "期望 DP",
         "Expected Value DP"
@@ -3897,6 +4163,7 @@
     {
       "id": "oiwiki.dp.state",
       "name": "状压 DP",
+      "cp_k": 3,
       "aliases": [
         "Bitmask DP",
         "状态压缩动态规划"
@@ -3942,6 +4209,7 @@
     {
       "id": "oiwiki.dp.tree",
       "name": "树形 DP",
+      "cp_k": 3,
       "aliases": [
         "Tree DP"
       ],
@@ -3981,6 +4249,7 @@
     {
       "id": "oiwiki.dp.tree.knapsack",
       "name": "树上背包",
+      "cp_k": 4,
       "aliases": [
         "Tree Knapsack"
       ],
@@ -4015,6 +4284,7 @@
     {
       "id": "oiwiki.dp.tree.rerooting",
       "name": "换根动态规划",
+      "cp_k": 4,
       "aliases": [
         "Rerooting DP",
         "换根 DP"
@@ -4050,6 +4320,7 @@
     {
       "id": "oiwiki.ds.aa-tree",
       "name": "AA 树",
+      "cp_k": 5,
       "aliases": [
         "AA Tree"
       ],
@@ -4096,6 +4367,7 @@
     {
       "id": "oiwiki.ds.avl",
       "name": "AVL 树",
+      "cp_k": 5,
       "aliases": [
         "AVL Tree"
       ],
@@ -4142,6 +4414,7 @@
     {
       "id": "oiwiki.ds.balanced-in-seg",
       "name": "线段树套平衡树",
+      "cp_k": 6,
       "aliases": [],
       "category": [
         "数据结构",
@@ -4174,6 +4447,7 @@
     {
       "id": "oiwiki.ds.binary-heap",
       "name": "二叉堆",
+      "cp_k": 2,
       "aliases": [
         "Binary Heap"
       ],
@@ -4228,6 +4502,7 @@
     {
       "id": "oiwiki.ds.binary-heap.dual",
       "name": "对顶堆",
+      "cp_k": 3,
       "aliases": [
         "Dual Heap"
       ],
@@ -4273,8 +4548,39 @@
       }
     },
     {
+      "id": "oiwiki.ds.binary-heap.heapify",
+      "name": "线性建堆",
+      "cp_k": 2,
+      "aliases": [
+        "Heapify"
+      ],
+      "category": [
+        "数据结构",
+        "堆"
+      ],
+      "source_url": "https://oi-wiki.org/ds/binary-heap/",
+      "section": "方法二：向下调整",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.ds.bit-in-block-array",
       "name": "分块套树状数组",
+      "cp_k": 5,
       "aliases": [],
       "category": [
         "数据结构",
@@ -4307,6 +4613,7 @@
     {
       "id": "oiwiki.ds.block-array",
       "name": "块状数组",
+      "cp_k": 3,
       "aliases": [
         "Block Array"
       ],
@@ -4341,6 +4648,7 @@
     {
       "id": "oiwiki.ds.block-list",
       "name": "块状链表",
+      "cp_k": 4,
       "aliases": [
         "Unrolled Linked List"
       ],
@@ -4375,6 +4683,7 @@
     {
       "id": "oiwiki.ds.bst",
       "name": "二叉搜索树",
+      "cp_k": 2,
       "aliases": [
         "BST",
         "Binary Search Tree"
@@ -4404,6 +4713,7 @@
     {
       "id": "oiwiki.ds.bst.balanced",
       "name": "平衡二叉搜索树",
+      "cp_k": 5,
       "aliases": [
         "Balanced BST",
         "平衡树"
@@ -4460,6 +4770,7 @@
     {
       "id": "oiwiki.ds.cartesian-tree",
       "name": "笛卡尔树",
+      "cp_k": 4,
       "aliases": [
         "Cartesian Tree"
       ],
@@ -4494,6 +4805,7 @@
     {
       "id": "oiwiki.ds.cat-tree",
       "name": "猫树",
+      "cp_k": 4,
       "aliases": [],
       "category": [
         "数据结构",
@@ -4520,6 +4832,7 @@
     {
       "id": "oiwiki.ds.decompose",
       "name": "分块思想",
+      "cp_k": 3,
       "aliases": [
         "Sqrt Decomposition",
         "平方根分治"
@@ -4555,6 +4868,7 @@
     {
       "id": "oiwiki.ds.divide-combine",
       "name": "析合树",
+      "cp_k": 7,
       "aliases": [],
       "category": [
         "数据结构"
@@ -4580,6 +4894,7 @@
     {
       "id": "oiwiki.ds.dividing",
       "name": "划分树",
+      "cp_k": 5,
       "aliases": [
         "Partition Tree"
       ],
@@ -4607,6 +4922,7 @@
     {
       "id": "oiwiki.ds.dsu",
       "name": "并查集",
+      "cp_k": 2,
       "aliases": [
         "DSU",
         "Disjoint Set Union",
@@ -4661,8 +4977,39 @@
       }
     },
     {
+      "id": "oiwiki.ds.dsu.delete",
+      "name": "带删除并查集",
+      "cp_k": 3,
+      "aliases": [
+        "Almost Union Find"
+      ],
+      "category": [
+        "数据结构",
+        "并查集"
+      ],
+      "source_url": "https://oi-wiki.org/ds/dsu/",
+      "section": "带删除并查集",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.ds.dsu.path-compression",
       "name": "并查集路径压缩",
+      "cp_k": 2,
       "aliases": [
         "Path Compression"
       ],
@@ -4718,6 +5065,7 @@
     {
       "id": "oiwiki.ds.dsu.union-by-size",
       "name": "并查集按大小合并",
+      "cp_k": 2,
       "aliases": [
         "Union by Size"
       ],
@@ -4773,6 +5121,7 @@
     {
       "id": "oiwiki.ds.dsu.weighted",
       "name": "带权并查集",
+      "cp_k": 3,
       "aliases": [
         "Weighted DSU"
       ],
@@ -4820,6 +5169,7 @@
     {
       "id": "oiwiki.ds.ett",
       "name": "欧拉游览树",
+      "cp_k": 6,
       "aliases": [
         "Euler Tour Tree",
         "ETT"
@@ -4849,6 +5199,7 @@
     {
       "id": "oiwiki.ds.fenwick",
       "name": "树状数组",
+      "cp_k": 3,
       "aliases": [
         "BIT",
         "Binary Indexed Tree",
@@ -4902,8 +5253,127 @@
       }
     },
     {
+      "id": "oiwiki.ds.fenwick.frequency",
+      "name": "权值树状数组",
+      "cp_k": 3,
+      "aliases": [
+        "Frequency Fenwick Tree"
+      ],
+      "category": [
+        "数据结构"
+      ],
+      "source_url": "https://oi-wiki.org/ds/fenwick/",
+      "section": "权值树状数组及应用",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.ds.fenwick.kth",
+      "name": "树状数组二分",
+      "cp_k": 4,
+      "aliases": [
+        "树状数组倍增",
+        "Fenwick Lower Bound"
+      ],
+      "category": [
+        "数据结构"
+      ],
+      "source_url": "https://oi-wiki.org/ds/fenwick/",
+      "section": "单点修改，查询全局第 $k$ 小",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.ds.fenwick.linear",
+      "name": "树状数组线性建树",
+      "cp_k": 3,
+      "aliases": [
+        "Linear Fenwick Build"
+      ],
+      "category": [
+        "数据结构"
+      ],
+      "source_url": "https://oi-wiki.org/ds/fenwick/",
+      "section": "$\\Theta(n)$ 建树",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.ds.fenwick.range",
+      "name": "树状数组区间加区间和",
+      "cp_k": 3,
+      "aliases": [
+        "双树状数组",
+        "Range Update Range Query BIT"
+      ],
+      "category": [
+        "数据结构"
+      ],
+      "source_url": "https://oi-wiki.org/ds/fenwick/",
+      "section": "区间加区间和",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.ds.fenwick.two-dimensional",
       "name": "二维树状数组",
+      "cp_k": 4,
       "aliases": [
         "2D Fenwick Tree"
       ],
@@ -4951,6 +5421,7 @@
     {
       "id": "oiwiki.ds.finger-tree",
       "name": "手指树",
+      "cp_k": 6,
       "aliases": [
         "Finger Tree"
       ],
@@ -4978,6 +5449,7 @@
     {
       "id": "oiwiki.ds.global-bst",
       "name": "全局平衡二叉树",
+      "cp_k": 6,
       "aliases": [
         "Global Balanced Binary Tree"
       ],
@@ -5011,6 +5483,7 @@
     {
       "id": "oiwiki.ds.hash",
       "name": "哈希表",
+      "cp_k": 2,
       "aliases": [
         "Hash Table",
         "散列表"
@@ -5045,6 +5518,7 @@
     {
       "id": "oiwiki.ds.hash.chaining",
       "name": "拉链散列",
+      "cp_k": 2,
       "aliases": [
         "Separate Chaining"
       ],
@@ -5079,6 +5553,7 @@
     {
       "id": "oiwiki.ds.hash.open-addressing",
       "name": "开放寻址散列",
+      "cp_k": 2,
       "aliases": [
         "Open Addressing"
       ],
@@ -5113,6 +5588,7 @@
     {
       "id": "oiwiki.ds.heap",
       "name": "堆",
+      "cp_k": 2,
       "aliases": [
         "堆简介"
       ],
@@ -5165,8 +5641,58 @@
       }
     },
     {
+      "id": "oiwiki.ds.heap.priority-queue",
+      "name": "优先队列",
+      "cp_k": 2,
+      "aliases": [
+        "Priority Queue"
+      ],
+      "category": [
+        "数据结构",
+        "堆"
+      ],
+      "source_url": "https://oi-wiki.org/ds/heap/",
+      "section": "堆的分类",
+      "luogu_tags": [
+        {
+          "id": 148,
+          "relation": "equivalent",
+          "note": "对应优先队列的标准知识。"
+        }
+      ],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": [
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sample_size": 3,
+        "unrated_count": 0,
+        "sample_ids": [
+          "P1090",
+          "P3378",
+          "P4779"
+        ],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.ds.huffman-tree",
       "name": "霍夫曼树",
+      "cp_k": 2,
       "aliases": [
         "Huffman Tree",
         "哈夫曼树"
@@ -5201,6 +5727,7 @@
     {
       "id": "oiwiki.ds.kdt",
       "name": "K 维树",
+      "cp_k": 6,
       "aliases": [
         "K-D Tree",
         "K-Dimensional Tree"
@@ -5235,6 +5762,7 @@
     {
       "id": "oiwiki.ds.kinetic-tournament-tree",
       "name": "动态锦标赛树",
+      "cp_k": 6,
       "aliases": [
         "Kinetic Tournament Tree"
       ],
@@ -5269,6 +5797,7 @@
     {
       "id": "oiwiki.ds.lct",
       "name": "链剖动态树",
+      "cp_k": 6,
       "aliases": [
         "Link-Cut Tree",
         "LCT"
@@ -5310,6 +5839,7 @@
     {
       "id": "oiwiki.ds.leftist-tree",
       "name": "左偏树",
+      "cp_k": 4,
       "aliases": [
         "Leftist Heap",
         "左偏堆"
@@ -5370,6 +5900,7 @@
     {
       "id": "oiwiki.ds.leftist-tree.randomized",
       "name": "随机可并堆",
+      "cp_k": 4,
       "aliases": [
         "Randomized Meldable Heap"
       ],
@@ -5423,6 +5954,7 @@
     {
       "id": "oiwiki.ds.leftist-tree.skew",
       "name": "斜堆",
+      "cp_k": 4,
       "aliases": [
         "Skew Heap"
       ],
@@ -5476,6 +6008,7 @@
     {
       "id": "oiwiki.ds.li-chao-tree",
       "name": "李超线段树",
+      "cp_k": 5,
       "aliases": [
         "Li Chao Segment Tree",
         "Li Chao Tree"
@@ -5511,6 +6044,7 @@
     {
       "id": "oiwiki.ds.linked-list",
       "name": "链表",
+      "cp_k": 1,
       "aliases": [
         "Linked List"
       ],
@@ -5544,6 +6078,7 @@
     {
       "id": "oiwiki.ds.llrbt",
       "name": "左偏红黑树",
+      "cp_k": 5,
       "aliases": [
         "LLRBT",
         "Left Leaning Red Black Tree"
@@ -5591,6 +6126,7 @@
     {
       "id": "oiwiki.ds.monotonic-queue",
       "name": "单调队列",
+      "cp_k": 2,
       "aliases": [
         "Monotonic Queue"
       ],
@@ -5642,6 +6178,7 @@
     {
       "id": "oiwiki.ds.monotonic-stack",
       "name": "单调栈",
+      "cp_k": 2,
       "aliases": [
         "Monotonic Stack"
       ],
@@ -5681,6 +6218,7 @@
     {
       "id": "oiwiki.ds.pairing-heap",
       "name": "配对堆",
+      "cp_k": 5,
       "aliases": [
         "Pairing Heap"
       ],
@@ -5733,6 +6271,7 @@
     {
       "id": "oiwiki.ds.persistent",
       "name": "可持久化数据结构",
+      "cp_k": 4,
       "aliases": [
         "可持久化数据结构简介"
       ],
@@ -5767,6 +6306,7 @@
     {
       "id": "oiwiki.ds.persistent-balanced",
       "name": "可持久化平衡树",
+      "cp_k": 6,
       "aliases": [
         "Persistent Balanced Tree"
       ],
@@ -5801,6 +6341,7 @@
     {
       "id": "oiwiki.ds.persistent-balanced.treap",
       "name": "可持久化无旋树堆",
+      "cp_k": 6,
       "aliases": [
         "Persistent Treap"
       ],
@@ -5836,6 +6377,7 @@
     {
       "id": "oiwiki.ds.persistent-balanced.wblt",
       "name": "可持久化重量平衡叶子树",
+      "cp_k": 6,
       "aliases": [
         "Persistent WBLT"
       ],
@@ -5871,6 +6413,7 @@
     {
       "id": "oiwiki.ds.persistent-block-array",
       "name": "可持久化块状数组",
+      "cp_k": 5,
       "aliases": [],
       "category": [
         "数据结构",
@@ -5903,6 +6446,7 @@
     {
       "id": "oiwiki.ds.persistent-heap",
       "name": "可持久化可并堆",
+      "cp_k": 6,
       "aliases": [
         "Persistent Meldable Heap"
       ],
@@ -5937,6 +6481,7 @@
     {
       "id": "oiwiki.ds.persistent-seg",
       "name": "可持久化线段树",
+      "cp_k": 5,
       "aliases": [
         "Persistent Segment Tree",
         "主席树"
@@ -5970,8 +6515,39 @@
       }
     },
     {
+      "id": "oiwiki.ds.persistent-seg.dsu",
+      "name": "可持久化并查集",
+      "cp_k": 5,
+      "aliases": [
+        "Persistent DSU"
+      ],
+      "category": [
+        "数据结构",
+        "可持久化数据结构"
+      ],
+      "source_url": "https://oi-wiki.org/ds/persistent-seg/",
+      "section": "拓展：基于主席树的可持久化并查集",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.ds.persistent-trie",
       "name": "可持久化字典树",
+      "cp_k": 5,
       "aliases": [
         "Persistent Trie"
       ],
@@ -6006,6 +6582,7 @@
     {
       "id": "oiwiki.ds.pq-tree",
       "name": "PQ 树",
+      "cp_k": 7,
       "aliases": [
         "PQ Tree"
       ],
@@ -6033,6 +6610,7 @@
     {
       "id": "oiwiki.ds.queue",
       "name": "队列",
+      "cp_k": 1,
       "aliases": [
         "Queue"
       ],
@@ -6083,6 +6661,7 @@
     {
       "id": "oiwiki.ds.queue.circular",
       "name": "循环队列",
+      "cp_k": 1,
       "aliases": [
         "Circular Queue"
       ],
@@ -6128,6 +6707,7 @@
     {
       "id": "oiwiki.ds.queue.deque",
       "name": "双端队列",
+      "cp_k": 1,
       "aliases": [
         "Deque",
         "Double Ended Queue"
@@ -6174,6 +6754,7 @@
     {
       "id": "oiwiki.ds.rbtree",
       "name": "红黑树",
+      "cp_k": 5,
       "aliases": [
         "Red Black Tree",
         "RB Tree"
@@ -6221,6 +6802,7 @@
     {
       "id": "oiwiki.ds.sbt",
       "name": "大小平衡树",
+      "cp_k": 5,
       "aliases": [
         "Size Balanced Tree"
       ],
@@ -6267,6 +6849,7 @@
     {
       "id": "oiwiki.ds.seg",
       "name": "线段树",
+      "cp_k": 3,
       "aliases": [
         "线段树基础",
         "Segment Tree"
@@ -6324,6 +6907,7 @@
     {
       "id": "oiwiki.ds.seg-beats",
       "name": "区间最值操作",
+      "cp_k": 6,
       "aliases": [
         "Segment Tree Beats",
         "吉司机线段树"
@@ -6357,8 +6941,40 @@
       }
     },
     {
+      "id": "oiwiki.ds.seg-beats.historical",
+      "name": "历史最值标记",
+      "cp_k": 5,
+      "aliases": [
+        "历史最大值",
+        "Historical Extrema"
+      ],
+      "category": [
+        "数据结构",
+        "线段树"
+      ],
+      "source_url": "https://oi-wiki.org/ds/seg-beats/",
+      "section": "历史最值问题",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.ds.seg-in-balanced",
       "name": "平衡树套线段树",
+      "cp_k": 6,
       "aliases": [],
       "category": [
         "数据结构",
@@ -6391,6 +7007,7 @@
     {
       "id": "oiwiki.ds.seg-in-bit",
       "name": "树状数组套权值线段树",
+      "cp_k": 6,
       "aliases": [],
       "category": [
         "数据结构",
@@ -6423,6 +7040,7 @@
     {
       "id": "oiwiki.ds.seg-in-seg",
       "name": "线段树套线段树",
+      "cp_k": 6,
       "aliases": [],
       "category": [
         "数据结构",
@@ -6455,6 +7073,7 @@
     {
       "id": "oiwiki.ds.seg-merge-split",
       "name": "线段树合并",
+      "cp_k": 4,
       "aliases": [
         "Segment Tree Merge"
       ],
@@ -6489,6 +7108,7 @@
     {
       "id": "oiwiki.ds.seg-merge-split.split",
       "name": "线段树分裂",
+      "cp_k": 4,
       "aliases": [
         "Segment Tree Split"
       ],
@@ -6543,6 +7163,7 @@
     {
       "id": "oiwiki.ds.seg.dynamic",
       "name": "动态开点线段树",
+      "cp_k": 4,
       "aliases": [
         "Dynamic Segment Tree"
       ],
@@ -6590,8 +7211,71 @@
       }
     },
     {
+      "id": "oiwiki.ds.seg.graph",
+      "name": "线段树优化建图",
+      "cp_k": 5,
+      "aliases": [
+        "线段树建图",
+        "Segment Tree Graph"
+      ],
+      "category": [
+        "数据结构",
+        "线段树"
+      ],
+      "source_url": "https://oi-wiki.org/ds/seg/",
+      "section": "应用：线段树优化建图",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.ds.seg.iterative",
+      "name": "非递归线段树",
+      "cp_k": 3,
+      "aliases": [
+        "zkw 线段树",
+        "Iterative Segment Tree"
+      ],
+      "category": [
+        "数据结构",
+        "线段树"
+      ],
+      "source_url": "https://oi-wiki.org/ds/seg/",
+      "section": "非递归实现",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.ds.seg.lazy",
       "name": "线段树懒惰标记",
+      "cp_k": 3,
       "aliases": [
         "Lazy Propagation"
       ],
@@ -6649,6 +7333,7 @@
     {
       "id": "oiwiki.ds.seg.order-statistics",
       "name": "权值线段树",
+      "cp_k": 3,
       "aliases": [],
       "category": [
         "数据结构",
@@ -6694,8 +7379,69 @@
       }
     },
     {
+      "id": "oiwiki.ds.seg.permanent",
+      "name": "标记永久化",
+      "cp_k": 4,
+      "aliases": [
+        "Permanent Lazy Tags"
+      ],
+      "category": [
+        "数据结构",
+        "线段树"
+      ],
+      "source_url": "https://oi-wiki.org/ds/seg/",
+      "section": "标记永久化",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.ds.seg.walk",
+      "name": "线段树二分",
+      "cp_k": 3,
+      "aliases": [
+        "Segment Tree Walking"
+      ],
+      "category": [
+        "数据结构",
+        "线段树"
+      ],
+      "source_url": "https://oi-wiki.org/ds/seg/",
+      "section": "线段树二分",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.ds.sgt",
       "name": "替罪羊树",
+      "cp_k": 5,
       "aliases": [
         "Scapegoat Tree"
       ],
@@ -6742,6 +7488,7 @@
     {
       "id": "oiwiki.ds.skiplist",
       "name": "跳表",
+      "cp_k": 4,
       "aliases": [
         "Skip List"
       ],
@@ -6769,6 +7516,7 @@
     {
       "id": "oiwiki.ds.sparse-table",
       "name": "ST 表",
+      "cp_k": 2,
       "aliases": [
         "Sparse Table"
       ],
@@ -6820,6 +7568,7 @@
     {
       "id": "oiwiki.ds.splay",
       "name": "Splay 树",
+      "cp_k": 5,
       "aliases": [
         "Splay",
         "伸展树"
@@ -6873,8 +7622,40 @@
       }
     },
     {
+      "id": "oiwiki.ds.splay.sequence",
+      "name": "隐式 Splay",
+      "cp_k": 5,
+      "aliases": [
+        "文艺平衡树",
+        "Implicit Splay"
+      ],
+      "category": [
+        "数据结构",
+        "二叉搜索树 & 平衡树"
+      ],
+      "source_url": "https://oi-wiki.org/ds/splay/",
+      "section": "序列操作",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.ds.sqrt-tree",
       "name": "平方根树",
+      "cp_k": 6,
       "aliases": [
         "Sqrt Tree"
       ],
@@ -6903,6 +7684,7 @@
     {
       "id": "oiwiki.ds.stack",
       "name": "栈",
+      "cp_k": 1,
       "aliases": [
         "Stack"
       ],
@@ -6942,6 +7724,7 @@
     {
       "id": "oiwiki.ds.top-tree",
       "name": "顶树",
+      "cp_k": 7,
       "aliases": [
         "Top Tree"
       ],
@@ -6970,6 +7753,7 @@
     {
       "id": "oiwiki.ds.treap",
       "name": "树堆",
+      "cp_k": 5,
       "aliases": [
         "Treap"
       ],
@@ -7024,6 +7808,7 @@
     {
       "id": "oiwiki.ds.treap.fhq",
       "name": "无旋树堆",
+      "cp_k": 5,
       "aliases": [
         "FHQ Treap",
         "无旋 Treap"
@@ -7078,8 +7863,40 @@
       }
     },
     {
+      "id": "oiwiki.ds.treap.implicit",
+      "name": "隐式 Treap",
+      "cp_k": 5,
+      "aliases": [
+        "Implicit Treap",
+        "隐式树堆"
+      ],
+      "category": [
+        "数据结构",
+        "二叉搜索树 & 平衡树"
+      ],
+      "source_url": "https://oi-wiki.org/ds/treap/",
+      "section": "按排名分裂",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.ds.tree-decompose",
       "name": "树分块",
+      "cp_k": 5,
       "aliases": [
         "Tree Blocking"
       ],
@@ -7114,6 +7931,7 @@
     {
       "id": "oiwiki.ds.wblt",
       "name": "重量平衡叶子树",
+      "cp_k": 5,
       "aliases": [
         "WBLT"
       ],
@@ -7160,6 +7978,7 @@
     {
       "id": "oiwiki.geometry.2d",
       "name": "二维计算几何基础",
+      "cp_k": 3,
       "aliases": [
         "2D Computational Geometry"
       ],
@@ -7191,8 +8010,185 @@
       }
     },
     {
+      "id": "oiwiki.geometry.2d.area",
+      "name": "多边形有向面积",
+      "cp_k": 3,
+      "aliases": [
+        "鞋带公式",
+        "Shoelace Formula"
+      ],
+      "category": [
+        "计算几何"
+      ],
+      "source_url": "https://oi-wiki.org/geometry/2d/",
+      "section": "求任意多边形的面积",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.geometry.2d.circles",
+      "name": "两圆求交",
+      "cp_k": 4,
+      "aliases": [
+        "Circle Intersection"
+      ],
+      "category": [
+        "计算几何"
+      ],
+      "source_url": "https://oi-wiki.org/geometry/2d/",
+      "section": "求两圆交点",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.geometry.2d.cosine",
+      "name": "余弦定理",
+      "cp_k": 2,
+      "aliases": [
+        "Law of Cosines"
+      ],
+      "category": [
+        "计算几何"
+      ],
+      "source_url": "https://oi-wiki.org/geometry/2d/",
+      "section": "余弦定理",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.geometry.2d.intersection",
+      "name": "直线求交",
+      "cp_k": 3,
+      "aliases": [
+        "Line Intersection"
+      ],
+      "category": [
+        "计算几何"
+      ],
+      "source_url": "https://oi-wiki.org/geometry/2d/",
+      "section": "求两条直线的交点",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.geometry.2d.line-circle",
+      "name": "直线与圆求交",
+      "cp_k": 4,
+      "aliases": [
+        "Line Circle Intersection"
+      ],
+      "category": [
+        "计算几何"
+      ],
+      "source_url": "https://oi-wiki.org/geometry/2d/",
+      "section": "求直线与圆的交点",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.geometry.2d.orientation",
+      "name": "平面方向判定",
+      "cp_k": 3,
+      "aliases": [
+        "转向测试",
+        "Orientation Test"
+      ],
+      "category": [
+        "计算几何"
+      ],
+      "source_url": "https://oi-wiki.org/geometry/2d/",
+      "section": "判断一个点在直线的哪边",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.geometry.2d.polar-sort",
       "name": "极角排序",
+      "cp_k": 3,
       "aliases": [
         "Polar Angle Sort"
       ],
@@ -7227,6 +8223,7 @@
     {
       "id": "oiwiki.geometry.2d.ray-casting",
       "name": "光线投射点包含算法",
+      "cp_k": 3,
       "aliases": [
         "Ray Casting"
       ],
@@ -7255,6 +8252,7 @@
     {
       "id": "oiwiki.geometry.2d.segment-intersection",
       "name": "线段相交判定",
+      "cp_k": 3,
       "aliases": [
         "Segment Intersection"
       ],
@@ -7287,8 +8285,38 @@
       }
     },
     {
+      "id": "oiwiki.geometry.2d.sine",
+      "name": "正弦定理",
+      "cp_k": 2,
+      "aliases": [
+        "Law of Sines"
+      ],
+      "category": [
+        "计算几何"
+      ],
+      "source_url": "https://oi-wiki.org/geometry/2d/",
+      "section": "正弦定理",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.geometry.2d.winding-number",
       "name": "回转数点包含算法",
+      "cp_k": 3,
       "aliases": [
         "Winding Number"
       ],
@@ -7317,6 +8345,7 @@
     {
       "id": "oiwiki.geometry.3d",
       "name": "三维计算几何基础",
+      "cp_k": 4,
       "aliases": [
         "3D Computational Geometry"
       ],
@@ -7350,6 +8379,7 @@
     {
       "id": "oiwiki.geometry.convex-hull",
       "name": "凸包",
+      "cp_k": 4,
       "aliases": [
         "Convex Hull"
       ],
@@ -7389,6 +8419,7 @@
     {
       "id": "oiwiki.geometry.convex-hull.andrew",
       "name": "Andrew 凸包算法",
+      "cp_k": 4,
       "aliases": [
         "Andrew Monotone Chain",
         "单调链凸包"
@@ -7424,6 +8455,7 @@
     {
       "id": "oiwiki.geometry.convex-hull.graham",
       "name": "Graham 扫描法",
+      "cp_k": 4,
       "aliases": [
         "Graham Scan"
       ],
@@ -7458,6 +8490,7 @@
     {
       "id": "oiwiki.geometry.convex-hull.minkowski",
       "name": "闵可夫斯基和",
+      "cp_k": 5,
       "aliases": [
         "Minkowski Sum"
       ],
@@ -7497,6 +8530,7 @@
     {
       "id": "oiwiki.geometry.convex-hull.three-dimensional",
       "name": "三维凸包",
+      "cp_k": 6,
       "aliases": [
         "3D Convex Hull"
       ],
@@ -7531,6 +8565,7 @@
     {
       "id": "oiwiki.geometry.distance",
       "name": "距离",
+      "cp_k": 1,
       "aliases": [],
       "category": [
         "计算几何"
@@ -7556,6 +8591,7 @@
     {
       "id": "oiwiki.geometry.distance.chebyshev",
       "name": "切比雪夫距离",
+      "cp_k": 1,
       "aliases": [
         "Chebyshev Distance",
         "L∞ 距离"
@@ -7585,6 +8621,7 @@
     {
       "id": "oiwiki.geometry.distance.euclidean",
       "name": "欧氏距离",
+      "cp_k": 1,
       "aliases": [
         "Euclidean Distance"
       ],
@@ -7613,6 +8650,7 @@
     {
       "id": "oiwiki.geometry.distance.manhattan",
       "name": "曼哈顿距离",
+      "cp_k": 1,
       "aliases": [
         "Manhattan Distance",
         "L1 距离"
@@ -7642,6 +8680,7 @@
     {
       "id": "oiwiki.geometry.half-plane",
       "name": "半平面交",
+      "cp_k": 5,
       "aliases": [
         "Half Plane Intersection"
       ],
@@ -7675,6 +8714,7 @@
     {
       "id": "oiwiki.geometry.inverse",
       "name": "反演变换",
+      "cp_k": 5,
       "aliases": [
         "Inversion Geometry",
         "圆反演"
@@ -7703,6 +8743,7 @@
     {
       "id": "oiwiki.geometry.nearest-points",
       "name": "平面最近点对",
+      "cp_k": 4,
       "aliases": [
         "Closest Pair of Points"
       ],
@@ -7730,6 +8771,7 @@
     {
       "id": "oiwiki.geometry.pick",
       "name": "Pick 定理",
+      "cp_k": 3,
       "aliases": [
         "Pick Theorem"
       ],
@@ -7757,6 +8799,7 @@
     {
       "id": "oiwiki.geometry.random-incremental",
       "name": "随机增量法",
+      "cp_k": 5,
       "aliases": [
         "Randomized Incremental Algorithm"
       ],
@@ -7784,6 +8827,7 @@
     {
       "id": "oiwiki.geometry.rotating-calipers",
       "name": "旋转卡壳",
+      "cp_k": 4,
       "aliases": [
         "Rotating Calipers"
       ],
@@ -7817,6 +8861,7 @@
     {
       "id": "oiwiki.geometry.scanning",
       "name": "扫描线",
+      "cp_k": 4,
       "aliases": [
         "Sweep Line",
         "扫描线算法"
@@ -7869,6 +8914,7 @@
     {
       "id": "oiwiki.geometry.scanning.orthogonal-range",
       "name": "正交范围查询",
+      "cp_k": 4,
       "aliases": [
         "Orthogonal Range Query"
       ],
@@ -7914,6 +8960,7 @@
     {
       "id": "oiwiki.geometry.smallest-enclosing-circle",
       "name": "最小圆覆盖",
+      "cp_k": 5,
       "aliases": [
         "Minimum Enclosing Circle",
         "Smallest Enclosing Circle"
@@ -7942,6 +8989,7 @@
     {
       "id": "oiwiki.geometry.triangulation",
       "name": "三角剖分",
+      "cp_k": 6,
       "aliases": [
         "Triangulation"
       ],
@@ -7969,6 +9017,7 @@
     {
       "id": "oiwiki.geometry.triangulation.delaunay",
       "name": "德劳内三角剖分",
+      "cp_k": 6,
       "aliases": [
         "Delaunay Triangulation"
       ],
@@ -7997,6 +9046,7 @@
     {
       "id": "oiwiki.geometry.triangulation.voronoi",
       "name": "沃罗诺伊图",
+      "cp_k": 7,
       "aliases": [
         "Voronoi Diagram",
         "泰森多边形"
@@ -8026,6 +9076,7 @@
     {
       "id": "oiwiki.graph.2-sat",
       "name": "2-SAT 问题",
+      "cp_k": 5,
       "aliases": [
         "2SAT",
         "2-Satisfiability"
@@ -8060,6 +9111,7 @@
     {
       "id": "oiwiki.graph.bcc",
       "name": "双连通分量",
+      "cp_k": 4,
       "aliases": [
         "BCC",
         "Biconnected Components"
@@ -8095,6 +9147,7 @@
     {
       "id": "oiwiki.graph.bcc.edge",
       "name": "边双连通分量",
+      "cp_k": 4,
       "aliases": [
         "Edge Biconnected Components"
       ],
@@ -8135,6 +9188,7 @@
     {
       "id": "oiwiki.graph.bcc.vertex",
       "name": "点双连通分量",
+      "cp_k": 4,
       "aliases": [
         "Vertex Biconnected Components"
       ],
@@ -8175,6 +9229,7 @@
     {
       "id": "oiwiki.graph.bfs.zero-one",
       "name": "0-1 广度优先搜索",
+      "cp_k": 3,
       "aliases": [
         "0-1 BFS"
       ],
@@ -8209,6 +9264,7 @@
     {
       "id": "oiwiki.graph.bi-graph",
       "name": "二分图",
+      "cp_k": 2,
       "aliases": [
         "Bipartite Graph"
       ],
@@ -8240,8 +9296,39 @@
       }
     },
     {
+      "id": "oiwiki.graph.bi-graph.coloring",
+      "name": "二分图染色判定",
+      "cp_k": 2,
+      "aliases": [
+        "二染色",
+        "Bipartite Check"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/bi-graph/",
+      "section": "判定",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.graph.block-forest",
       "name": "圆方树",
+      "cp_k": 5,
       "aliases": [
         "Block Cut Tree",
         "Block Forest"
@@ -8277,6 +9364,7 @@
     {
       "id": "oiwiki.graph.chord",
       "name": "弦图",
+      "cp_k": 6,
       "aliases": [
         "Chordal Graph"
       ],
@@ -8310,6 +9398,7 @@
     {
       "id": "oiwiki.graph.chord.mcs",
       "name": "最大势搜索",
+      "cp_k": 6,
       "aliases": [
         "MCS",
         "Maximum Cardinality Search"
@@ -8345,6 +9434,7 @@
     {
       "id": "oiwiki.graph.color",
       "name": "图的着色",
+      "cp_k": 3,
       "aliases": [
         "Graph Coloring"
       ],
@@ -8372,6 +9462,7 @@
     {
       "id": "oiwiki.graph.concept",
       "name": "图论相关概念",
+      "cp_k": 2,
       "aliases": [],
       "category": [
         "图论"
@@ -8401,8 +9492,264 @@
       }
     },
     {
+      "id": "oiwiki.graph.concept.cactus",
+      "name": "仙人掌图",
+      "cp_k": 4,
+      "aliases": [
+        "Cactus",
+        "仙人掌"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/concept/",
+      "section": "特殊的图",
+      "luogu_tags": [
+        {
+          "id": 186,
+          "relation": "equivalent",
+          "note": "对应仙人掌的标准知识。"
+        }
+      ],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.graph.concept.clique",
+      "name": "团",
+      "cp_k": 2,
+      "aliases": [
+        "Clique"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/concept/",
+      "section": "团",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.graph.concept.complement",
+      "name": "补图",
+      "cp_k": 2,
+      "aliases": [
+        "Complement Graph"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/concept/",
+      "section": "补图",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.graph.concept.components",
+      "name": "无向图连通块",
+      "cp_k": 2,
+      "aliases": [
+        "连通分量",
+        "Connected Components"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/concept/",
+      "section": "无向图",
+      "luogu_tags": [
+        {
+          "id": 175,
+          "relation": "equivalent",
+          "note": "对应连通块的标准知识。"
+        }
+      ],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.graph.concept.cover",
+      "name": "点覆盖",
+      "cp_k": 2,
+      "aliases": [
+        "Vertex Cover"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/concept/",
+      "section": "点覆盖",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.graph.concept.functional",
+      "name": "函数图",
+      "cp_k": 3,
+      "aliases": [
+        "基环内向森林",
+        "基环内向树",
+        "Functional Graph"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/concept/",
+      "section": "特殊的图",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.graph.concept.independent",
+      "name": "独立集",
+      "cp_k": 2,
+      "aliases": [
+        "Independent Set"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/concept/",
+      "section": "独立集",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.graph.concept.pseudotree",
+      "name": "基环树",
+      "cp_k": 3,
+      "aliases": [
+        "Pseudotree",
+        "单环图"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/concept/",
+      "section": "特殊的图",
+      "luogu_tags": [
+        {
+          "id": 320,
+          "relation": "equivalent",
+          "note": "对应基环树的标准知识。"
+        }
+      ],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.graph.connectivity",
       "name": "点/边连通度",
+      "cp_k": 4,
       "aliases": [
         "Graph Connectivity"
       ],
@@ -8431,6 +9778,7 @@
     {
       "id": "oiwiki.graph.connectivity.menger",
       "name": "门格尔定理",
+      "cp_k": 4,
       "aliases": [
         "Menger Theorem"
       ],
@@ -8460,6 +9808,7 @@
     {
       "id": "oiwiki.graph.cut",
       "name": "割点和桥",
+      "cp_k": 4,
       "aliases": [],
       "category": [
         "图论",
@@ -8492,6 +9841,7 @@
     {
       "id": "oiwiki.graph.cut.articulation",
       "name": "割点",
+      "cp_k": 4,
       "aliases": [
         "Articulation Point"
       ],
@@ -8527,6 +9877,7 @@
     {
       "id": "oiwiki.graph.cut.bridge",
       "name": "桥",
+      "cp_k": 4,
       "aliases": [
         "Bridge",
         "割边"
@@ -8563,6 +9914,7 @@
     {
       "id": "oiwiki.graph.dag",
       "name": "有向无环图",
+      "cp_k": 1,
       "aliases": [
         "DAG",
         "Directed Acyclic Graph"
@@ -8591,6 +9943,7 @@
     {
       "id": "oiwiki.graph.dfs.dfs-order",
       "name": "深度优先遍历序",
+      "cp_k": 2,
       "aliases": [
         "DFS 序",
         "DFS Order"
@@ -8624,8 +9977,39 @@
       }
     },
     {
+      "id": "oiwiki.graph.dfs.euler",
+      "name": "树的进出栈序",
+      "cp_k": 2,
+      "aliases": [
+        "括号序",
+        "Entry Exit Tour"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/dfs/",
+      "section": "括号序列",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.graph.diff-constraints",
       "name": "差分约束",
+      "cp_k": 4,
       "aliases": [
         "Difference Constraints"
       ],
@@ -8660,6 +10044,7 @@
     {
       "id": "oiwiki.graph.dmst",
       "name": "最小树形图",
+      "cp_k": 6,
       "aliases": [
         "Directed MST"
       ],
@@ -8688,6 +10073,7 @@
     {
       "id": "oiwiki.graph.dmst.tarjan-dmst",
       "name": "Tarjan 最小树形图算法",
+      "cp_k": 7,
       "aliases": [
         "Tarjan DMST"
       ],
@@ -8717,6 +10103,7 @@
     {
       "id": "oiwiki.graph.dominator-tree",
       "name": "支配树",
+      "cp_k": 6,
       "aliases": [
         "Dominator Tree"
       ],
@@ -8744,6 +10131,7 @@
     {
       "id": "oiwiki.graph.dominator-tree.lengauer-tarjan",
       "name": "Lengauer–Tarjan 支配树算法",
+      "cp_k": 6,
       "aliases": [
         "Lengauer Tarjan",
         "LT 算法"
@@ -8773,6 +10161,7 @@
     {
       "id": "oiwiki.graph.dsu-on-tree",
       "name": "树上启发式合并",
+      "cp_k": 5,
       "aliases": [
         "DSU on Tree",
         "Sack"
@@ -8824,6 +10213,7 @@
     {
       "id": "oiwiki.graph.dynamic-tree-divide",
       "name": "动态树分治",
+      "cp_k": 6,
       "aliases": [
         "Dynamic Centroid Decomposition"
       ],
@@ -8858,6 +10248,7 @@
     {
       "id": "oiwiki.graph.euler",
       "name": "欧拉图",
+      "cp_k": 3,
       "aliases": [
         "Eulerian Graph"
       ],
@@ -8891,6 +10282,7 @@
     {
       "id": "oiwiki.graph.euler.hierholzer",
       "name": "欧拉路径构造",
+      "cp_k": 3,
       "aliases": [
         "Hierholzer Algorithm",
         "逐步插入回路法"
@@ -8926,6 +10318,7 @@
     {
       "id": "oiwiki.graph.flow",
       "name": "网络流",
+      "cp_k": 5,
       "aliases": [
         "网络流简介"
       ],
@@ -8972,6 +10365,7 @@
     {
       "id": "oiwiki.graph.flow.bound",
       "name": "上下界网络流",
+      "cp_k": 6,
       "aliases": [],
       "category": [
         "图论",
@@ -9004,6 +10398,7 @@
     {
       "id": "oiwiki.graph.flow.bound.feasible",
       "name": "上下界可行流",
+      "cp_k": 6,
       "aliases": [
         "Feasible Circulation"
       ],
@@ -9039,6 +10434,7 @@
     {
       "id": "oiwiki.graph.flow.bound.maximum",
       "name": "上下界最大流",
+      "cp_k": 6,
       "aliases": [],
       "category": [
         "图论",
@@ -9072,6 +10468,7 @@
     {
       "id": "oiwiki.graph.flow.bound.minimum",
       "name": "上下界最小流",
+      "cp_k": 6,
       "aliases": [],
       "category": [
         "图论",
@@ -9105,6 +10502,7 @@
     {
       "id": "oiwiki.graph.flow.max-flow",
       "name": "最大流",
+      "cp_k": 5,
       "aliases": [
         "Maximum Flow"
       ],
@@ -9158,6 +10556,7 @@
     {
       "id": "oiwiki.graph.flow.max-flow.dinic",
       "name": "Dinic 最大流算法",
+      "cp_k": 5,
       "aliases": [
         "Dinic",
         "Dinitz"
@@ -9213,6 +10612,7 @@
     {
       "id": "oiwiki.graph.flow.max-flow.edmonds-karp",
       "name": "埃德蒙兹–卡普算法",
+      "cp_k": 5,
       "aliases": [
         "Edmonds Karp",
         "EK 最大流"
@@ -9261,6 +10661,7 @@
     {
       "id": "oiwiki.graph.flow.max-flow.ford-fulkerson",
       "name": "福特–福尔克森增广算法",
+      "cp_k": 5,
       "aliases": [
         "Ford Fulkerson"
       ],
@@ -9308,6 +10709,7 @@
     {
       "id": "oiwiki.graph.flow.max-flow.hlpp",
       "name": "最高标号预流推进算法",
+      "cp_k": 6,
       "aliases": [
         "HLPP"
       ],
@@ -9355,6 +10757,7 @@
     {
       "id": "oiwiki.graph.flow.max-flow.isap",
       "name": "最短增广路改进算法",
+      "cp_k": 5,
       "aliases": [
         "ISAP",
         "Improved Shortest Augmenting Path"
@@ -9403,6 +10806,7 @@
     {
       "id": "oiwiki.graph.flow.max-flow.max-flow-min-cut",
       "name": "最大流最小割定理",
+      "cp_k": 5,
       "aliases": [
         "Max Flow Min Cut Theorem"
       ],
@@ -9438,6 +10842,7 @@
     {
       "id": "oiwiki.graph.flow.max-flow.mpm",
       "name": "MPM 最大流算法",
+      "cp_k": 6,
       "aliases": [
         "MPM"
       ],
@@ -9485,6 +10890,7 @@
     {
       "id": "oiwiki.graph.flow.max-flow.push-relabel",
       "name": "预流推进算法",
+      "cp_k": 5,
       "aliases": [
         "Push Relabel"
       ],
@@ -9532,6 +10938,7 @@
     {
       "id": "oiwiki.graph.flow.min-cost",
       "name": "费用流",
+      "cp_k": 5,
       "aliases": [
         "Min Cost Flow",
         "最小费用流"
@@ -9585,6 +10992,7 @@
     {
       "id": "oiwiki.graph.flow.min-cost.primal-dual",
       "name": "原始对偶费用流算法",
+      "cp_k": 6,
       "aliases": [
         "Primal Dual Min Cost Flow"
       ],
@@ -9636,6 +11044,7 @@
     {
       "id": "oiwiki.graph.flow.min-cost.ssp",
       "name": "逐次最短路费用流算法",
+      "cp_k": 5,
       "aliases": [
         "SSP",
         "Successive Shortest Path"
@@ -9690,6 +11099,7 @@
     {
       "id": "oiwiki.graph.flow.min-cut",
       "name": "最小割",
+      "cp_k": 5,
       "aliases": [
         "Minimum Cut"
       ],
@@ -9724,6 +11134,7 @@
     {
       "id": "oiwiki.graph.graph-matching.bigraph-match",
       "name": "二分图最大匹配",
+      "cp_k": 4,
       "aliases": [
         "Bipartite Matching"
       ],
@@ -9758,6 +11169,7 @@
     {
       "id": "oiwiki.graph.graph-matching.bigraph-match.dulmage-mendelsohn",
       "name": "杜尔梅奇–门德尔松分解",
+      "cp_k": 6,
       "aliases": [
         "Dulmage Mendelsohn",
         "DM 分解"
@@ -9794,6 +11206,7 @@
     {
       "id": "oiwiki.graph.graph-matching.bigraph-match.hopcroft-karp",
       "name": "霍普克罗夫特–卡普算法",
+      "cp_k": 5,
       "aliases": [
         "Hopcroft Karp",
         "HK 匹配"
@@ -9830,6 +11243,7 @@
     {
       "id": "oiwiki.graph.graph-matching.bigraph-match.kuhn",
       "name": "库恩增广匹配算法",
+      "cp_k": 4,
       "aliases": [
         "Kuhn Algorithm",
         "匈牙利增广路算法"
@@ -9866,6 +11280,7 @@
     {
       "id": "oiwiki.graph.graph-matching.bigraph-match.path-cover",
       "name": "有向无环图最小路径覆盖",
+      "cp_k": 5,
       "aliases": [
         "DAG Minimum Path Cover"
       ],
@@ -9901,6 +11316,7 @@
     {
       "id": "oiwiki.graph.graph-matching.bigraph-match.vertex-cover",
       "name": "二分图最小点覆盖",
+      "cp_k": 4,
       "aliases": [
         "Konig Theorem",
         "Kőnig 定理"
@@ -9937,6 +11353,7 @@
     {
       "id": "oiwiki.graph.graph-matching.bigraph-weight-match",
       "name": "二分图最大权匹配",
+      "cp_k": 6,
       "aliases": [
         "二分图带权匹配"
       ],
@@ -9971,6 +11388,7 @@
     {
       "id": "oiwiki.graph.graph-matching.bigraph-weight-match.kuhn-munkres",
       "name": "库恩–芒克雷斯算法",
+      "cp_k": 6,
       "aliases": [
         "KM 算法",
         "Kuhn Munkres",
@@ -10008,6 +11426,7 @@
     {
       "id": "oiwiki.graph.graph-matching.general-match",
       "name": "一般图最大匹配",
+      "cp_k": 7,
       "aliases": [
         "General Graph Matching"
       ],
@@ -10042,6 +11461,7 @@
     {
       "id": "oiwiki.graph.graph-matching.general-match.algebraic",
       "name": "代数一般图匹配",
+      "cp_k": 7,
       "aliases": [
         "Tutte Matrix Matching"
       ],
@@ -10077,6 +11497,7 @@
     {
       "id": "oiwiki.graph.graph-matching.general-match.blossom",
       "name": "带花树算法",
+      "cp_k": 7,
       "aliases": [
         "Blossom Algorithm"
       ],
@@ -10112,6 +11533,7 @@
     {
       "id": "oiwiki.graph.graph-matching.general-weight-match",
       "name": "一般图最大权匹配",
+      "cp_k": 7,
       "aliases": [
         "General Weighted Matching"
       ],
@@ -10140,6 +11562,7 @@
     {
       "id": "oiwiki.graph.graph-matching.graph-match",
       "name": "图的匹配",
+      "cp_k": 3,
       "aliases": [
         "图匹配"
       ],
@@ -10168,6 +11591,7 @@
     {
       "id": "oiwiki.graph.graph-matching.graph-match.hall",
       "name": "霍尔定理",
+      "cp_k": 4,
       "aliases": [
         "Hall Theorem"
       ],
@@ -10203,6 +11627,7 @@
     {
       "id": "oiwiki.graph.graph-matching.graph-match.tutte",
       "name": "图匹配图特定理",
+      "cp_k": 6,
       "aliases": [
         "Tutte Theorem"
       ],
@@ -10232,6 +11657,7 @@
     {
       "id": "oiwiki.graph.graph-matching.stable-match",
       "name": "稳定匹配",
+      "cp_k": 4,
       "aliases": [
         "Stable Matching"
       ],
@@ -10260,6 +11686,7 @@
     {
       "id": "oiwiki.graph.graph-matching.stable-match.gale-shapley",
       "name": "盖尔–沙普利算法",
+      "cp_k": 4,
       "aliases": [
         "Gale Shapley",
         "Deferred Acceptance"
@@ -10290,6 +11717,7 @@
     {
       "id": "oiwiki.graph.graph-random-walk",
       "name": "图上随机游走",
+      "cp_k": 4,
       "aliases": [
         "Random Walk on Graphs"
       ],
@@ -10323,6 +11751,7 @@
     {
       "id": "oiwiki.graph.hamilton",
       "name": "哈密顿图",
+      "cp_k": 2,
       "aliases": [
         "Hamiltonian Graph"
       ],
@@ -10350,6 +11779,7 @@
     {
       "id": "oiwiki.graph.hld",
       "name": "树链剖分",
+      "cp_k": 5,
       "aliases": [
         "HLD",
         "树剖",
@@ -10404,6 +11834,7 @@
     {
       "id": "oiwiki.graph.hld.heavy",
       "name": "重链剖分",
+      "cp_k": 5,
       "aliases": [
         "Heavy Light Decomposition"
       ],
@@ -10457,6 +11888,7 @@
     {
       "id": "oiwiki.graph.hld.long",
       "name": "长链剖分",
+      "cp_k": 5,
       "aliases": [
         "Long Chain Decomposition"
       ],
@@ -10503,6 +11935,7 @@
     {
       "id": "oiwiki.graph.kth-path",
       "name": "k 短路",
+      "cp_k": 6,
       "aliases": [
         "K Shortest Paths"
       ],
@@ -10548,6 +11981,7 @@
     {
       "id": "oiwiki.graph.lca",
       "name": "最近公共祖先",
+      "cp_k": 2,
       "aliases": [
         "LCA",
         "Lowest Common Ancestor"
@@ -10601,6 +12035,7 @@
     {
       "id": "oiwiki.graph.lca.binary-lifting",
       "name": "倍增最近公共祖先",
+      "cp_k": 2,
       "aliases": [
         "Binary Lifting LCA"
       ],
@@ -10652,8 +12087,39 @@
       }
     },
     {
+      "id": "oiwiki.graph.lca.naive",
+      "name": "朴素 LCA",
+      "cp_k": 2,
+      "aliases": [
+        "Naive LCA"
+      ],
+      "category": [
+        "图论",
+        "树上问题"
+      ],
+      "source_url": "https://oi-wiki.org/graph/lca/",
+      "section": "朴素算法",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.graph.lca.rmq",
       "name": "欧拉序最近公共祖先",
+      "cp_k": 3,
       "aliases": [
         "Euler Tour LCA"
       ],
@@ -10707,6 +12173,7 @@
     {
       "id": "oiwiki.graph.lca.tarjan",
       "name": "Tarjan 离线最近公共祖先",
+      "cp_k": 4,
       "aliases": [
         "Tarjan Offline LCA"
       ],
@@ -10760,6 +12227,7 @@
     {
       "id": "oiwiki.graph.lgv",
       "name": "LGV 引理",
+      "cp_k": 6,
       "aliases": [
         "Lindstrom-Gessel-Viennot Lemma"
       ],
@@ -10793,6 +12261,7 @@
     {
       "id": "oiwiki.graph.matrix-tree",
       "name": "矩阵树定理",
+      "cp_k": 5,
       "aliases": [
         "Matrix Tree Theorem",
         "Kirchhoff Theorem",
@@ -10828,6 +12297,7 @@
     {
       "id": "oiwiki.graph.matrix-tree.best",
       "name": "BEST 定理",
+      "cp_k": 5,
       "aliases": [
         "BEST Theorem"
       ],
@@ -10856,6 +12326,7 @@
     {
       "id": "oiwiki.graph.max-clique",
       "name": "最大团搜索算法",
+      "cp_k": 4,
       "aliases": [
         "Maximum Clique"
       ],
@@ -10883,6 +12354,7 @@
     {
       "id": "oiwiki.graph.mdst",
       "name": "最小直径生成树",
+      "cp_k": 4,
       "aliases": [
         "Minimum Diameter Spanning Tree"
       ],
@@ -10928,6 +12400,7 @@
     {
       "id": "oiwiki.graph.min-cycle",
       "name": "最小环",
+      "cp_k": 3,
       "aliases": [
         "Minimum Cycle"
       ],
@@ -10961,6 +12434,7 @@
     {
       "id": "oiwiki.graph.mod-shortest-path",
       "name": "同余最短路",
+      "cp_k": 4,
       "aliases": [
         "Residue Shortest Path"
       ],
@@ -11006,6 +12480,7 @@
     {
       "id": "oiwiki.graph.mst",
       "name": "最小生成树",
+      "cp_k": 2,
       "aliases": [
         "MST",
         "Minimum Spanning Tree"
@@ -11059,6 +12534,7 @@
     {
       "id": "oiwiki.graph.mst.boruvka",
       "name": "博鲁夫卡算法",
+      "cp_k": 4,
       "aliases": [
         "Boruvka",
         "Borůvka"
@@ -11104,8 +12580,69 @@
       }
     },
     {
+      "id": "oiwiki.graph.mst.bottleneck",
+      "name": "最小瓶颈路",
+      "cp_k": 3,
+      "aliases": [
+        "Minimax Path"
+      ],
+      "category": [
+        "图论",
+        "生成树问题"
+      ],
+      "source_url": "https://oi-wiki.org/graph/mst/",
+      "section": "最小瓶颈路",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.graph.mst.bottleneck-tree",
+      "name": "瓶颈生成树",
+      "cp_k": 3,
+      "aliases": [
+        "Minimum Bottleneck Spanning Tree"
+      ],
+      "category": [
+        "图论",
+        "生成树问题"
+      ],
+      "source_url": "https://oi-wiki.org/graph/mst/",
+      "section": "瓶颈生成树",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.graph.mst.kruskal",
       "name": "克鲁斯卡尔算法",
+      "cp_k": 2,
       "aliases": [
         "Kruskal"
       ],
@@ -11159,6 +12696,7 @@
     {
       "id": "oiwiki.graph.mst.prim",
       "name": "普里姆算法",
+      "cp_k": 2,
       "aliases": [
         "Prim"
       ],
@@ -11212,6 +12750,7 @@
     {
       "id": "oiwiki.graph.mst.reconstruction",
       "name": "克鲁斯卡尔重构树",
+      "cp_k": 4,
       "aliases": [
         "Kruskal Reconstruction Tree"
       ],
@@ -11247,6 +12786,7 @@
     {
       "id": "oiwiki.graph.mst.second-best",
       "name": "次小生成树",
+      "cp_k": 4,
       "aliases": [
         "Second Best MST"
       ],
@@ -11293,6 +12833,7 @@
     {
       "id": "oiwiki.graph.node",
       "name": "拆点",
+      "cp_k": 2,
       "aliases": [
         "Vertex Splitting",
         "点拆分"
@@ -11321,6 +12862,7 @@
     {
       "id": "oiwiki.graph.planar",
       "name": "平面图",
+      "cp_k": 3,
       "aliases": [
         "Planar Graph"
       ],
@@ -11354,6 +12896,7 @@
     {
       "id": "oiwiki.graph.planar.dual",
       "name": "对偶图",
+      "cp_k": 4,
       "aliases": [
         "Dual Graph"
       ],
@@ -11388,6 +12931,7 @@
     {
       "id": "oiwiki.graph.planar.euler-formula",
       "name": "平面图欧拉公式",
+      "cp_k": 4,
       "aliases": [
         "Euler Polyhedron Formula"
       ],
@@ -11427,6 +12971,7 @@
     {
       "id": "oiwiki.graph.prufer",
       "name": "Prüfer 序列",
+      "cp_k": 5,
       "aliases": [
         "Prufer Sequence",
         "Prüfer Sequence"
@@ -11461,6 +13006,7 @@
     {
       "id": "oiwiki.graph.prufer.cayley",
       "name": "凯莱公式",
+      "cp_k": 4,
       "aliases": [
         "Cayley Formula"
       ],
@@ -11489,6 +13035,7 @@
     {
       "id": "oiwiki.graph.rings-count",
       "name": "环计数问题",
+      "cp_k": 5,
       "aliases": [],
       "category": [
         "图论"
@@ -11514,6 +13061,7 @@
     {
       "id": "oiwiki.graph.save",
       "name": "图的存储",
+      "cp_k": 1,
       "aliases": [],
       "category": [
         "图论"
@@ -11537,8 +13085,96 @@
       }
     },
     {
+      "id": "oiwiki.graph.save.list",
+      "name": "邻接表",
+      "cp_k": 1,
+      "aliases": [
+        "Adjacency List"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/save/",
+      "section": "邻接表",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.graph.save.matrix",
+      "name": "邻接矩阵",
+      "cp_k": 1,
+      "aliases": [
+        "Adjacency Matrix"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/save/",
+      "section": "邻接矩阵",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.graph.save.star",
+      "name": "链式前向星",
+      "cp_k": 2,
+      "aliases": [
+        "Forward Star"
+      ],
+      "category": [
+        "图论"
+      ],
+      "source_url": "https://oi-wiki.org/graph/save/",
+      "section": "链式前向星",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.graph.scc",
       "name": "强连通分量",
+      "cp_k": 4,
       "aliases": [
         "SCC",
         "Strongly Connected Components"
@@ -11574,6 +13210,7 @@
     {
       "id": "oiwiki.graph.scc.gabow",
       "name": "Gabow 算法",
+      "cp_k": 4,
       "aliases": [
         "Gabow"
       ],
@@ -11609,6 +13246,7 @@
     {
       "id": "oiwiki.graph.scc.kosaraju",
       "name": "Kosaraju 算法",
+      "cp_k": 4,
       "aliases": [
         "Kosaraju"
       ],
@@ -11644,6 +13282,7 @@
     {
       "id": "oiwiki.graph.scc.tarjan",
       "name": "Tarjan 强连通分量算法",
+      "cp_k": 4,
       "aliases": [
         "Tarjan SCC"
       ],
@@ -11684,6 +13323,7 @@
     {
       "id": "oiwiki.graph.shortest-path",
       "name": "最短路",
+      "cp_k": 2,
       "aliases": [
         "Shortest Path"
       ],
@@ -11729,6 +13369,7 @@
     {
       "id": "oiwiki.graph.shortest-path.bellman-ford",
       "name": "贝尔曼–福特算法",
+      "cp_k": 2,
       "aliases": [
         "Bellman Ford"
       ],
@@ -11782,6 +13423,7 @@
     {
       "id": "oiwiki.graph.shortest-path.dijkstra",
       "name": "迪杰斯特拉算法",
+      "cp_k": 2,
       "aliases": [
         "Dijkstra",
         "迪克斯特拉算法"
@@ -11836,6 +13478,7 @@
     {
       "id": "oiwiki.graph.shortest-path.floyd",
       "name": "弗洛伊德最短路算法",
+      "cp_k": 2,
       "aliases": [
         "Floyd",
         "Floyd Warshall"
@@ -11878,6 +13521,7 @@
     {
       "id": "oiwiki.graph.shortest-path.johnson",
       "name": "约翰逊全源最短路算法",
+      "cp_k": 5,
       "aliases": [
         "Johnson Algorithm"
       ],
@@ -11922,8 +13566,57 @@
       }
     },
     {
+      "id": "oiwiki.graph.shortest-path.negative-cycle",
+      "name": "负环检测",
+      "cp_k": 2,
+      "aliases": [
+        "判负环",
+        "Negative Cycle Detection"
+      ],
+      "category": [
+        "图论",
+        "最短路问题"
+      ],
+      "source_url": "https://oi-wiki.org/graph/shortest-path/",
+      "section": "Bellman–Ford 算法",
+      "luogu_tags": [
+        {
+          "id": 174,
+          "relation": "equivalent",
+          "note": "对应负权环的标准知识。"
+        }
+      ],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sample_size": 1,
+        "unrated_count": 0,
+        "sample_ids": [
+          "P3385"
+        ],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.graph.shortest-path.spfa",
       "name": "队列优化的贝尔曼–福特算法",
+      "cp_k": 2,
       "aliases": [
         "SPFA",
         "Shortest Path Faster Algorithm"
@@ -11978,6 +13671,7 @@
     {
       "id": "oiwiki.graph.steiner-tree",
       "name": "斯坦纳树",
+      "cp_k": 6,
       "aliases": [
         "Steiner Tree"
       ],
@@ -12005,6 +13699,7 @@
     {
       "id": "oiwiki.graph.stoer-wagner",
       "name": "Stoer–Wagner 算法",
+      "cp_k": 5,
       "aliases": [
         "Stoer Wagner"
       ],
@@ -12039,6 +13734,7 @@
     {
       "id": "oiwiki.graph.topo",
       "name": "拓扑排序",
+      "cp_k": 2,
       "aliases": [
         "Topological Sort"
       ],
@@ -12083,6 +13779,7 @@
     {
       "id": "oiwiki.graph.topo.critical-path",
       "name": "关键路径法",
+      "cp_k": 3,
       "aliases": [
         "Critical Path Method",
         "AOE 网"
@@ -12129,6 +13826,7 @@
     {
       "id": "oiwiki.graph.topo.kahn",
       "name": "Kahn 拓扑排序",
+      "cp_k": 2,
       "aliases": [
         "Kahn Algorithm"
       ],
@@ -12174,6 +13872,7 @@
     {
       "id": "oiwiki.graph.tree-ahu",
       "name": "AHU 树同构算法",
+      "cp_k": 5,
       "aliases": [
         "AHU 算法"
       ],
@@ -12202,6 +13901,7 @@
     {
       "id": "oiwiki.graph.tree-basic",
       "name": "树基础",
+      "cp_k": 1,
       "aliases": [],
       "category": [
         "图论",
@@ -12232,8 +13932,39 @@
       }
     },
     {
+      "id": "oiwiki.graph.tree-basic.binary",
+      "name": "二叉树",
+      "cp_k": 1,
+      "aliases": [
+        "Binary Tree"
+      ],
+      "category": [
+        "图论",
+        "树上问题"
+      ],
+      "source_url": "https://oi-wiki.org/graph/tree-basic/",
+      "section": "二叉树",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.graph.tree-basic.morris",
       "name": "Morris 二叉树遍历",
+      "cp_k": 3,
       "aliases": [
         "Morris Traversal"
       ],
@@ -12267,8 +13998,69 @@
       }
     },
     {
+      "id": "oiwiki.graph.tree-basic.reconstruct",
+      "name": "二叉树遍历序列重建",
+      "cp_k": 2,
+      "aliases": [
+        "Binary Tree Reconstruction"
+      ],
+      "category": [
+        "图论",
+        "树上问题"
+      ],
+      "source_url": "https://oi-wiki.org/graph/tree-basic/",
+      "section": "反推",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.graph.tree-basic.traversal",
+      "name": "树的遍历",
+      "cp_k": 2,
+      "aliases": [
+        "Tree Traversal"
+      ],
+      "category": [
+        "图论",
+        "树上问题"
+      ],
+      "source_url": "https://oi-wiki.org/graph/tree-basic/",
+      "section": "树的遍历",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.graph.tree-center",
       "name": "树的中心",
+      "cp_k": 2,
       "aliases": [
         "Tree Center"
       ],
@@ -12297,6 +14089,7 @@
     {
       "id": "oiwiki.graph.tree-centroid",
       "name": "树的重心",
+      "cp_k": 2,
       "aliases": [
         "Tree Centroid"
       ],
@@ -12331,6 +14124,7 @@
     {
       "id": "oiwiki.graph.tree-diameter",
       "name": "树的直径",
+      "cp_k": 2,
       "aliases": [
         "Tree Diameter"
       ],
@@ -12365,6 +14159,7 @@
     {
       "id": "oiwiki.graph.tree-divide",
       "name": "树分治",
+      "cp_k": 5,
       "aliases": [],
       "category": [
         "图论",
@@ -12391,6 +14186,7 @@
     {
       "id": "oiwiki.graph.tree-divide.centroid",
       "name": "点分治",
+      "cp_k": 5,
       "aliases": [
         "Centroid Decomposition"
       ],
@@ -12424,8 +14220,39 @@
       }
     },
     {
+      "id": "oiwiki.graph.tree-divide.centroid-tree",
+      "name": "点分树",
+      "cp_k": 5,
+      "aliases": [
+        "Centroid Tree"
+      ],
+      "category": [
+        "图论",
+        "树上问题"
+      ],
+      "source_url": "https://oi-wiki.org/graph/tree-divide/",
+      "section": "点分树",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.graph.tree-divide.edge",
       "name": "边分治",
+      "cp_k": 5,
       "aliases": [
         "Edge Decomposition"
       ],
@@ -12455,6 +14282,7 @@
     {
       "id": "oiwiki.graph.tree-hash",
       "name": "树哈希",
+      "cp_k": 3,
       "aliases": [
         "Tree Hashing"
       ],
@@ -12489,6 +14317,7 @@
     {
       "id": "oiwiki.graph.tree-random-walk",
       "name": "树上随机游走",
+      "cp_k": 4,
       "aliases": [
         "Random Walk on Trees"
       ],
@@ -12523,6 +14352,7 @@
     {
       "id": "oiwiki.graph.virtual-tree",
       "name": "虚树",
+      "cp_k": 5,
       "aliases": [
         "Virtual Tree"
       ],
@@ -12557,6 +14387,7 @@
     {
       "id": "oiwiki.lang.csl.bitset",
       "name": "位集",
+      "cp_k": 2,
       "aliases": [
         "Bitset",
         "位向量",
@@ -12593,6 +14424,7 @@
     {
       "id": "oiwiki.math.algebra.basic",
       "name": "抽象代数基础",
+      "cp_k": 5,
       "aliases": [
         "Abstract Algebra"
       ],
@@ -12621,6 +14453,7 @@
     {
       "id": "oiwiki.math.algebra.field-theory",
       "name": "域论",
+      "cp_k": 5,
       "aliases": [
         "Field Theory"
       ],
@@ -12649,6 +14482,7 @@
     {
       "id": "oiwiki.math.algebra.group-theory",
       "name": "群论",
+      "cp_k": 5,
       "aliases": [
         "Group Theory"
       ],
@@ -12683,6 +14517,7 @@
     {
       "id": "oiwiki.math.algebra.ring-theory",
       "name": "环论",
+      "cp_k": 5,
       "aliases": [
         "Ring Theory"
       ],
@@ -12711,6 +14546,7 @@
     {
       "id": "oiwiki.math.algebra.schreier-sims",
       "name": "Schreier–Sims 算法",
+      "cp_k": 7,
       "aliases": [
         "Schreier Sims"
       ],
@@ -12739,6 +14575,7 @@
     {
       "id": "oiwiki.math.berlekamp-massey",
       "name": "Berlekamp–Massey 算法",
+      "cp_k": 6,
       "aliases": [
         "BM 递推",
         "Berlekamp-Massey",
@@ -12774,6 +14611,7 @@
     {
       "id": "oiwiki.math.bignum",
       "name": "高精度计算",
+      "cp_k": 2,
       "aliases": [
         "Big Integer",
         "任意精度整数"
@@ -12806,8 +14644,67 @@
       }
     },
     {
+      "id": "oiwiki.math.bignum.addition",
+      "name": "高精度加法",
+      "cp_k": 1,
+      "aliases": [
+        "Big Integer Addition"
+      ],
+      "category": [
+        "数学"
+      ],
+      "source_url": "https://oi-wiki.org/math/bignum/",
+      "section": "加法",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.math.bignum.division",
+      "name": "高精度除法",
+      "cp_k": 3,
+      "aliases": [
+        "Long Division"
+      ],
+      "category": [
+        "数学"
+      ],
+      "source_url": "https://oi-wiki.org/math/bignum/",
+      "section": "除法",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.bignum.karatsuba",
       "name": "Karatsuba 乘法",
+      "cp_k": 4,
       "aliases": [
         "Karatsuba Multiplication"
       ],
@@ -12840,8 +14737,38 @@
       }
     },
     {
+      "id": "oiwiki.math.bignum.multiply",
+      "name": "高精度乘法",
+      "cp_k": 2,
+      "aliases": [
+        "Schoolbook Multiplication"
+      ],
+      "category": [
+        "数学"
+      ],
+      "source_url": "https://oi-wiki.org/math/bignum/",
+      "section": "高精度—高精度",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.binary-exponentiation",
       "name": "快速幂",
+      "cp_k": 2,
       "aliases": [
         "Binary Exponentiation",
         "快速乘方"
@@ -12876,6 +14803,7 @@
     {
       "id": "oiwiki.math.binary-set",
       "name": "二进制集合操作",
+      "cp_k": 2,
       "aliases": [
         "Bitmask Set Operations"
       ],
@@ -12909,6 +14837,7 @@
     {
       "id": "oiwiki.math.binary-set.submask",
       "name": "子掩码枚举",
+      "cp_k": 3,
       "aliases": [
         "Submask Enumeration",
         "子集枚举"
@@ -12944,6 +14873,7 @@
     {
       "id": "oiwiki.math.bit",
       "name": "位操作",
+      "cp_k": 1,
       "aliases": [
         "Bitwise Operations",
         "位运算"
@@ -12978,6 +14908,7 @@
     {
       "id": "oiwiki.math.bit.popcount",
       "name": "汉明权重",
+      "cp_k": 1,
       "aliases": [
         "Popcount",
         "Hamming Weight"
@@ -13013,6 +14944,7 @@
     {
       "id": "oiwiki.math.boolean-algebra",
       "name": "布尔代数",
+      "cp_k": 2,
       "aliases": [
         "Boolean Algebra"
       ],
@@ -13040,6 +14972,7 @@
     {
       "id": "oiwiki.math.combinatorics.bell",
       "name": "贝尔数",
+      "cp_k": 4,
       "aliases": [
         "Bell Number"
       ],
@@ -13068,6 +15001,7 @@
     {
       "id": "oiwiki.math.combinatorics.bernoulli",
       "name": "伯努利数",
+      "cp_k": 5,
       "aliases": [
         "Bernoulli Number"
       ],
@@ -13096,6 +15030,7 @@
     {
       "id": "oiwiki.math.combinatorics.catalan",
       "name": "卡特兰数",
+      "cp_k": 4,
       "aliases": [
         "Catalan Number"
       ],
@@ -13130,6 +15065,7 @@
     {
       "id": "oiwiki.math.combinatorics.combination",
       "name": "排列组合",
+      "cp_k": 2,
       "aliases": [
         "Permutations and Combinations"
       ],
@@ -13164,6 +15100,7 @@
     {
       "id": "oiwiki.math.combinatorics.combination.binomial",
       "name": "二项式定理",
+      "cp_k": 2,
       "aliases": [
         "Binomial Theorem"
       ],
@@ -13204,6 +15141,7 @@
     {
       "id": "oiwiki.math.combinatorics.combination.binomial-inversion",
       "name": "二项式反演",
+      "cp_k": 5,
       "aliases": [
         "Binomial Inversion"
       ],
@@ -13237,8 +15175,69 @@
       }
     },
     {
+      "id": "oiwiki.math.combinatorics.combination.circular",
+      "name": "圆排列",
+      "cp_k": 3,
+      "aliases": [
+        "Circular Permutation"
+      ],
+      "category": [
+        "数学",
+        "组合数学"
+      ],
+      "source_url": "https://oi-wiki.org/math/combinatorics/combination/",
+      "section": "圆排列",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.math.combinatorics.combination.multi-combination",
+      "name": "多重集组合数",
+      "cp_k": 3,
+      "aliases": [
+        "Multiset Combination"
+      ],
+      "category": [
+        "数学",
+        "组合数学"
+      ],
+      "source_url": "https://oi-wiki.org/math/combinatorics/combination/",
+      "section": "多重集的组合数 1",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.combinatorics.combination.stars-bars",
       "name": "插板法",
+      "cp_k": 2,
       "aliases": [
         "Stars and Bars"
       ],
@@ -13272,8 +15271,41 @@
       }
     },
     {
+      "id": "oiwiki.math.combinatorics.combination.sum-product",
+      "name": "加法与乘法原理",
+      "cp_k": 1,
+      "aliases": [
+        "加法原理",
+        "乘法原理",
+        "Sum and Product Rules"
+      ],
+      "category": [
+        "数学",
+        "组合数学"
+      ],
+      "source_url": "https://oi-wiki.org/math/combinatorics/combination/",
+      "section": "加法 & 乘法原理",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.combinatorics.derangement",
       "name": "错位排列",
+      "cp_k": 3,
       "aliases": [
         "Derangement",
         "错排"
@@ -13303,6 +15335,7 @@
     {
       "id": "oiwiki.math.combinatorics.drawer-principle",
       "name": "抽屉原理",
+      "cp_k": 1,
       "aliases": [
         "Pigeonhole Principle",
         "鸽巢原理"
@@ -13338,6 +15371,7 @@
     {
       "id": "oiwiki.math.combinatorics.entringer",
       "name": "恩特林格数",
+      "cp_k": 5,
       "aliases": [
         "Entringer Number"
       ],
@@ -13366,6 +15400,7 @@
     {
       "id": "oiwiki.math.combinatorics.eulerian",
       "name": "欧拉数",
+      "cp_k": 4,
       "aliases": [
         "Eulerian Number"
       ],
@@ -13394,6 +15429,7 @@
     {
       "id": "oiwiki.math.combinatorics.fibonacci",
       "name": "斐波那契数列",
+      "cp_k": 1,
       "aliases": [
         "Fibonacci Sequence"
       ],
@@ -13428,6 +15464,7 @@
     {
       "id": "oiwiki.math.combinatorics.fibonacci.fast-doubling",
       "name": "斐波那契快速倍增",
+      "cp_k": 3,
       "aliases": [
         "Fast Doubling"
       ],
@@ -13463,6 +15500,7 @@
     {
       "id": "oiwiki.math.combinatorics.fibonacci.lucas-sequence",
       "name": "卢卡斯数列",
+      "cp_k": 1,
       "aliases": [
         "Lucas Sequence"
       ],
@@ -13498,6 +15536,7 @@
     {
       "id": "oiwiki.math.combinatorics.fibonacci.pisano",
       "name": "皮萨诺周期",
+      "cp_k": 4,
       "aliases": [
         "Pisano Period"
       ],
@@ -13533,6 +15572,7 @@
     {
       "id": "oiwiki.math.combinatorics.graph-enumeration",
       "name": "图论计数",
+      "cp_k": 5,
       "aliases": [],
       "category": [
         "数学",
@@ -13559,6 +15599,7 @@
     {
       "id": "oiwiki.math.combinatorics.inclusion-exclusion-principle",
       "name": "容斥原理",
+      "cp_k": 3,
       "aliases": [
         "Inclusion-Exclusion Principle",
         "容斥"
@@ -13605,6 +15646,7 @@
     {
       "id": "oiwiki.math.combinatorics.inclusion-exclusion-principle.min-max",
       "name": "Min–Max 容斥",
+      "cp_k": 5,
       "aliases": [
         "Min-Max Inclusion Exclusion"
       ],
@@ -13651,6 +15693,7 @@
     {
       "id": "oiwiki.math.combinatorics.partition",
       "name": "分拆数",
+      "cp_k": 4,
       "aliases": [
         "Partition Number",
         "整数分拆"
@@ -13680,6 +15723,7 @@
     {
       "id": "oiwiki.math.combinatorics.partition.pentagonal",
       "name": "五边形数定理",
+      "cp_k": 5,
       "aliases": [
         "Pentagonal Number Theorem"
       ],
@@ -13709,6 +15753,7 @@
     {
       "id": "oiwiki.math.combinatorics.polya",
       "name": "Pólya 计数",
+      "cp_k": 6,
       "aliases": [
         "Polya Enumeration",
         "Pólya Enumeration"
@@ -13744,6 +15789,7 @@
     {
       "id": "oiwiki.math.combinatorics.polya.burnside",
       "name": "伯恩赛德引理",
+      "cp_k": 5,
       "aliases": [
         "Burnside Lemma"
       ],
@@ -13779,6 +15825,7 @@
     {
       "id": "oiwiki.math.combinatorics.stirling",
       "name": "斯特林数",
+      "cp_k": 4,
       "aliases": [
         "Stirling Numbers"
       ],
@@ -13813,6 +15860,7 @@
     {
       "id": "oiwiki.math.combinatorics.stirling.first",
       "name": "第一类斯特林数",
+      "cp_k": 4,
       "aliases": [
         "Stirling Numbers of the First Kind"
       ],
@@ -13846,8 +15894,39 @@
       }
     },
     {
+      "id": "oiwiki.math.combinatorics.stirling.row",
+      "name": "整行第二类斯特林数快速计算",
+      "cp_k": 6,
+      "aliases": [
+        "Stirling Row Convolution"
+      ],
+      "category": [
+        "数学",
+        "组合数学"
+      ],
+      "source_url": "https://oi-wiki.org/math/combinatorics/stirling/",
+      "section": "同一行第二类斯特林数的计算",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.combinatorics.stirling.second",
       "name": "第二类斯特林数",
+      "cp_k": 4,
       "aliases": [
         "Stirling Numbers of the Second Kind"
       ],
@@ -13883,6 +15962,7 @@
     {
       "id": "oiwiki.math.combinatorics.vandermonde-convolution",
       "name": "范德蒙德卷积",
+      "cp_k": 4,
       "aliases": [
         "Vandermonde Identity",
         "Vandermonde Convolution"
@@ -13912,6 +15992,7 @@
     {
       "id": "oiwiki.math.complex",
       "name": "复数",
+      "cp_k": 2,
       "aliases": [
         "Complex Numbers"
       ],
@@ -13939,6 +16020,7 @@
     {
       "id": "oiwiki.math.coordinate",
       "name": "弧度制与坐标系",
+      "cp_k": 2,
       "aliases": [],
       "category": [
         "数学"
@@ -13964,6 +16046,7 @@
     {
       "id": "oiwiki.math.game-theory.impartial-game",
       "name": "公平组合游戏",
+      "cp_k": 4,
       "aliases": [
         "Impartial Game"
       ],
@@ -13998,6 +16081,7 @@
     {
       "id": "oiwiki.math.game-theory.impartial-game.bash",
       "name": "巴什博弈",
+      "cp_k": 2,
       "aliases": [
         "Bash Game",
         "Bachet Game"
@@ -14034,6 +16118,7 @@
     {
       "id": "oiwiki.math.game-theory.impartial-game.bipartite-game",
       "name": "二分图博弈",
+      "cp_k": 4,
       "aliases": [],
       "category": [
         "数学",
@@ -14061,6 +16146,7 @@
     {
       "id": "oiwiki.math.game-theory.impartial-game.coin-turning",
       "name": "翻硬币博弈",
+      "cp_k": 5,
       "aliases": [
         "Coin Turning Game"
       ],
@@ -14096,6 +16182,7 @@
     {
       "id": "oiwiki.math.game-theory.impartial-game.fibonacci-nim",
       "name": "斐波那契博弈",
+      "cp_k": 5,
       "aliases": [
         "Fibonacci Nim"
       ],
@@ -14131,6 +16218,7 @@
     {
       "id": "oiwiki.math.game-theory.impartial-game.misere-nim",
       "name": "反常尼姆博弈",
+      "cp_k": 4,
       "aliases": [
         "Misere Nim"
       ],
@@ -14166,6 +16254,7 @@
     {
       "id": "oiwiki.math.game-theory.impartial-game.moore-nim",
       "name": "Moore 多堆尼姆博弈",
+      "cp_k": 5,
       "aliases": [
         "Moore Nim"
       ],
@@ -14201,6 +16290,7 @@
     {
       "id": "oiwiki.math.game-theory.impartial-game.nim",
       "name": "尼姆博弈",
+      "cp_k": 3,
       "aliases": [
         "Nim"
       ],
@@ -14236,6 +16326,7 @@
     {
       "id": "oiwiki.math.game-theory.impartial-game.sg",
       "name": "斯普拉格–格伦迪理论",
+      "cp_k": 4,
       "aliases": [
         "SG 定理",
         "SG 函数",
@@ -14273,6 +16364,7 @@
     {
       "id": "oiwiki.math.game-theory.impartial-game.staircase-nim",
       "name": "阶梯尼姆博弈",
+      "cp_k": 4,
       "aliases": [
         "Staircase Nim"
       ],
@@ -14308,6 +16400,7 @@
     {
       "id": "oiwiki.math.game-theory.impartial-game.wythoff",
       "name": "威佐夫博弈",
+      "cp_k": 4,
       "aliases": [
         "Wythoff Game"
       ],
@@ -14343,6 +16436,7 @@
     {
       "id": "oiwiki.math.game-theory.intro",
       "name": "博弈论",
+      "cp_k": 2,
       "aliases": [
         "博弈论简介",
         "Game Theory"
@@ -14378,6 +16472,7 @@
     {
       "id": "oiwiki.math.game-theory.partizan-game",
       "name": "非公平组合游戏",
+      "cp_k": 5,
       "aliases": [
         "Partizan Game"
       ],
@@ -14412,6 +16507,7 @@
     {
       "id": "oiwiki.math.game-theory.zero-sum-game",
       "name": "零和游戏",
+      "cp_k": 2,
       "aliases": [
         "Zero Sum Game"
       ],
@@ -14446,6 +16542,7 @@
     {
       "id": "oiwiki.math.linear-algebra.basis",
       "name": "线性基",
+      "cp_k": 4,
       "aliases": [
         "Linear Basis"
       ],
@@ -14480,6 +16577,7 @@
     {
       "id": "oiwiki.math.linear-algebra.basis.xor",
       "name": "异或线性基",
+      "cp_k": 4,
       "aliases": [
         "XOR Linear Basis"
       ],
@@ -14521,6 +16619,7 @@
     {
       "id": "oiwiki.math.linear-algebra.basis.zassenhaus",
       "name": "Zassenhaus 线性基求交算法",
+      "cp_k": 6,
       "aliases": [
         "Zassenhaus"
       ],
@@ -14556,6 +16655,7 @@
     {
       "id": "oiwiki.math.linear-algebra.char-poly",
       "name": "特征多项式",
+      "cp_k": 5,
       "aliases": [
         "Characteristic Polynomial"
       ],
@@ -14584,6 +16684,7 @@
     {
       "id": "oiwiki.math.linear-algebra.char-poly.cayley-hamilton",
       "name": "凯莱–哈密顿定理",
+      "cp_k": 6,
       "aliases": [
         "Cayley Hamilton"
       ],
@@ -14613,6 +16714,7 @@
     {
       "id": "oiwiki.math.linear-algebra.char-poly.minimal-polynomial",
       "name": "矩阵最小多项式",
+      "cp_k": 6,
       "aliases": [
         "Minimal Polynomial"
       ],
@@ -14642,6 +16744,7 @@
     {
       "id": "oiwiki.math.linear-algebra.determinant",
       "name": "行列式",
+      "cp_k": 4,
       "aliases": [
         "Determinant"
       ],
@@ -14676,6 +16779,7 @@
     {
       "id": "oiwiki.math.linear-algebra.diagonalization",
       "name": "对角化",
+      "cp_k": 5,
       "aliases": [
         "Matrix Diagonalization"
       ],
@@ -14704,6 +16808,7 @@
     {
       "id": "oiwiki.math.linear-algebra.elementary-operations",
       "name": "初等变换",
+      "cp_k": 3,
       "aliases": [
         "Elementary Matrix Operations"
       ],
@@ -14732,6 +16837,7 @@
     {
       "id": "oiwiki.math.linear-algebra.jordan",
       "name": "若尔当标准型",
+      "cp_k": 6,
       "aliases": [
         "Jordan标准型"
       ],
@@ -14760,6 +16866,7 @@
     {
       "id": "oiwiki.math.linear-algebra.jordan.smith",
       "name": "史密斯标准型",
+      "cp_k": 7,
       "aliases": [
         "Smith Normal Form"
       ],
@@ -14789,6 +16896,7 @@
     {
       "id": "oiwiki.math.linear-algebra.linear-mapping",
       "name": "线性映射",
+      "cp_k": 5,
       "aliases": [
         "Linear Map"
       ],
@@ -14817,6 +16925,7 @@
     {
       "id": "oiwiki.math.linear-algebra.matrix",
       "name": "矩阵",
+      "cp_k": 2,
       "aliases": [
         "Matrix"
       ],
@@ -14849,8 +16958,39 @@
       }
     },
     {
+      "id": "oiwiki.math.linear-algebra.matrix.inverse",
+      "name": "矩阵求逆",
+      "cp_k": 4,
+      "aliases": [
+        "Matrix Inversion"
+      ],
+      "category": [
+        "数学",
+        "线性代数"
+      ],
+      "source_url": "https://oi-wiki.org/math/linear-algebra/matrix/",
+      "section": "方阵的逆",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.linear-algebra.matrix.multiplication",
       "name": "矩阵乘法",
+      "cp_k": 2,
       "aliases": [
         "Matrix Multiplication"
       ],
@@ -14884,8 +17024,39 @@
       }
     },
     {
+      "id": "oiwiki.math.linear-algebra.matrix.power",
+      "name": "矩阵快速幂",
+      "cp_k": 3,
+      "aliases": [
+        "Matrix Exponentiation"
+      ],
+      "category": [
+        "数学",
+        "线性代数"
+      ],
+      "source_url": "https://oi-wiki.org/math/linear-algebra/matrix/",
+      "section": "定长路径统计",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.linear-algebra.matrix.recurrence",
       "name": "矩阵加速递推",
+      "cp_k": 3,
       "aliases": [
         "矩阵快速幂",
         "Matrix Exponentiation"
@@ -14922,6 +17093,7 @@
     {
       "id": "oiwiki.math.linear-algebra.product",
       "name": "向量内积",
+      "cp_k": 2,
       "aliases": [
         "Dot Product",
         "点积"
@@ -14951,6 +17123,7 @@
     {
       "id": "oiwiki.math.linear-algebra.product.cross",
       "name": "向量外积",
+      "cp_k": 3,
       "aliases": [
         "Cross Product",
         "叉积"
@@ -14987,6 +17160,7 @@
     {
       "id": "oiwiki.math.linear-algebra.product.mixed",
       "name": "向量混合积",
+      "cp_k": 4,
       "aliases": [
         "Scalar Triple Product"
       ],
@@ -15014,8 +17188,41 @@
       }
     },
     {
+      "id": "oiwiki.math.linear-algebra.product.small-det",
+      "name": "二阶与三阶行列式",
+      "cp_k": 3,
+      "aliases": [
+        "二阶行列式",
+        "三阶行列式",
+        "Small Determinant"
+      ],
+      "category": [
+        "数学",
+        "线性代数"
+      ],
+      "source_url": "https://oi-wiki.org/math/linear-algebra/product/",
+      "section": "二阶与三阶行列式",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.linear-algebra.vector",
       "name": "向量",
+      "cp_k": 2,
       "aliases": [
         "Vector"
       ],
@@ -15061,6 +17268,7 @@
     {
       "id": "oiwiki.math.linear-algebra.vector-space",
       "name": "线性空间",
+      "cp_k": 4,
       "aliases": [
         "Vector Space"
       ],
@@ -15093,8 +17301,71 @@
       }
     },
     {
+      "id": "oiwiki.math.linear-algebra.vector-space.kernel",
+      "name": "核空间与像空间",
+      "cp_k": 4,
+      "aliases": [
+        "零空间",
+        "Null Space",
+        "Column Space"
+      ],
+      "category": [
+        "数学",
+        "线性代数"
+      ],
+      "source_url": "https://oi-wiki.org/math/linear-algebra/vector-space/",
+      "section": "矩阵的核空间与像空间",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.math.linear-algebra.vector-space.rank",
+      "name": "矩阵的秩",
+      "cp_k": 4,
+      "aliases": [
+        "Matrix Rank"
+      ],
+      "category": [
+        "数学",
+        "线性代数"
+      ],
+      "source_url": "https://oi-wiki.org/math/linear-algebra/vector-space/",
+      "section": "极大线性无关组、秩",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.linear-programming",
       "name": "线性规划基础",
+      "cp_k": 5,
       "aliases": [
         "Linear Programming",
         "LP"
@@ -15130,6 +17401,7 @@
     {
       "id": "oiwiki.math.linear-programming.duality",
       "name": "线性规划对偶",
+      "cp_k": 5,
       "aliases": [
         "Linear Programming Duality"
       ],
@@ -15165,6 +17437,7 @@
     {
       "id": "oiwiki.math.linear-programming.integer",
       "name": "整数规划",
+      "cp_k": 5,
       "aliases": [
         "Integer Programming"
       ],
@@ -15205,6 +17478,7 @@
     {
       "id": "oiwiki.math.matroid",
       "name": "拟阵",
+      "cp_k": 6,
       "aliases": [
         "Matroid"
       ],
@@ -15238,6 +17512,7 @@
     {
       "id": "oiwiki.math.matroid.intersection",
       "name": "拟阵交",
+      "cp_k": 7,
       "aliases": [
         "Matroid Intersection"
       ],
@@ -15272,6 +17547,7 @@
     {
       "id": "oiwiki.math.number-theory.basic",
       "name": "数论基础",
+      "cp_k": 1,
       "aliases": [],
       "category": [
         "数学",
@@ -15302,8 +17578,101 @@
       }
     },
     {
+      "id": "oiwiki.math.number-theory.basic.congruence",
+      "name": "同余",
+      "cp_k": 2,
+      "aliases": [
+        "Congruence"
+      ],
+      "category": [
+        "数学",
+        "数论"
+      ],
+      "source_url": "https://oi-wiki.org/math/number-theory/basic/",
+      "section": "同余",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.math.number-theory.basic.divisors",
+      "name": "整除与约数",
+      "cp_k": 1,
+      "aliases": [
+        "因数",
+        "Divisibility"
+      ],
+      "category": [
+        "数学",
+        "数论"
+      ],
+      "source_url": "https://oi-wiki.org/math/number-theory/basic/",
+      "section": "约数",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.math.number-theory.basic.floor",
+      "name": "上下取整",
+      "cp_k": 1,
+      "aliases": [
+        "Floor",
+        "Ceiling"
+      ],
+      "category": [
+        "数学",
+        "数论"
+      ],
+      "source_url": "https://oi-wiki.org/math/number-theory/basic/",
+      "section": "取整函数",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.number-theory.basic.fundamental-theorem",
       "name": "算术基本定理",
+      "cp_k": 2,
       "aliases": [
         "Fundamental Theorem of Arithmetic"
       ],
@@ -15333,6 +17702,7 @@
     {
       "id": "oiwiki.math.number-theory.basic.multiplicative-functions",
       "name": "积性函数",
+      "cp_k": 3,
       "aliases": [
         "Multiplicative Function"
       ],
@@ -15362,6 +17732,7 @@
     {
       "id": "oiwiki.math.number-theory.bezouts",
       "name": "裴蜀定理",
+      "cp_k": 3,
       "aliases": [
         "Bezout Identity",
         "Bézout Identity"
@@ -15397,6 +17768,7 @@
     {
       "id": "oiwiki.math.number-theory.bezouts.diophantine",
       "name": "一次不定方程",
+      "cp_k": 3,
       "aliases": [
         "Linear Diophantine Equation"
       ],
@@ -15437,6 +17809,7 @@
     {
       "id": "oiwiki.math.number-theory.bezouts.frobenius",
       "name": "弗罗贝尼乌斯硬币问题",
+      "cp_k": 4,
       "aliases": [
         "Frobenius Coin Problem"
       ],
@@ -15466,6 +17839,7 @@
     {
       "id": "oiwiki.math.number-theory.congruence-equation",
       "name": "同余方程",
+      "cp_k": 3,
       "aliases": [
         "Congruence Equation"
       ],
@@ -15494,6 +17868,7 @@
     {
       "id": "oiwiki.math.number-theory.continued-fraction",
       "name": "连分数",
+      "cp_k": 4,
       "aliases": [
         "Continued Fraction"
       ],
@@ -15522,6 +17897,7 @@
     {
       "id": "oiwiki.math.number-theory.crt",
       "name": "中国剩余定理",
+      "cp_k": 4,
       "aliases": [
         "CRT",
         "Chinese Remainder Theorem",
@@ -15564,6 +17940,7 @@
     {
       "id": "oiwiki.math.number-theory.crt.extended-crt",
       "name": "扩展中国剩余定理",
+      "cp_k": 4,
       "aliases": [
         "exCRT",
         "Extended CRT"
@@ -15606,6 +17983,7 @@
     {
       "id": "oiwiki.math.number-theory.crt.garner",
       "name": "Garner 算法",
+      "cp_k": 5,
       "aliases": [
         "Garner Algorithm"
       ],
@@ -15641,6 +18019,7 @@
     {
       "id": "oiwiki.math.number-theory.dirichlet",
       "name": "狄利克雷卷积",
+      "cp_k": 5,
       "aliases": [
         "Dirichlet Convolution"
       ],
@@ -15675,6 +18054,7 @@
     {
       "id": "oiwiki.math.number-theory.dirichlet.dirichlet-series",
       "name": "狄利克雷生成函数",
+      "cp_k": 6,
       "aliases": [
         "Dirichlet Series"
       ],
@@ -15710,6 +18090,7 @@
     {
       "id": "oiwiki.math.number-theory.discrete-logarithm",
       "name": "离散对数",
+      "cp_k": 5,
       "aliases": [
         "Discrete Logarithm"
       ],
@@ -15738,6 +18119,7 @@
     {
       "id": "oiwiki.math.number-theory.discrete-logarithm.bsgs",
       "name": "大步小步算法",
+      "cp_k": 5,
       "aliases": [
         "BSGS",
         "Baby Step Giant Step"
@@ -15774,6 +18156,7 @@
     {
       "id": "oiwiki.math.number-theory.discrete-logarithm.extended-bsgs",
       "name": "扩展大步小步算法",
+      "cp_k": 5,
       "aliases": [
         "exBSGS",
         "Extended BSGS"
@@ -15810,6 +18193,7 @@
     {
       "id": "oiwiki.math.number-theory.euclidean",
       "name": "类欧几里得算法",
+      "cp_k": 5,
       "aliases": [],
       "category": [
         "数学",
@@ -15842,6 +18226,7 @@
     {
       "id": "oiwiki.math.number-theory.euclidean.extended",
       "name": "万能欧几里得算法",
+      "cp_k": 7,
       "aliases": [],
       "category": [
         "数学",
@@ -15875,6 +18260,7 @@
     {
       "id": "oiwiki.math.number-theory.euler-totient",
       "name": "欧拉函数",
+      "cp_k": 3,
       "aliases": [
         "Euler Totient Function",
         "Phi 函数"
@@ -15910,6 +18296,7 @@
     {
       "id": "oiwiki.math.number-theory.factorial",
       "name": "阶乘取模",
+      "cp_k": 4,
       "aliases": [
         "Factorial Modulo"
       ],
@@ -15938,6 +18325,7 @@
     {
       "id": "oiwiki.math.number-theory.factorial.kummer",
       "name": "Kummer 定理",
+      "cp_k": 4,
       "aliases": [
         "Kummer Theorem"
       ],
@@ -15967,6 +18355,7 @@
     {
       "id": "oiwiki.math.number-theory.factorial.legendre",
       "name": "勒让德阶乘赋值公式",
+      "cp_k": 3,
       "aliases": [
         "Legendre Formula"
       ],
@@ -15996,6 +18385,7 @@
     {
       "id": "oiwiki.math.number-theory.factorial.wilson",
       "name": "威尔逊定理",
+      "cp_k": 3,
       "aliases": [
         "Wilson Theorem"
       ],
@@ -16025,6 +18415,7 @@
     {
       "id": "oiwiki.math.number-theory.fermat",
       "name": "费马小定理",
+      "cp_k": 3,
       "aliases": [
         "Fermat Little Theorem"
       ],
@@ -16053,6 +18444,7 @@
     {
       "id": "oiwiki.math.number-theory.fermat.euler",
       "name": "欧拉定理",
+      "cp_k": 3,
       "aliases": [
         "Euler Theorem"
       ],
@@ -16082,6 +18474,7 @@
     {
       "id": "oiwiki.math.number-theory.fermat.extended-euler",
       "name": "扩展欧拉定理",
+      "cp_k": 4,
       "aliases": [],
       "category": [
         "数学",
@@ -16115,6 +18508,7 @@
     {
       "id": "oiwiki.math.number-theory.gcd",
       "name": "最大公约数",
+      "cp_k": 1,
       "aliases": [
         "GCD",
         "Greatest Common Divisor"
@@ -16156,6 +18550,7 @@
     {
       "id": "oiwiki.math.number-theory.gcd.euclidean",
       "name": "欧几里得算法",
+      "cp_k": 1,
       "aliases": [
         "辗转相除法",
         "Euclidean Algorithm"
@@ -16198,6 +18593,7 @@
     {
       "id": "oiwiki.math.number-theory.gcd.extended-euclidean",
       "name": "扩展欧几里得算法",
+      "cp_k": 3,
       "aliases": [
         "exgcd",
         "Extended Euclidean Algorithm"
@@ -16257,6 +18653,7 @@
     {
       "id": "oiwiki.math.number-theory.gcd.lcm",
       "name": "最小公倍数",
+      "cp_k": 1,
       "aliases": [
         "LCM",
         "Least Common Multiple"
@@ -16287,6 +18684,7 @@
     {
       "id": "oiwiki.math.number-theory.gcd.stein",
       "name": "二进制最大公约数算法",
+      "cp_k": 3,
       "aliases": [
         "Stein Algorithm",
         "Binary GCD"
@@ -16323,6 +18721,7 @@
     {
       "id": "oiwiki.math.number-theory.gcd.subtraction",
       "name": "更相减损术",
+      "cp_k": 2,
       "aliases": [],
       "category": [
         "数学",
@@ -16356,6 +18755,7 @@
     {
       "id": "oiwiki.math.number-theory.hyperbola",
       "name": "狄利克雷双曲线法",
+      "cp_k": 4,
       "aliases": [
         "Dirichlet Hyperbola Method"
       ],
@@ -16384,6 +18784,7 @@
     {
       "id": "oiwiki.math.number-theory.hyperbola.dujiao",
       "name": "杜教筛",
+      "cp_k": 6,
       "aliases": [
         "Du Jiao Sieve"
       ],
@@ -16419,6 +18820,7 @@
     {
       "id": "oiwiki.math.number-theory.inverse",
       "name": "模逆元",
+      "cp_k": 2,
       "aliases": [
         "Modular Inverse",
         "乘法逆元"
@@ -16470,8 +18872,39 @@
       }
     },
     {
+      "id": "oiwiki.math.number-theory.inverse.linear",
+      "name": "线性预处理逆元",
+      "cp_k": 3,
+      "aliases": [
+        "线性求逆元"
+      ],
+      "category": [
+        "数学",
+        "数论"
+      ],
+      "source_url": "https://oi-wiki.org/math/number-theory/inverse/",
+      "section": "线性时间预处理逆元",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.number-theory.lift-the-exponent",
       "name": "升幂引理",
+      "cp_k": 4,
       "aliases": [
         "LTE",
         "Lifting The Exponent Lemma"
@@ -16501,6 +18934,7 @@
     {
       "id": "oiwiki.math.number-theory.linear-equation",
       "name": "线性同余方程",
+      "cp_k": 3,
       "aliases": [
         "Linear Congruence Equation"
       ],
@@ -16535,6 +18969,7 @@
     {
       "id": "oiwiki.math.number-theory.lucas",
       "name": "卢卡斯定理",
+      "cp_k": 4,
       "aliases": [
         "Lucas Theorem"
       ],
@@ -16569,6 +19004,7 @@
     {
       "id": "oiwiki.math.number-theory.lucas.extended-lucas",
       "name": "扩展卢卡斯定理",
+      "cp_k": 5,
       "aliases": [
         "exLucas",
         "Extended Lucas"
@@ -16605,6 +19041,7 @@
     {
       "id": "oiwiki.math.number-theory.min-25",
       "name": "Min_25 筛",
+      "cp_k": 7,
       "aliases": [
         "Min_25 Sieve"
       ],
@@ -16633,6 +19070,7 @@
     {
       "id": "oiwiki.math.number-theory.mobius",
       "name": "莫比乌斯反演",
+      "cp_k": 5,
       "aliases": [
         "Mobius Inversion",
         "Möbius Inversion"
@@ -16674,6 +19112,7 @@
     {
       "id": "oiwiki.math.number-theory.mobius.mobius-function",
       "name": "莫比乌斯函数",
+      "cp_k": 4,
       "aliases": [
         "Mobius Function",
         "Möbius Function"
@@ -16710,6 +19149,7 @@
     {
       "id": "oiwiki.math.number-theory.mod-arithmetic",
       "name": "模算术",
+      "cp_k": 1,
       "aliases": [
         "模算术简介",
         "Modular Arithmetic"
@@ -16739,6 +19179,7 @@
     {
       "id": "oiwiki.math.number-theory.mod-arithmetic.barrett",
       "name": "Barrett 约减",
+      "cp_k": 5,
       "aliases": [
         "Barrett Reduction"
       ],
@@ -16768,6 +19209,7 @@
     {
       "id": "oiwiki.math.number-theory.mod-arithmetic.fast-multiplication",
       "name": "快速模乘",
+      "cp_k": 3,
       "aliases": [
         "快速乘",
         "Modular Multiplication"
@@ -16798,6 +19240,7 @@
     {
       "id": "oiwiki.math.number-theory.mod-arithmetic.montgomery",
       "name": "Montgomery 模乘",
+      "cp_k": 5,
       "aliases": [
         "Montgomery Multiplication",
         "蒙哥马利乘法"
@@ -16828,6 +19271,7 @@
     {
       "id": "oiwiki.math.number-theory.pell-equation",
       "name": "Pell 方程",
+      "cp_k": 5,
       "aliases": [
         "Pell Equation"
       ],
@@ -16856,6 +19300,7 @@
     {
       "id": "oiwiki.math.number-theory.pell-equation.pqa",
       "name": "PQa 算法",
+      "cp_k": 6,
       "aliases": [
         "PQa"
       ],
@@ -16885,6 +19330,7 @@
     {
       "id": "oiwiki.math.number-theory.pollard-rho",
       "name": "分解质因数",
+      "cp_k": 2,
       "aliases": [
         "Integer Factorization",
         "整数分解"
@@ -16914,6 +19360,7 @@
     {
       "id": "oiwiki.math.number-theory.pollard-rho.pollard-rho",
       "name": "Pollard Rho 质因数分解",
+      "cp_k": 6,
       "aliases": [
         "Pollard's Rho",
         "Pollard Rho"
@@ -16944,6 +19391,7 @@
     {
       "id": "oiwiki.math.number-theory.powerful-number",
       "name": "Powerful Number 筛",
+      "cp_k": 6,
       "aliases": [
         "Powerful Number Sieve",
         "PN 筛"
@@ -16973,6 +19421,7 @@
     {
       "id": "oiwiki.math.number-theory.prime",
       "name": "素数",
+      "cp_k": 1,
       "aliases": [
         "Prime Number"
       ],
@@ -17025,6 +19474,7 @@
     {
       "id": "oiwiki.math.number-theory.prime-counting",
       "name": "素数计数",
+      "cp_k": 4,
       "aliases": [
         "Prime Counting"
       ],
@@ -17053,6 +19503,7 @@
     {
       "id": "oiwiki.math.number-theory.prime-counting.lucy",
       "name": "Lucy 素数筛",
+      "cp_k": 5,
       "aliases": [
         "Lucy DP",
         "Lucy Sieve"
@@ -17083,6 +19534,7 @@
     {
       "id": "oiwiki.math.number-theory.prime-counting.meissel-lehmer",
       "name": "Meissel–Lehmer 素数计数",
+      "cp_k": 5,
       "aliases": [
         "Meissel Lehmer"
       ],
@@ -17112,6 +19564,7 @@
     {
       "id": "oiwiki.math.number-theory.prime.fermat-test",
       "name": "费马素性测试",
+      "cp_k": 3,
       "aliases": [
         "Fermat Primality Test"
       ],
@@ -17160,6 +19613,7 @@
     {
       "id": "oiwiki.math.number-theory.prime.highly-composite",
       "name": "反素数",
+      "cp_k": 4,
       "aliases": [
         "Highly Composite Number"
       ],
@@ -17189,6 +19643,7 @@
     {
       "id": "oiwiki.math.number-theory.prime.miller-rabin",
       "name": "Miller–Rabin 素性测试",
+      "cp_k": 5,
       "aliases": [
         "Miller Rabin",
         "MR 素性测试"
@@ -17238,6 +19693,7 @@
     {
       "id": "oiwiki.math.number-theory.prime.trial-division",
       "name": "试除素性测试",
+      "cp_k": 1,
       "aliases": [
         "Trial Division"
       ],
@@ -17292,6 +19748,7 @@
     {
       "id": "oiwiki.math.number-theory.primitive-root",
       "name": "原根",
+      "cp_k": 4,
       "aliases": [
         "Primitive Root"
       ],
@@ -17326,6 +19783,7 @@
     {
       "id": "oiwiki.math.number-theory.primitive-root.carmichael",
       "name": "卡迈克尔函数",
+      "cp_k": 4,
       "aliases": [
         "Carmichael Function"
       ],
@@ -17361,6 +19819,7 @@
     {
       "id": "oiwiki.math.number-theory.primitive-root.order",
       "name": "模意义下的阶",
+      "cp_k": 3,
       "aliases": [
         "Multiplicative Order"
       ],
@@ -17396,6 +19855,7 @@
     {
       "id": "oiwiki.math.number-theory.quad-residue",
       "name": "二次剩余",
+      "cp_k": 5,
       "aliases": [
         "Quadratic Residue"
       ],
@@ -17430,6 +19890,7 @@
     {
       "id": "oiwiki.math.number-theory.quad-residue.cipolla",
       "name": "Cipolla 算法",
+      "cp_k": 5,
       "aliases": [
         "Cipolla"
       ],
@@ -17465,6 +19926,7 @@
     {
       "id": "oiwiki.math.number-theory.quad-residue.jacobi-symbol",
       "name": "雅可比符号",
+      "cp_k": 5,
       "aliases": [
         "Jacobi Symbol"
       ],
@@ -17500,6 +19962,7 @@
     {
       "id": "oiwiki.math.number-theory.quad-residue.legendre-symbol",
       "name": "勒让德符号",
+      "cp_k": 5,
       "aliases": [
         "Legendre Symbol"
       ],
@@ -17535,6 +19998,7 @@
     {
       "id": "oiwiki.math.number-theory.quad-residue.quadratic-reciprocity",
       "name": "二次互反律",
+      "cp_k": 5,
       "aliases": [
         "Quadratic Reciprocity"
       ],
@@ -17570,6 +20034,7 @@
     {
       "id": "oiwiki.math.number-theory.quad-residue.sqrt-bostan-mori",
       "name": "Bostan–Mori 模平方根算法",
+      "cp_k": 7,
       "aliases": [],
       "category": [
         "数学",
@@ -17603,6 +20068,7 @@
     {
       "id": "oiwiki.math.number-theory.quad-residue.tonelli-shanks",
       "name": "Tonelli–Shanks 算法",
+      "cp_k": 5,
       "aliases": [
         "Tonelli Shanks"
       ],
@@ -17638,6 +20104,7 @@
     {
       "id": "oiwiki.math.number-theory.quadratic",
       "name": "二次域",
+      "cp_k": 5,
       "aliases": [
         "Quadratic Field"
       ],
@@ -17666,6 +20133,7 @@
     {
       "id": "oiwiki.math.number-theory.quadratic.eisenstein",
       "name": "艾森斯坦整数",
+      "cp_k": 5,
       "aliases": [
         "Eisenstein Integer"
       ],
@@ -17695,6 +20163,7 @@
     {
       "id": "oiwiki.math.number-theory.quadratic.gaussian",
       "name": "高斯整数",
+      "cp_k": 5,
       "aliases": [
         "Gaussian Integer"
       ],
@@ -17724,6 +20193,7 @@
     {
       "id": "oiwiki.math.number-theory.residue",
       "name": "高次剩余",
+      "cp_k": 6,
       "aliases": [
         "Higher Power Residue"
       ],
@@ -17752,6 +20222,7 @@
     {
       "id": "oiwiki.math.number-theory.residue.roots-of-unity",
       "name": "单位根",
+      "cp_k": 4,
       "aliases": [
         "Roots of Unity"
       ],
@@ -17781,6 +20252,7 @@
     {
       "id": "oiwiki.math.number-theory.sieve",
       "name": "筛法",
+      "cp_k": 1,
       "aliases": [
         "Sieve of Primes"
       ],
@@ -17809,6 +20281,7 @@
     {
       "id": "oiwiki.math.number-theory.sieve.eratosthenes",
       "name": "埃拉托斯特尼筛法",
+      "cp_k": 1,
       "aliases": [
         "埃氏筛",
         "Eratosthenes Sieve"
@@ -17839,6 +20312,7 @@
     {
       "id": "oiwiki.math.number-theory.sieve.linear",
       "name": "线性筛法",
+      "cp_k": 2,
       "aliases": [
         "欧拉筛",
         "Euler Sieve",
@@ -17893,8 +20367,69 @@
       }
     },
     {
+      "id": "oiwiki.math.number-theory.sieve.mu",
+      "name": "莫比乌斯函数筛法",
+      "cp_k": 4,
+      "aliases": [
+        "筛莫比乌斯函数"
+      ],
+      "category": [
+        "数学",
+        "数论"
+      ],
+      "source_url": "https://oi-wiki.org/math/number-theory/sieve/",
+      "section": "筛法求莫比乌斯函数",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.math.number-theory.sieve.phi",
+      "name": "欧拉函数筛法",
+      "cp_k": 3,
+      "aliases": [
+        "筛欧拉函数"
+      ],
+      "category": [
+        "数学",
+        "数论"
+      ],
+      "source_url": "https://oi-wiki.org/math/number-theory/sieve/",
+      "section": "筛法求欧拉函数",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.number-theory.sieve.segmented",
       "name": "分块筛选",
+      "cp_k": 3,
       "aliases": [
         "Segmented Sieve",
         "分段筛"
@@ -17923,8 +20458,69 @@
       }
     },
     {
+      "id": "oiwiki.math.number-theory.sieve.sigma",
+      "name": "约数和筛法",
+      "cp_k": 3,
+      "aliases": [
+        "Sum of Divisors Sieve"
+      ],
+      "category": [
+        "数学",
+        "数论"
+      ],
+      "source_url": "https://oi-wiki.org/math/number-theory/sieve/",
+      "section": "筛法求约数和",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.math.number-theory.sieve.tau",
+      "name": "约数个数定理",
+      "cp_k": 3,
+      "aliases": [
+        "Divisor Count Formula"
+      ],
+      "category": [
+        "数学",
+        "数论"
+      ],
+      "source_url": "https://oi-wiki.org/math/number-theory/sieve/",
+      "section": "约数个数定理",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.number-theory.sqrt-decomposition",
       "name": "数论分块",
+      "cp_k": 3,
       "aliases": [
         "整除分块",
         "Division Blocking"
@@ -17960,6 +20556,7 @@
     {
       "id": "oiwiki.math.number-theory.stern-brocot",
       "name": "Stern–Brocot 树",
+      "cp_k": 4,
       "aliases": [
         "Stern Brocot Tree"
       ],
@@ -17994,6 +20591,7 @@
     {
       "id": "oiwiki.math.number-theory.stern-brocot.calkin-wilf",
       "name": "Calkin–Wilf 树",
+      "cp_k": 4,
       "aliases": [
         "Calkin Wilf Tree"
       ],
@@ -18029,6 +20627,7 @@
     {
       "id": "oiwiki.math.number-theory.stern-brocot.farey",
       "name": "法里序列",
+      "cp_k": 4,
       "aliases": [
         "Farey Sequence"
       ],
@@ -18064,6 +20663,7 @@
     {
       "id": "oiwiki.math.number-theory.zhou",
       "name": "洲阁筛",
+      "cp_k": 7,
       "aliases": [
         "Zhou Sieve"
       ],
@@ -18092,6 +20692,7 @@
     {
       "id": "oiwiki.math.numeral-sys.balanced-ternary",
       "name": "平衡三进制",
+      "cp_k": 2,
       "aliases": [
         "Balanced Ternary"
       ],
@@ -18126,6 +20727,7 @@
     {
       "id": "oiwiki.math.numeral-sys.base",
       "name": "进位制",
+      "cp_k": 1,
       "aliases": [
         "Numeral Base",
         "进制转换"
@@ -18161,6 +20763,7 @@
     {
       "id": "oiwiki.math.numeral-sys.gray-code",
       "name": "格雷码",
+      "cp_k": 2,
       "aliases": [
         "Gray Code"
       ],
@@ -18195,6 +20798,7 @@
     {
       "id": "oiwiki.math.numerical.gauss",
       "name": "高斯消元",
+      "cp_k": 4,
       "aliases": [
         "Gaussian Elimination",
         "高斯消元法"
@@ -18236,6 +20840,7 @@
     {
       "id": "oiwiki.math.numerical.gauss.gauss-jordan",
       "name": "高斯–约当消元",
+      "cp_k": 4,
       "aliases": [
         "Gauss Jordan Elimination"
       ],
@@ -18271,6 +20876,7 @@
     {
       "id": "oiwiki.math.numerical.gauss.xor",
       "name": "异或方程组消元",
+      "cp_k": 4,
       "aliases": [
         "GF(2) Gaussian Elimination"
       ],
@@ -18306,6 +20912,7 @@
     {
       "id": "oiwiki.math.numerical.integral",
       "name": "数值积分",
+      "cp_k": 3,
       "aliases": [
         "Numerical Integration"
       ],
@@ -18345,6 +20952,7 @@
     {
       "id": "oiwiki.math.numerical.integral.adaptive-simpson",
       "name": "自适应辛普森积分",
+      "cp_k": 5,
       "aliases": [
         "Adaptive Simpson"
       ],
@@ -18380,6 +20988,7 @@
     {
       "id": "oiwiki.math.numerical.integral.simpson",
       "name": "辛普森积分",
+      "cp_k": 3,
       "aliases": [
         "Simpson Rule"
       ],
@@ -18415,6 +21024,7 @@
     {
       "id": "oiwiki.math.numerical.interp",
       "name": "插值",
+      "cp_k": 4,
       "aliases": [
         "Interpolation"
       ],
@@ -18443,6 +21053,7 @@
     {
       "id": "oiwiki.math.numerical.interp.lagrange",
       "name": "拉格朗日插值",
+      "cp_k": 4,
       "aliases": [
         "Lagrange Interpolation"
       ],
@@ -18478,6 +21089,7 @@
     {
       "id": "oiwiki.math.numerical.interp.newton",
       "name": "牛顿插值",
+      "cp_k": 4,
       "aliases": [
         "Newton Interpolation"
       ],
@@ -18507,6 +21119,7 @@
     {
       "id": "oiwiki.math.numerical.newton",
       "name": "牛顿迭代法",
+      "cp_k": 3,
       "aliases": [
         "Newton Method",
         "Newton-Raphson"
@@ -18536,6 +21149,7 @@
     {
       "id": "oiwiki.math.order-theory",
       "name": "序理论",
+      "cp_k": 4,
       "aliases": [
         "Order Theory"
       ],
@@ -18563,6 +21177,7 @@
     {
       "id": "oiwiki.math.order-theory.dilworth",
       "name": "迪尔沃斯定理",
+      "cp_k": 4,
       "aliases": [
         "Dilworth Theorem"
       ],
@@ -18597,6 +21212,7 @@
     {
       "id": "oiwiki.math.order-theory.mirsky",
       "name": "米尔斯基定理",
+      "cp_k": 4,
       "aliases": [
         "Mirsky Theorem"
       ],
@@ -18625,6 +21241,7 @@
     {
       "id": "oiwiki.math.permutation",
       "name": "置换和排列",
+      "cp_k": 2,
       "aliases": [
         "Permutation"
       ],
@@ -18656,8 +21273,105 @@
       }
     },
     {
+      "id": "oiwiki.math.permutation.cycles",
+      "name": "置换环分解",
+      "cp_k": 3,
+      "aliases": [
+        "循环分解",
+        "Cycle Decomposition"
+      ],
+      "category": [
+        "数学"
+      ],
+      "source_url": "https://oi-wiki.org/math/permutation/",
+      "section": "轮换表示",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.math.permutation.parity",
+      "name": "排列奇偶性",
+      "cp_k": 3,
+      "aliases": [
+        "Permutation Parity"
+      ],
+      "category": [
+        "数学"
+      ],
+      "source_url": "https://oi-wiki.org/math/permutation/",
+      "section": "奇偶性",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.math.permutation.rank",
+      "name": "康托展开",
+      "cp_k": 3,
+      "aliases": [
+        "Lehmer Code",
+        "排列排名",
+        "Cantor Expansion"
+      ],
+      "category": [
+        "数学"
+      ],
+      "source_url": "https://oi-wiki.org/math/permutation/",
+      "section": "排名",
+      "luogu_tags": [
+        {
+          "id": 256,
+          "relation": "equivalent",
+          "note": "对应康托展开的标准知识。"
+        }
+      ],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.poly.comp-rev",
       "name": "形式幂级数复合",
+      "cp_k": 7,
       "aliases": [
         "Formal Power Series Composition"
       ],
@@ -18686,6 +21400,7 @@
     {
       "id": "oiwiki.math.poly.comp-rev.reversion",
       "name": "形式幂级数复合逆",
+      "cp_k": 7,
       "aliases": [
         "Series Reversion"
       ],
@@ -18715,6 +21430,7 @@
     {
       "id": "oiwiki.math.poly.czt",
       "name": "Chirp Z 变换",
+      "cp_k": 6,
       "aliases": [
         "CZT",
         "Chirp Z Transform"
@@ -18744,6 +21460,7 @@
     {
       "id": "oiwiki.math.poly.czt.bluestein",
       "name": "Bluestein 算法",
+      "cp_k": 6,
       "aliases": [
         "Bluestein"
       ],
@@ -18773,6 +21490,7 @@
     {
       "id": "oiwiki.math.poly.czt.bostan-schost",
       "name": "Bostan–Schost 算法",
+      "cp_k": 7,
       "aliases": [
         "Bostan Schost"
       ],
@@ -18802,6 +21520,7 @@
     {
       "id": "oiwiki.math.poly.egf",
       "name": "指数生成函数",
+      "cp_k": 6,
       "aliases": [
         "EGF",
         "Exponential Generating Function"
@@ -18837,6 +21556,7 @@
     {
       "id": "oiwiki.math.poly.elementary-func",
       "name": "多项式初等函数",
+      "cp_k": 6,
       "aliases": [
         "Polynomial Elementary Functions"
       ],
@@ -18865,6 +21585,7 @@
     {
       "id": "oiwiki.math.poly.elementary-func.division",
       "name": "多项式除法与取模",
+      "cp_k": 6,
       "aliases": [
         "Polynomial Division"
       ],
@@ -18894,6 +21615,7 @@
     {
       "id": "oiwiki.math.poly.elementary-func.inverse",
       "name": "多项式求逆",
+      "cp_k": 6,
       "aliases": [
         "Polynomial Inverse"
       ],
@@ -18923,6 +21645,7 @@
     {
       "id": "oiwiki.math.poly.elementary-func.inverse-trig",
       "name": "多项式反三角函数",
+      "cp_k": 7,
       "aliases": [],
       "category": [
         "数学",
@@ -18950,6 +21673,7 @@
     {
       "id": "oiwiki.math.poly.elementary-func.log-exp",
       "name": "多项式对数与指数",
+      "cp_k": 6,
       "aliases": [
         "Polynomial Logarithm",
         "Polynomial Exponential"
@@ -18980,6 +21704,7 @@
     {
       "id": "oiwiki.math.poly.elementary-func.sqrt",
       "name": "多项式开方",
+      "cp_k": 6,
       "aliases": [
         "Polynomial Square Root"
       ],
@@ -19009,6 +21734,7 @@
     {
       "id": "oiwiki.math.poly.elementary-func.trig",
       "name": "多项式三角函数",
+      "cp_k": 6,
       "aliases": [],
       "category": [
         "数学",
@@ -19036,6 +21762,7 @@
     {
       "id": "oiwiki.math.poly.fft",
       "name": "快速傅里叶变换",
+      "cp_k": 6,
       "aliases": [
         "FFT",
         "Fast Fourier Transform"
@@ -19089,6 +21816,7 @@
     {
       "id": "oiwiki.math.poly.fft.dft",
       "name": "离散傅里叶变换",
+      "cp_k": 5,
       "aliases": [
         "DFT",
         "Discrete Fourier Transform"
@@ -19125,6 +21853,7 @@
     {
       "id": "oiwiki.math.poly.fundamental",
       "name": "代数基本定理",
+      "cp_k": 5,
       "aliases": [
         "Fundamental Theorem of Algebra"
       ],
@@ -19153,6 +21882,7 @@
     {
       "id": "oiwiki.math.poly.fwt",
       "name": "快速沃尔什变换",
+      "cp_k": 5,
       "aliases": [
         "FWT",
         "Fast Walsh Transform",
@@ -19189,6 +21919,7 @@
     {
       "id": "oiwiki.math.poly.fwt.and",
       "name": "按位与卷积",
+      "cp_k": 5,
       "aliases": [
         "AND Convolution"
       ],
@@ -19224,6 +21955,7 @@
     {
       "id": "oiwiki.math.poly.fwt.or",
       "name": "按位或卷积",
+      "cp_k": 5,
       "aliases": [
         "OR Convolution"
       ],
@@ -19259,6 +21991,7 @@
     {
       "id": "oiwiki.math.poly.fwt.xor",
       "name": "按位异或卷积",
+      "cp_k": 5,
       "aliases": [
         "XOR Convolution"
       ],
@@ -19294,6 +22027,7 @@
     {
       "id": "oiwiki.math.poly.intro",
       "name": "多项式与形式幂级数",
+      "cp_k": 5,
       "aliases": [],
       "category": [
         "数学",
@@ -19324,8 +22058,70 @@
       }
     },
     {
+      "id": "oiwiki.math.poly.intro.derivative",
+      "name": "多项式求导",
+      "cp_k": 3,
+      "aliases": [
+        "Polynomial Derivative"
+      ],
+      "category": [
+        "数学",
+        "多项式与生成函数"
+      ],
+      "source_url": "https://oi-wiki.org/math/poly/intro/",
+      "section": "导数",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.math.poly.intro.multiply",
+      "name": "朴素多项式乘法",
+      "cp_k": 2,
+      "aliases": [
+        "朴素卷积",
+        "Naive Convolution"
+      ],
+      "category": [
+        "数学",
+        "多项式与生成函数"
+      ],
+      "source_url": "https://oi-wiki.org/math/poly/intro/",
+      "section": "多项式的乘法",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.poly.lagrange-inversion",
       "name": "Lagrange 反演",
+      "cp_k": 6,
       "aliases": [
         "Lagrange Inversion"
       ],
@@ -19360,6 +22156,7 @@
     {
       "id": "oiwiki.math.poly.linear-recurrence",
       "name": "常系数齐次线性递推",
+      "cp_k": 5,
       "aliases": [
         "Linear Recurrence"
       ],
@@ -19394,6 +22191,7 @@
     {
       "id": "oiwiki.math.poly.linear-recurrence.bostan-mori",
       "name": "Bostan–Mori 线性递推算法",
+      "cp_k": 6,
       "aliases": [
         "Bostan Mori"
       ],
@@ -19429,6 +22227,7 @@
     {
       "id": "oiwiki.math.poly.linear-recurrence.fiduccia",
       "name": "Fiduccia 算法",
+      "cp_k": 6,
       "aliases": [
         "Fiduccia"
       ],
@@ -19464,6 +22263,7 @@
     {
       "id": "oiwiki.math.poly.multipoint-eval-interpolation",
       "name": "多项式多点求值",
+      "cp_k": 7,
       "aliases": [
         "Multipoint Evaluation"
       ],
@@ -19492,6 +22292,7 @@
     {
       "id": "oiwiki.math.poly.multipoint-eval-interpolation.interpolation",
       "name": "多项式快速插值",
+      "cp_k": 7,
       "aliases": [
         "Fast Polynomial Interpolation"
       ],
@@ -19521,6 +22322,7 @@
     {
       "id": "oiwiki.math.poly.newton",
       "name": "多项式牛顿迭代",
+      "cp_k": 6,
       "aliases": [
         "Polynomial Newton Iteration"
       ],
@@ -19549,6 +22351,7 @@
     {
       "id": "oiwiki.math.poly.ntt",
       "name": "快速数论变换",
+      "cp_k": 6,
       "aliases": [
         "NTT",
         "Fast Number Theoretic Transform"
@@ -19602,6 +22405,7 @@
     {
       "id": "oiwiki.math.poly.ogf",
       "name": "普通生成函数",
+      "cp_k": 5,
       "aliases": [
         "OGF",
         "Ordinary Generating Function"
@@ -19637,6 +22441,7 @@
     {
       "id": "oiwiki.math.poly.shift",
       "name": "多项式平移",
+      "cp_k": 6,
       "aliases": [
         "Polynomial Shift",
         "Taylor Shift"
@@ -19666,6 +22471,7 @@
     {
       "id": "oiwiki.math.poly.shift.value-shift",
       "name": "连续点值平移",
+      "cp_k": 6,
       "aliases": [],
       "category": [
         "数学",
@@ -19693,6 +22499,7 @@
     {
       "id": "oiwiki.math.poly.symbolic-method",
       "name": "符号化方法",
+      "cp_k": 5,
       "aliases": [
         "Symbolic Method"
       ],
@@ -19721,6 +22528,7 @@
     {
       "id": "oiwiki.math.probability.basic-conception",
       "name": "概率论基础",
+      "cp_k": 2,
       "aliases": [],
       "category": [
         "数学",
@@ -19753,6 +22561,7 @@
     {
       "id": "oiwiki.math.probability.concentration-inequality",
       "name": "概率不等式",
+      "cp_k": 5,
       "aliases": [
         "Concentration Inequalities"
       ],
@@ -19781,6 +22590,7 @@
     {
       "id": "oiwiki.math.probability.concentration-inequality.chebyshev",
       "name": "切比雪夫不等式",
+      "cp_k": 4,
       "aliases": [
         "Chebyshev Inequality"
       ],
@@ -19810,6 +22620,7 @@
     {
       "id": "oiwiki.math.probability.concentration-inequality.chernoff",
       "name": "切尔诺夫界",
+      "cp_k": 5,
       "aliases": [
         "Chernoff Bound"
       ],
@@ -19839,6 +22650,7 @@
     {
       "id": "oiwiki.math.probability.concentration-inequality.hoeffding",
       "name": "霍夫丁不等式",
+      "cp_k": 5,
       "aliases": [
         "Hoeffding Inequality"
       ],
@@ -19868,6 +22680,7 @@
     {
       "id": "oiwiki.math.probability.concentration-inequality.markov",
       "name": "马尔可夫不等式",
+      "cp_k": 4,
       "aliases": [
         "Markov Inequality"
       ],
@@ -19897,6 +22710,7 @@
     {
       "id": "oiwiki.math.probability.concentration-inequality.union-bound",
       "name": "联合界",
+      "cp_k": 3,
       "aliases": [
         "Union Bound",
         "并集界"
@@ -19927,6 +22741,7 @@
     {
       "id": "oiwiki.math.probability.conditional-probability",
       "name": "条件概率与独立性",
+      "cp_k": 3,
       "aliases": [],
       "category": [
         "数学",
@@ -19953,6 +22768,7 @@
     {
       "id": "oiwiki.math.probability.conditional-probability.bayes",
       "name": "贝叶斯公式",
+      "cp_k": 3,
       "aliases": [
         "Bayes Theorem"
       ],
@@ -19982,6 +22798,7 @@
     {
       "id": "oiwiki.math.probability.exp-var",
       "name": "数学期望",
+      "cp_k": 3,
       "aliases": [
         "Expectation",
         "Expected Value"
@@ -20017,6 +22834,7 @@
     {
       "id": "oiwiki.math.probability.exp-var.conditional-expectation",
       "name": "条件期望",
+      "cp_k": 4,
       "aliases": [
         "Conditional Expectation"
       ],
@@ -20052,6 +22870,7 @@
     {
       "id": "oiwiki.math.probability.exp-var.covariance",
       "name": "协方差",
+      "cp_k": 3,
       "aliases": [
         "Covariance"
       ],
@@ -20085,8 +22904,40 @@
       }
     },
     {
+      "id": "oiwiki.math.probability.exp-var.linear",
+      "name": "期望线性性",
+      "cp_k": 3,
+      "aliases": [
+        "期望的线性性",
+        "Linearity of Expectation"
+      ],
+      "category": [
+        "数学",
+        "概率论"
+      ],
+      "source_url": "https://oi-wiki.org/math/probability/exp-var/",
+      "section": "线性性",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.math.probability.exp-var.variance",
       "name": "方差",
+      "cp_k": 3,
       "aliases": [
         "Variance"
       ],
@@ -20122,6 +22973,7 @@
     {
       "id": "oiwiki.math.probability.random-variable",
       "name": "随机变量",
+      "cp_k": 2,
       "aliases": [
         "Random Variable"
       ],
@@ -20150,6 +23002,7 @@
     {
       "id": "oiwiki.math.simplex",
       "name": "单纯形法",
+      "cp_k": 6,
       "aliases": [
         "Simplex Method"
       ],
@@ -20184,6 +23037,7 @@
     {
       "id": "oiwiki.math.young-tableau",
       "name": "杨氏矩阵",
+      "cp_k": 5,
       "aliases": [
         "Young Tableau"
       ],
@@ -20217,6 +23071,7 @@
     {
       "id": "oiwiki.math.young-tableau.hook-length",
       "name": "勾长公式",
+      "cp_k": 5,
       "aliases": [
         "Hook Length Formula"
       ],
@@ -20251,6 +23106,7 @@
     {
       "id": "oiwiki.misc.15-puzzle",
       "name": "十五数码问题",
+      "cp_k": 4,
       "aliases": [
         "15-puzzle"
       ],
@@ -20278,6 +23134,7 @@
     {
       "id": "oiwiki.misc.cc-basic",
       "name": "计算理论基础",
+      "cp_k": 5,
       "aliases": [],
       "category": [
         "杂项"
@@ -20303,6 +23160,7 @@
     {
       "id": "oiwiki.misc.cdq-divide",
       "name": "CDQ 分治",
+      "cp_k": 5,
       "aliases": [
         "CDQ Divide and Conquer"
       ],
@@ -20337,6 +23195,7 @@
     {
       "id": "oiwiki.misc.discrete",
       "name": "离散化",
+      "cp_k": 2,
       "aliases": [
         "Coordinate Compression"
       ],
@@ -20381,6 +23240,7 @@
     {
       "id": "oiwiki.misc.expression",
       "name": "表达式求值",
+      "cp_k": 3,
       "aliases": [
         "Expression Evaluation"
       ],
@@ -20408,6 +23268,7 @@
     {
       "id": "oiwiki.misc.expression.rpn",
       "name": "逆波兰表达式求值",
+      "cp_k": 2,
       "aliases": [
         "RPN",
         "Reverse Polish Notation"
@@ -20437,6 +23298,7 @@
     {
       "id": "oiwiki.misc.frac-programming",
       "name": "分数规划",
+      "cp_k": 4,
       "aliases": [
         "Fractional Programming"
       ],
@@ -20470,6 +23332,7 @@
     {
       "id": "oiwiki.misc.frac-programming.dinkelbach",
       "name": "丁克尔巴赫算法",
+      "cp_k": 4,
       "aliases": [
         "Dinkelbach"
       ],
@@ -20504,6 +23367,7 @@
     {
       "id": "oiwiki.misc.fsm",
       "name": "有限状态自动机",
+      "cp_k": 3,
       "aliases": [
         "FSM",
         "Finite State Machine"
@@ -20538,6 +23402,7 @@
     {
       "id": "oiwiki.misc.fsm.dfa",
       "name": "确定性有限自动机",
+      "cp_k": 3,
       "aliases": [
         "DFA",
         "Deterministic Finite Automaton"
@@ -20573,6 +23438,7 @@
     {
       "id": "oiwiki.misc.fsm.dfa-minimization",
       "name": "有限自动机最小化",
+      "cp_k": 5,
       "aliases": [
         "DFA Minimization"
       ],
@@ -20607,6 +23473,7 @@
     {
       "id": "oiwiki.misc.fsm.nfa",
       "name": "非确定性有限自动机",
+      "cp_k": 4,
       "aliases": [
         "NFA",
         "Nondeterministic Finite Automaton"
@@ -20642,6 +23509,7 @@
     {
       "id": "oiwiki.misc.garsia-wachs",
       "name": "Garsia–Wachs 算法",
+      "cp_k": 6,
       "aliases": [
         "Garsia Wachs"
       ],
@@ -20669,6 +23537,7 @@
     {
       "id": "oiwiki.misc.hill-climbing",
       "name": "爬山算法",
+      "cp_k": 3,
       "aliases": [
         "Hill Climbing"
       ],
@@ -20703,6 +23572,7 @@
     {
       "id": "oiwiki.misc.hoverline",
       "name": "悬线法",
+      "cp_k": 4,
       "aliases": [
         "悬线算法"
       ],
@@ -20730,6 +23600,7 @@
     {
       "id": "oiwiki.misc.job-order",
       "name": "在一台机器上规划任务",
+      "cp_k": 3,
       "aliases": [],
       "category": [
         "杂项"
@@ -20755,6 +23626,7 @@
     {
       "id": "oiwiki.misc.josephus",
       "name": "约瑟夫问题",
+      "cp_k": 2,
       "aliases": [
         "Josephus Problem"
       ],
@@ -20782,6 +23654,7 @@
     {
       "id": "oiwiki.misc.kahan-summation",
       "name": "Kahan 补偿求和",
+      "cp_k": 3,
       "aliases": [
         "Kahan 求和"
       ],
@@ -20809,6 +23682,7 @@
     {
       "id": "oiwiki.misc.main-element",
       "name": "主元素问题",
+      "cp_k": 1,
       "aliases": [
         "Majority Element"
       ],
@@ -20836,6 +23710,7 @@
     {
       "id": "oiwiki.misc.main-element.majority-vote",
       "name": "摩尔多数投票算法",
+      "cp_k": 3,
       "aliases": [
         "Boyer Moore Majority Vote",
         "摩尔投票法"
@@ -20865,6 +23740,7 @@
     {
       "id": "oiwiki.misc.mo-algo",
       "name": "莫队算法",
+      "cp_k": 4,
       "aliases": [
         "普通莫队算法",
         "Mo Algorithm",
@@ -20902,6 +23778,7 @@
     {
       "id": "oiwiki.misc.mo-algo-2dimen",
       "name": "二维莫队",
+      "cp_k": 5,
       "aliases": [],
       "category": [
         "杂项",
@@ -20935,6 +23812,7 @@
     {
       "id": "oiwiki.misc.mo-algo-on-tree",
       "name": "树上莫队",
+      "cp_k": 5,
       "aliases": [
         "Mo Algorithm on Trees"
       ],
@@ -20970,6 +23848,7 @@
     {
       "id": "oiwiki.misc.mo-algo-secondary-offline",
       "name": "莫队二次离线",
+      "cp_k": 6,
       "aliases": [],
       "category": [
         "杂项",
@@ -21003,6 +23882,7 @@
     {
       "id": "oiwiki.misc.mo-algo-with-bitset",
       "name": "莫队配合 bitset",
+      "cp_k": 6,
       "aliases": [],
       "category": [
         "杂项",
@@ -21036,6 +23916,7 @@
     {
       "id": "oiwiki.misc.modifiable-mo-algo",
       "name": "带修改莫队",
+      "cp_k": 5,
       "aliases": [
         "Mo Algorithm with Modifications"
       ],
@@ -21071,6 +23952,7 @@
     {
       "id": "oiwiki.misc.odt",
       "name": "珂朵莉树",
+      "cp_k": 4,
       "aliases": [
         "珂朵莉树/颜色段均摊",
         "ODT",
@@ -21107,6 +23989,7 @@
     {
       "id": "oiwiki.misc.offline",
       "name": "离线算法",
+      "cp_k": 2,
       "aliases": [
         "离线算法简介",
         "Offline Algorithm"
@@ -21142,6 +24025,7 @@
     {
       "id": "oiwiki.misc.parallel-binsearch",
       "name": "整体二分",
+      "cp_k": 5,
       "aliases": [
         "Parallel Binary Search"
       ],
@@ -21176,6 +24060,7 @@
     {
       "id": "oiwiki.misc.rand-technique",
       "name": "随机化技巧",
+      "cp_k": 3,
       "aliases": [
         "Randomized Techniques"
       ],
@@ -21210,6 +24095,7 @@
     {
       "id": "oiwiki.misc.random",
       "name": "随机数生成",
+      "cp_k": 1,
       "aliases": [
         "随机函数"
       ],
@@ -21238,6 +24124,7 @@
     {
       "id": "oiwiki.misc.random.fisher-yates",
       "name": "费雪–耶茨随机置换",
+      "cp_k": 2,
       "aliases": [
         "Fisher Yates Shuffle"
       ],
@@ -21267,6 +24154,7 @@
     {
       "id": "oiwiki.misc.random.lcg",
       "name": "线性同余随机数生成器",
+      "cp_k": 3,
       "aliases": [
         "LCG",
         "Linear Congruential Generator"
@@ -21297,6 +24185,7 @@
     {
       "id": "oiwiki.misc.random.mersenne-twister",
       "name": "梅森旋转随机数生成器",
+      "cp_k": 5,
       "aliases": [
         "Mersenne Twister",
         "梅森缠绕器"
@@ -21327,6 +24216,7 @@
     {
       "id": "oiwiki.misc.random.splitmix",
       "name": "SplitMix 随机数生成器",
+      "cp_k": 5,
       "aliases": [
         "SplitMix"
       ],
@@ -21356,6 +24246,7 @@
     {
       "id": "oiwiki.misc.random.xorshift",
       "name": "异或移位随机数生成器",
+      "cp_k": 3,
       "aliases": [
         "Xorshift"
       ],
@@ -21385,6 +24276,7 @@
     {
       "id": "oiwiki.misc.rollback-mo-algo",
       "name": "回滚莫队",
+      "cp_k": 5,
       "aliases": [
         "Rollback Mo Algorithm"
       ],
@@ -21420,6 +24312,7 @@
     {
       "id": "oiwiki.misc.simulated-annealing",
       "name": "模拟退火",
+      "cp_k": 4,
       "aliases": [
         "SA",
         "Simulated Annealing"
@@ -21455,6 +24348,7 @@
     {
       "id": "oiwiki.misc.space-optimization",
       "name": "空间优化",
+      "cp_k": 2,
       "aliases": [
         "空间优化简介"
       ],
@@ -21480,8 +24374,38 @@
       }
     },
     {
+      "id": "oiwiki.misc.space-optimization.entropy",
+      "name": "信息熵",
+      "cp_k": 4,
+      "aliases": [
+        "Shannon Entropy"
+      ],
+      "category": [
+        "杂项"
+      ],
+      "source_url": "https://oi-wiki.org/misc/space-optimization/",
+      "section": "信息熵",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.misc.space-optimization.rolling-array",
       "name": "滚动数组",
+      "cp_k": 2,
       "aliases": [
         "Rolling Array"
       ],
@@ -21510,6 +24434,7 @@
     {
       "id": "oiwiki.misc.two-pointer",
       "name": "双指针",
+      "cp_k": 2,
       "aliases": [
         "Two Pointers",
         "尺取法"
@@ -21544,6 +24469,7 @@
     {
       "id": "oiwiki.misc.two-pointer.cycle-finding",
       "name": "快慢指针判环",
+      "cp_k": 3,
       "aliases": [
         "Floyd Cycle Finding",
         "龟兔赛跑算法"
@@ -21577,8 +24503,38 @@
       }
     },
     {
+      "id": "oiwiki.misc.two-pointer.window",
+      "name": "滑动窗口",
+      "cp_k": 2,
+      "aliases": [
+        "Sliding Window"
+      ],
+      "category": [
+        "杂项"
+      ],
+      "source_url": "https://oi-wiki.org/misc/two-pointer/",
+      "section": "维护区间信息",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.search.alpha-beta",
       "name": "Alpha–Beta 剪枝",
+      "cp_k": 4,
       "aliases": [
         "Alpha-Beta Pruning",
         "α-β 剪枝"
@@ -21613,6 +24569,7 @@
     {
       "id": "oiwiki.search.alpha-beta.minimax",
       "name": "极小极大搜索",
+      "cp_k": 3,
       "aliases": [
         "Minimax",
         "博弈树搜索"
@@ -21648,6 +24605,7 @@
     {
       "id": "oiwiki.search.astar",
       "name": "A* 搜索算法",
+      "cp_k": 3,
       "aliases": [
         "A*",
         "A Star",
@@ -21683,6 +24641,7 @@
     {
       "id": "oiwiki.search.backtracking",
       "name": "回溯法",
+      "cp_k": 2,
       "aliases": [
         "Backtracking"
       ],
@@ -21710,6 +24669,7 @@
     {
       "id": "oiwiki.search.bfs",
       "name": "广度优先搜索",
+      "cp_k": 2,
       "aliases": [
         "BFS（搜索）",
         "BFS",
@@ -21752,6 +24712,7 @@
     {
       "id": "oiwiki.search.bidirectional",
       "name": "双向搜索",
+      "cp_k": 3,
       "aliases": [
         "Bidirectional Search"
       ],
@@ -21785,6 +24746,7 @@
     {
       "id": "oiwiki.search.bidirectional.meet-in-the-middle",
       "name": "折半搜索",
+      "cp_k": 3,
       "aliases": [
         "Meet in the Middle",
         "MITM",
@@ -21821,6 +24783,7 @@
     {
       "id": "oiwiki.search.dfs",
       "name": "深度优先搜索",
+      "cp_k": 2,
       "aliases": [
         "DFS（搜索）",
         "DFS",
@@ -21875,6 +24838,7 @@
     {
       "id": "oiwiki.search.dlx",
       "name": "舞蹈链",
+      "cp_k": 6,
       "aliases": [
         "Dancing Links",
         "DLX"
@@ -21909,6 +24873,7 @@
     {
       "id": "oiwiki.search.dlx.algorithm-x",
       "name": "X 算法",
+      "cp_k": 5,
       "aliases": [
         "Algorithm X"
       ],
@@ -21943,6 +24908,7 @@
     {
       "id": "oiwiki.search.heuristic",
       "name": "启发式搜索",
+      "cp_k": 4,
       "aliases": [
         "Heuristic Search"
       ],
@@ -21976,6 +24942,7 @@
     {
       "id": "oiwiki.search.idastar",
       "name": "IDA* 搜索算法",
+      "cp_k": 4,
       "aliases": [
         "IDA*",
         "IDA Star"
@@ -22010,6 +24977,7 @@
     {
       "id": "oiwiki.search.iterative",
       "name": "迭代加深搜索",
+      "cp_k": 3,
       "aliases": [
         "IDDFS",
         "Iterative Deepening"
@@ -22044,6 +25012,7 @@
     {
       "id": "oiwiki.search.opt",
       "name": "搜索剪枝",
+      "cp_k": 2,
       "aliases": [
         "优化"
       ],
@@ -22077,6 +25046,7 @@
     {
       "id": "oiwiki.search.opt.feasibility-pruning",
       "name": "可行性剪枝",
+      "cp_k": 2,
       "aliases": [
         "Feasibility Pruning"
       ],
@@ -22111,6 +25081,7 @@
     {
       "id": "oiwiki.search.opt.optimality-pruning",
       "name": "最优性剪枝",
+      "cp_k": 2,
       "aliases": [
         "Optimality Pruning"
       ],
@@ -22145,6 +25116,7 @@
     {
       "id": "oiwiki.string.ac-automaton",
       "name": "AC 自动机",
+      "cp_k": 5,
       "aliases": [
         "Aho-Corasick Automaton",
         "ACAM"
@@ -22199,6 +25171,7 @@
     {
       "id": "oiwiki.string.basic",
       "name": "字符串基础",
+      "cp_k": 1,
       "aliases": [],
       "category": [
         "字符串"
@@ -22228,8 +25201,96 @@
       }
     },
     {
+      "id": "oiwiki.string.basic.hamming",
+      "name": "汉明距离",
+      "cp_k": 2,
+      "aliases": [
+        "Hamming Distance"
+      ],
+      "category": [
+        "字符串"
+      ],
+      "source_url": "https://oi-wiki.org/string/basic/",
+      "section": "汉明距离",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.string.basic.lexicographic",
+      "name": "字典序",
+      "cp_k": 1,
+      "aliases": [
+        "Lexicographical Order"
+      ],
+      "category": [
+        "字符串"
+      ],
+      "source_url": "https://oi-wiki.org/string/basic/",
+      "section": "字典序",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.string.basic.palindrome",
+      "name": "回文串",
+      "cp_k": 1,
+      "aliases": [
+        "Palindrome"
+      ],
+      "category": [
+        "字符串"
+      ],
+      "source_url": "https://oi-wiki.org/string/basic/",
+      "section": "回文串",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.string.bm",
       "name": "Boyer–Moore 算法",
+      "cp_k": 4,
       "aliases": [
         "Boyer-Moore",
         "BM 字符串匹配"
@@ -22258,6 +25319,7 @@
     {
       "id": "oiwiki.string.bm.horspool",
       "name": "Boyer–Moore–Horspool 算法",
+      "cp_k": 3,
       "aliases": [
         "BMH",
         "Horspool Algorithm"
@@ -22287,6 +25349,7 @@
     {
       "id": "oiwiki.string.bm.sunday",
       "name": "Sunday 字符串匹配算法",
+      "cp_k": 3,
       "aliases": [
         "Sunday Algorithm",
         "Boyer-Moore-Sunday"
@@ -22316,6 +25379,7 @@
     {
       "id": "oiwiki.string.general-sam",
       "name": "广义后缀自动机",
+      "cp_k": 6,
       "aliases": [
         "Generalized Suffix Automaton",
         "广义 SAM"
@@ -22350,6 +25414,7 @@
     {
       "id": "oiwiki.string.hash",
       "name": "字符串哈希",
+      "cp_k": 2,
       "aliases": [
         "String Hash",
         "字符串散列"
@@ -22388,8 +25453,38 @@
       }
     },
     {
+      "id": "oiwiki.string.hash.double",
+      "name": "双哈希",
+      "cp_k": 3,
+      "aliases": [
+        "Double Hashing"
+      ],
+      "category": [
+        "字符串"
+      ],
+      "source_url": "https://oi-wiki.org/string/hash/",
+      "section": "多值 Hash",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.string.kmp",
       "name": "KMP 算法",
+      "cp_k": 3,
       "aliases": [
         "Knuth-Morris-Pratt",
         "KMP"
@@ -22442,6 +25537,7 @@
     {
       "id": "oiwiki.string.kmp.kmp-automaton",
       "name": "KMP 自动机",
+      "cp_k": 3,
       "aliases": [
         "KMP Automaton"
       ],
@@ -22485,8 +25581,39 @@
       }
     },
     {
+      "id": "oiwiki.string.kmp.period",
+      "name": "字符串周期",
+      "cp_k": 3,
+      "aliases": [
+        "最小周期",
+        "Periodicity"
+      ],
+      "category": [
+        "字符串"
+      ],
+      "source_url": "https://oi-wiki.org/string/kmp/",
+      "section": "字符串的周期",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.string.kmp.prefix-function",
       "name": "前缀函数",
+      "cp_k": 3,
       "aliases": [
         "Prefix Function",
         "失配函数"
@@ -22540,6 +25667,7 @@
     {
       "id": "oiwiki.string.lyndon",
       "name": "Lyndon 分解",
+      "cp_k": 5,
       "aliases": [
         "Lyndon Factorization"
       ],
@@ -22573,6 +25701,7 @@
     {
       "id": "oiwiki.string.lyndon.duval",
       "name": "Duval 算法",
+      "cp_k": 5,
       "aliases": [
         "Duval Algorithm"
       ],
@@ -22607,6 +25736,7 @@
     {
       "id": "oiwiki.string.main-lorentz",
       "name": "Main–Lorentz 算法",
+      "cp_k": 6,
       "aliases": [
         "Main Lorentz"
       ],
@@ -22634,6 +25764,7 @@
     {
       "id": "oiwiki.string.manacher",
       "name": "Manacher 回文算法",
+      "cp_k": 3,
       "aliases": [
         "Manacher",
         "马拉车算法"
@@ -22668,6 +25799,7 @@
     {
       "id": "oiwiki.string.match",
       "name": "字符串匹配",
+      "cp_k": 1,
       "aliases": [
         "String Matching",
         "Pattern Matching"
@@ -22696,6 +25828,7 @@
     {
       "id": "oiwiki.string.minimal-string",
       "name": "最小表示法",
+      "cp_k": 3,
       "aliases": [
         "最小循环表示",
         "Minimal Representation"
@@ -22724,6 +25857,7 @@
     {
       "id": "oiwiki.string.pam",
       "name": "回文树",
+      "cp_k": 5,
       "aliases": [
         "PAM",
         "Eertree",
@@ -22760,6 +25894,7 @@
     {
       "id": "oiwiki.string.sa",
       "name": "后缀数组",
+      "cp_k": 5,
       "aliases": [
         "后缀数组简介",
         "SA",
@@ -22814,6 +25949,7 @@
     {
       "id": "oiwiki.string.sa-optimal-inplace",
       "name": "最优原地后缀排序算法",
+      "cp_k": 7,
       "aliases": [],
       "category": [
         "字符串",
@@ -22857,6 +25993,7 @@
     {
       "id": "oiwiki.string.sa.dc3",
       "name": "DC3 后缀排序",
+      "cp_k": 6,
       "aliases": [
         "Skew Algorithm",
         "DC3"
@@ -22902,8 +26039,40 @@
       }
     },
     {
+      "id": "oiwiki.string.sa.height",
+      "name": "后缀数组的 height 数组",
+      "cp_k": 5,
+      "aliases": [
+        "Kasai 算法",
+        "LCP Array"
+      ],
+      "category": [
+        "字符串",
+        "后缀数组 (SA)"
+      ],
+      "source_url": "https://oi-wiki.org/string/sa/",
+      "section": "height 数组",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.string.sa.lcp",
       "name": "最长公共前缀",
+      "cp_k": 3,
       "aliases": [
         "LCP",
         "Longest Common Prefix"
@@ -22951,6 +26120,7 @@
     {
       "id": "oiwiki.string.sa.sais",
       "name": "SA-IS 后缀排序",
+      "cp_k": 6,
       "aliases": [
         "SAIS",
         "Induced Sorting"
@@ -22998,6 +26168,7 @@
     {
       "id": "oiwiki.string.sam",
       "name": "后缀自动机 (SAM)",
+      "cp_k": 6,
       "aliases": [
         "SAM",
         "Suffix Automaton"
@@ -23036,8 +26207,39 @@
       }
     },
     {
+      "id": "oiwiki.string.sam.link-tree",
+      "name": "后缀链接树",
+      "cp_k": 6,
+      "aliases": [
+        "Parent Tree",
+        "Suffix Link Tree"
+      ],
+      "category": [
+        "字符串"
+      ],
+      "source_url": "https://oi-wiki.org/string/sam/",
+      "section": "后缀链接树",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.string.seq-automaton",
       "name": "序列自动机",
+      "cp_k": 3,
       "aliases": [
         "Subsequence Automaton"
       ],
@@ -23071,6 +26273,7 @@
     {
       "id": "oiwiki.string.suffix-bst",
       "name": "后缀平衡树",
+      "cp_k": 6,
       "aliases": [
         "Suffix Balanced Search Tree"
       ],
@@ -23104,6 +26307,7 @@
     {
       "id": "oiwiki.string.suffix-tree",
       "name": "后缀树",
+      "cp_k": 6,
       "aliases": [
         "Suffix Tree"
       ],
@@ -23137,6 +26341,7 @@
     {
       "id": "oiwiki.string.suffix-tree.ukkonen",
       "name": "Ukkonen 后缀树算法",
+      "cp_k": 7,
       "aliases": [
         "Ukkonen Algorithm"
       ],
@@ -23171,6 +26376,7 @@
     {
       "id": "oiwiki.string.trie",
       "name": "字典树 (Trie)",
+      "cp_k": 2,
       "aliases": [
         "Trie",
         "前缀树",
@@ -23212,6 +26418,7 @@
     {
       "id": "oiwiki.string.trie.binary-trie",
       "name": "01 字典树",
+      "cp_k": 3,
       "aliases": [
         "01 Trie",
         "Binary Trie"
@@ -23245,8 +26452,38 @@
       }
     },
     {
+      "id": "oiwiki.string.trie.merge",
+      "name": "01 字典树合并",
+      "cp_k": 4,
+      "aliases": [
+        "01 Trie Merge"
+      ],
+      "category": [
+        "字符串"
+      ],
+      "source_url": "https://oi-wiki.org/string/trie/",
+      "section": "01-trie 合并",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
       "id": "oiwiki.string.z-func",
       "name": "Z 函数",
+      "cp_k": 3,
       "aliases": [
         "Z 函数（扩展 KMP）",
         "Z Algorithm",
@@ -23284,6 +26521,7 @@
     {
       "id": "oiwiki.topic.bracket",
       "name": "括号序列",
+      "cp_k": 1,
       "aliases": [
         "Balanced Bracket Sequence"
       ],
@@ -23311,6 +26549,7 @@
     {
       "id": "oiwiki.topic.bracket.catalan",
       "name": "括号序列计数",
+      "cp_k": 3,
       "aliases": [
         "Balanced Bracket Counting"
       ],
@@ -23345,6 +26584,7 @@
     {
       "id": "oiwiki.topic.rmq",
       "name": "区间最值查询",
+      "cp_k": 3,
       "aliases": [
         "RMQ",
         "Range Minimum Query"
@@ -23380,6 +26620,7 @@
     {
       "id": "oiwiki.topic.rmq.four-russians",
       "name": "四毛子算法",
+      "cp_k": 6,
       "aliases": [
         "Four Russians Method"
       ],
@@ -23408,6 +26649,7 @@
     {
       "id": "oiwiki.topic.segment-tree-offline",
       "name": "线段树与离线询问",
+      "cp_k": 5,
       "aliases": [
         "线段树分治",
         "Segment Tree over Time"
@@ -23428,6 +26670,37 @@
         "confidence": "unknown",
         "evidence": [],
         "note": "待校准；不从题目标签或样本平均难度推算知识门槛"
+      },
+      "problem_difficulty": {
+        "scope": "tag_union_curated_sample",
+        "distribution": null,
+        "sample_size": 0,
+        "unrated_count": 0,
+        "sample_ids": [],
+        "representative": false,
+        "population_size": null
+      }
+    },
+    {
+      "id": "oiwiki.topic.segment-tree-offline.rollback",
+      "name": "可撤销并查集",
+      "cp_k": 4,
+      "aliases": [
+        "可回滚并查集",
+        "Rollback DSU",
+        "DSU with Rollback"
+      ],
+      "category": [
+        "专题"
+      ],
+      "source_url": "https://oi-wiki.org/topic/segment-tree-offline/",
+      "section": "例题",
+      "luogu_tags": [],
+      "knowledge_level": {
+        "range": null,
+        "confidence": "unknown",
+        "evidence": [],
+        "note": "新增条目，待独立校准"
       },
       "problem_difficulty": {
         "scope": "tag_union_curated_sample",

@@ -26,13 +26,16 @@ from protocol import (STAGES, STUDENT_ATTEMPT, STUDENT_DISCUSSION, TEACHER_RESPO
     dialogue_prompt, validate_attempt, validate_evaluation, validate_teacher_response)
 import supervision
 import adaptive
+import knowledge
 
 SKILL = Path(__file__).resolve().parents[1]
 DIALOGUE_POLICY_REVISION = adaptive.REVISION
+DEFAULT_MODEL = "gpt-6.3-astra"
+DEFAULT_EFFORT = "medium"
 
 
 def legacy_default_config():
-    role = {"model": "gpt-6.1-sol", "reasoning_effort": "high", "timeout_seconds": 600}
+    role = {"model": DEFAULT_MODEL, "reasoning_effort": DEFAULT_EFFORT, "timeout_seconds": 600}
     return {"teacher": dict(role), "student": dict(role), "max_rounds": 20,
             "stall_rounds": 2, "attempts": 2, "executor": ["builtin-cpp17"], "executor_timeout_seconds": 40,
             "teacher_prepare_mode": "parallel"}
@@ -71,8 +74,8 @@ MODES = ("standard", "deep")
 
 def default_config(mode="standard"):
     timeout = 180 if DIALOGUE_POLICY_REVISION >= 16 else 90
-    return {"mode": mode, "teacher": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": timeout, "max_output_tokens": 2500},
-            "student": {"model": "gpt-6.1-sol", "reasoning_effort": "medium", "timeout_seconds": timeout, "max_output_tokens": 3500},
+    return {"mode": mode, "teacher": {"model": DEFAULT_MODEL, "reasoning_effort": DEFAULT_EFFORT, "timeout_seconds": timeout, "max_output_tokens": 2500},
+            "student": {"model": DEFAULT_MODEL, "reasoning_effort": DEFAULT_EFFORT, "timeout_seconds": timeout, "max_output_tokens": 3500},
             "max_rounds": 3, "max_hints": 2, "attempts": 1, "student_stage_budgets": [], "max_total_calls": 0}
 
 
@@ -238,15 +241,19 @@ def execute_code(run, number, code, config):
     return result
 
 
-def freeze_run(run, item, config, backend):
+def freeze_run(run, item, config, backend, catalog):
     version = COLOR_VERSION if DIALOGUE_POLICY_REVISION >= adaptive.REVISION else VERSION
     manifest = {"version": version, "item_sha256": digest(item), "config": config,
                 "source_sha256": source_hashes(), "backend": backend.identity(), "dialogue_policy_revision": DIALOGUE_POLICY_REVISION}
+    if version == COLOR_VERSION:
+        manifest["knowledge_sha256"] = digest(catalog)
     path = run / "manifest.json"
     if path.exists():
         old = read_json(path)
-        if {k: old[k] for k in manifest} != manifest:
-            raise ValueError("Resume refused: material, model, budget, backend or protocol changed")
+        if any(old.get(k) != v for k, v in manifest.items()):
+            raise ValueError("Resume refused: material, knowledge catalog, model, budget, backend or protocol changed")
+        if version == COLOR_VERSION and read_json(run / "frozen/knowledge.json") != catalog:
+            raise ValueError("Frozen knowledge catalog was modified")
         if read_json(run / "item.json") != item:
             raise ValueError("Frozen item was modified")
         for name, expected in manifest["source_sha256"].items():
@@ -260,6 +267,8 @@ def freeze_run(run, item, config, backend):
         destination = run / "frozen" / source.relative_to(SKILL)
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(source.read_bytes())
+    if version == COLOR_VERSION:
+        save(run / "frozen/knowledge.json", catalog)
     manifest["created_unix"] = time.time()
     save(path, manifest)
     return manifest
@@ -666,14 +675,16 @@ def audit_lazy_case(run):
             "session_ids": sessions, "hints": measured["dynamic_hints"], "model_calls": call_count}
 
 
-def run_case(item, run, config=None, backend=None):
+def run_case(item, run, config=None, backend=None, *, catalog=None):
     item, config = deepcopy(item), deepcopy(config or default_config())
     validate_item(item)
     validate_config(config)
     run = Path(run).resolve()
     provider = cli_backend() if backend is None else nullcontext(backend)
     with run_lock(run), provider as backend:
-        manifest = freeze_run(run, item, config, backend)
+        if catalog is None and DIALOGUE_POLICY_REVISION >= adaptive.REVISION:
+            catalog = knowledge.load_catalog()
+        manifest = freeze_run(run, item, config, backend, catalog)
         supervised = manifest["dialogue_policy_revision"] >= supervision.REVISION
         adaptive_flow = manifest["dialogue_policy_revision"] >= adaptive.REVISION
         role_budget = config["max_rounds"] + int(supervised)
@@ -687,8 +698,8 @@ def run_case(item, run, config=None, backend=None):
         try:
             if adaptive_flow:
                 if config["mode"] == "standard":
-                    return solve_standard(item, run, config, journal, manifest)
-                return solve_adaptive(item, run, config, journal, manifest)
+                    return solve_standard(item, run, config, journal, manifest, catalog)
+                return solve_adaptive(item, run, config, journal, manifest, catalog)
             return solve_supervised(item, run, config, journal, manifest) if supervised else solve(item, run, config, journal, manifest)
         except Exception as error:
             save(run / "status.json", {"status": "failed", "error": f"{type(error).__name__}: {error}",
@@ -1666,9 +1677,9 @@ def adaptive_prepare_context(item, coding, run):
     return {"problem": item, "coding_metrics": coding["public"], "confirmed_experience": confirmed_experience(run)}
 
 
-def adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, interruption=None):
-    initial, _, _ = adaptive.normalize_teacher_rating(preliminary["rating"], {}, coding["public"])
-    student = adaptive.student_rating(rounds[-1]["student"], rounds[:-1], ledger, coding["public"])
+def adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, catalog, interruption=None):
+    initial, _, _ = adaptive.normalize_teacher_rating(preliminary["rating"], {}, coding["public"], catalog)
+    student = adaptive.student_rating(rounds[-1]["student"], rounds[:-1], ledger, coding["public"], catalog)
     initial_scores = {"level": initial["level"], "profile": [
         {"dimension": row["dimension"], "score": row["score"]} for row in initial["profile"]]} if initial else None
     return {"problem": student_material(item), "teacher_preliminary_scores": initial_scores,
@@ -1679,15 +1690,17 @@ def adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, c
         "exploration_interruption": interruption}
 
 
-def adaptive_final_context(item, preliminary, rounds, ledger, assistance, coding, discussion, run, interruption=None):
-    context = adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, interruption)
+def adaptive_final_context(item, preliminary, rounds, ledger, assistance, coding, catalog, discussion, run, interruption=None):
+    context = adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, catalog, interruption)
     context["problem"] = item
-    initial, reference, _ = adaptive.normalize_teacher_rating(preliminary["rating"], {}, coding["public"])
+    initial, reference, _ = adaptive.normalize_teacher_rating(preliminary["rating"], {}, coding["public"], catalog)
     preliminary_view = deepcopy(preliminary)
     if initial:
         preliminary_view["rating"].update(initial, reference_range=reference["reference_range"])
-        if "level" in reference["corrections"]:
+        if "level" in reference["corrections"] or "K" in reference["corrections"]:
             preliminary_view["rating"]["reference_override_reason"] = ""
+    elif reference.get("knowledge", {}).get("unmapped"):
+        preliminary_view["rating"] = {"ready": False, "unmapped": reference["knowledge"]["unmapped"]}
     context["teacher_preliminary"] = preliminary_view
     context["discussion"] = discussion
     context["student_candidate_verification"] = rounds[-1]["verification"]
@@ -1695,11 +1708,12 @@ def adaptive_final_context(item, preliminary, rounds, ledger, assistance, coding
     return context
 
 
-def adaptive_case_result(item, config, rounds, ledger, assistance, coding, preliminary, discussion, final, statistics, interruption=None):
+def adaptive_case_result(item, config, rounds, ledger, assistance, coding, catalog, preliminary, discussion, final, statistics, interruption=None):
     check = deepcopy(final["rating_check"])
-    grade, reference, issues = adaptive.normalize_teacher_rating(final["rating"], ledger, coding["public"])
-    initial, initial_reference, _ = adaptive.normalize_teacher_rating(preliminary["rating"], {}, coding["public"])
+    grade, reference, issues = adaptive.normalize_teacher_rating(final["rating"], ledger, coding["public"], catalog)
+    initial, initial_reference, _ = adaptive.normalize_teacher_rating(preliminary["rating"], {}, coding["public"], catalog)
     check.update(reference)
+    check["preliminary_knowledge"] = initial_reference.get("knowledge")
     check["preliminary_corrections"] = initial_reference.get("corrections", {})
     check["adjustment"] = adaptive.rating_adjustment(initial, grade)
     if final["route_status"] == "insufficient":
@@ -1757,8 +1771,8 @@ def standard_context(item, coding, run, blind):
     return {**adaptive_prepare_context(item, coding, run), "blind_reading": blind}
 
 
-def standard_case_result(item, config, coding, blind, final, statistics):
-    grade, reference, issues = adaptive.normalize_teacher_rating(final["rating"], {}, coding["public"])
+def standard_case_result(item, config, coding, catalog, blind, final, statistics):
+    grade, reference, issues = adaptive.normalize_teacher_rating(final["rating"], {}, coding["public"], catalog)
     if final["route_status"] != "sufficient" or not final["route_steps"]:
         issues.append("满分路线证据不足。")
     if grade and not grade["reason"].strip():
@@ -1773,7 +1787,7 @@ def standard_case_result(item, config, coding, blind, final, statistics):
         "rounds": [], "solution_verdict": "not_attempted", "statistics": statistics}
 
 
-def solve_standard(item, run, config, journal, manifest):
+def solve_standard(item, run, config, journal, manifest, catalog):
     blind = journal.call("teacher-blind", "teacher", adaptive.prompt("blind", student_material(item), ""),
         adaptive.BLIND, attempts_override=adaptive_attempt_limit(config, 0, 1), reserve_calls=1)
     freeze_value(run / "teacher-blind.json", blind)
@@ -1781,18 +1795,18 @@ def solve_standard(item, run, config, journal, manifest):
     rubric = (run / "frozen/references/rubric.md").read_text(encoding="utf-8")
     used = adaptive_phase_calls(run, "teacher-blind")
     final = journal.call("teacher-final-rating", "teacher",
-        adaptive.prompt("standard", standard_context(item, coding, run, blind), rubric),
+        adaptive.prompt("standard", standard_context(item, coding, run, blind), rubric, catalog),
         adaptive.STANDARD_FINAL, attempts_override=adaptive_attempt_limit(config, used, 0))
-    result = standard_case_result(item, config, coding, blind, final, adaptive_statistics(run, manifest, []))
+    result = standard_case_result(item, config, coding, catalog, blind, final, adaptive_statistics(run, manifest, []))
     return publish_rating(run, result)
 
 
-def solve_adaptive(item, run, config, journal, manifest):
+def solve_adaptive(item, run, config, journal, manifest, catalog):
     coding = freeze_value(run / "coding-metrics.json", coding_metrics(item))
     rubric = (run / "frozen/references/rubric.md").read_text(encoding="utf-8")
     preliminary = journal.call("teacher-prepare", "teacher",
-        adaptive.prompt("prepare", adaptive_prepare_context(item, coding, run), rubric),
-        adaptive.PRELIMINARY, lambda value: adaptive.validate_preliminary(value, coding["public"]),
+        adaptive.prompt("prepare", adaptive_prepare_context(item, coding, run), rubric, catalog),
+        adaptive.PRELIMINARY, lambda value: adaptive.validate_preliminary(value, coding["public"], catalog),
         attempts_override=adaptive_attempt_limit(config, 0, 4), reserve_calls=4)
     preparation_calls = adaptive_phase_calls(run, "teacher-prepare")
     rounds, ledger, assistance = [], {}, []
@@ -1806,7 +1820,7 @@ def solve_adaptive(item, run, config, journal, manifest):
         view = adaptive_student_context(item, rounds, ledger, assistance, coding, config, number, run)
         phase = f"student-{number:02d}"
         try:
-            student = journal.call(phase, "student", adaptive.prompt("student", view, rubric),
+            student = journal.call(phase, "student", adaptive.prompt("student", view, rubric, catalog),
                 adaptive.ATTEMPT, lambda value: adaptive.validate_attempt(value, ledger, assistance, number),
                 settings_override=student_settings(config, index), reserve_calls=3,
                 attempts_override=adaptive_attempt_limit(config, preparation_calls + used_s + used_t, 3, used_s))
@@ -1815,7 +1829,7 @@ def solve_adaptive(item, run, config, journal, manifest):
             can_continue = adaptive_can_start(config, preparation_calls, used_s, used_t + 1)
             context = adaptive_teacher_context(item, view, student, ledger, rounds, can_continue, config, assistance)
             phase = f"teacher-step-{number:02d}"
-            teacher = journal.call(phase, "teacher", adaptive.prompt("teacher", context, rubric),
+            teacher = journal.call(phase, "teacher", adaptive.prompt("teacher", context, rubric, catalog),
                 adaptive.REVIEW, lambda value: adaptive.transition(student, value, ledger, assistance, rounds,
                     number, can_continue, config["max_hints"]), reserve_calls=2,
                 attempts_override=adaptive_attempt_limit(config, preparation_calls + used_s + used_t, 2, used_t))
@@ -1838,17 +1852,17 @@ def solve_adaptive(item, run, config, journal, manifest):
         raise ValueError("No Student step received its mandatory Teacher check")
     freeze_value(run / "student-frozen.json", {"steps": rounds, "sha256": digest(rounds)})
     used = preparation_calls + sum(supervised_role_calls(run, role, config["max_rounds"]) for role in ("student", "teacher"))
-    discussion_context = adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, interruption)
+    discussion_context = adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, catalog, interruption)
     discussion = journal.call("student-rating-discussion", "student",
-        adaptive.prompt("discussion", discussion_context, rubric), adaptive.DISCUSSION,
+        adaptive.prompt("discussion", discussion_context, rubric, catalog), adaptive.DISCUSSION,
         attempts_override=adaptive_attempt_limit(config, used, 1), reserve_calls=1)
     used += adaptive_phase_calls(run, "student-rating-discussion")
-    final_context = adaptive_final_context(item, preliminary, rounds, ledger, assistance, coding, discussion, run, interruption)
+    final_context = adaptive_final_context(item, preliminary, rounds, ledger, assistance, coding, catalog, discussion, run, interruption)
     final = journal.call("teacher-final-rating", "teacher",
-        adaptive.prompt("final", final_context, rubric), adaptive.FINAL_RATING,
-        lambda value: adaptive.validate_final_rating(value, preliminary, ledger, coding["public"]),
+        adaptive.prompt("final", final_context, rubric, catalog), adaptive.FINAL_RATING,
+        lambda value: adaptive.validate_final_rating(value, preliminary, ledger, coding["public"], catalog),
         attempts_override=adaptive_attempt_limit(config, used, 0))
-    result = adaptive_case_result(item, config, rounds, ledger, assistance, coding, preliminary, discussion, final,
+    result = adaptive_case_result(item, config, rounds, ledger, assistance, coding, catalog, preliminary, discussion, final,
                                   adaptive_statistics(run, manifest, rounds), interruption)
     return publish_rating(run, result)
 
@@ -1899,6 +1913,13 @@ def render_adaptive_report(result):
         lines += ["", "分项采用 1～7 级，0 表示证据不足。"]
     else:
         lines += ["待复核。" + " ".join(result["rating_check"]["issues"])]
+    resolved = check.get("knowledge")
+    if resolved:
+        lines += ["", "### 必要知识", ""]
+        for entry in resolved["entries"]:
+            lines.append(f"- {entry['name']}（K{entry['cp_k']}，`{entry['id']}`）。{entry['reason']}")
+        if not resolved["entries"] and not resolved["unmapped"]:
+            lines.append("仅需基本操作，K 取 1。")
     reference = check.get("reference_range")
     if reference:
         low, high = reference
@@ -1907,6 +1928,9 @@ def render_adaptive_report(result):
         if grade and not low <= grade["level"] <= high:
             lines += ["", final["rating"]["reference_override_reason"]]
     for stage, corrections in (("初评", preliminary_corrections), ("终评", final_corrections)):
+        if "K" in corrections:
+            change = corrections["K"]
+            lines += ["", f"{stage} K 已从 {change['original']} 校正为 {change['corrected']}。"]
         if "reference_range" in corrections:
             lines += ["", f"{stage}填写的组合参考档已按评分表校正。"]
         if "level" in corrections:
@@ -1957,6 +1981,9 @@ def audit_adaptive_case(run):
     for name, expected in manifest["source_sha256"].items():
         if digest((run / "frozen" / name).read_bytes()) != expected:
             raise ValueError("Frozen adaptive source changed")
+    catalog = read_json(run / "frozen/knowledge.json")
+    if digest(catalog) != manifest.get("knowledge_sha256"):
+        raise ValueError("Frozen knowledge catalog was modified")
     coding = coding_metrics(item)
     if read_json(run / "coding-metrics.json") != coding or result["coding_metrics"] != coding:
         raise ValueError("Standard implementation metrics changed")
@@ -1966,7 +1993,7 @@ def audit_adaptive_case(run):
     def expect(phase, role, value, task, context, schema, settings, max_attempts):
         phases.add(phase)
         directory = run / "calls" / phase
-        request = {"role": role, **settings, "prompt": adaptive.prompt(task, context, rubric), "schema": schema}
+        request = {"role": role, **settings, "prompt": adaptive.prompt(task, context, rubric, catalog), "schema": schema}
         if read_json(directory / "request.json") != request:
             raise ValueError("Adaptive role, context or budget changed")
         accepted = 0
@@ -2011,9 +2038,9 @@ def audit_adaptive_case(run):
         final = result["teacher_final"]
         expect("teacher-final-rating", "teacher", final, "standard", standard_context(item, coding, run, blind),
                adaptive.STANDARD_FINAL, config["teacher"], adaptive_attempt_limit(config, len(records), 0))
-        expected = standard_case_result(item, config, coding, blind, final, stats)
+        expected = standard_case_result(item, config, coding, catalog, blind, final, stats)
     else:
-        expected = replay_deep(run, item, config, coding, result, expect, records)
+        expected = replay_deep(run, item, config, coding, catalog, result, expect, records)
     rounds = expected["rounds"]
     for previous, current in zip(records, records[1:]):
         if previous.get("finished_unix", previous["started_unix"]) > current["started_unix"]:
@@ -2053,8 +2080,8 @@ def audit_adaptive_case(run):
         "early_exit": stats["early_exit"], "solution_verdict": result["solution_verdict"]}
 
 
-def replay_deep(run, item, config, coding, result, expect, records):
-    preliminary = adaptive.validate_preliminary(result["teacher_preliminary"], coding["public"])
+def replay_deep(run, item, config, coding, catalog, result, expect, records):
+    preliminary = adaptive.validate_preliminary(result["teacher_preliminary"], coding["public"], catalog)
     expect("teacher-prepare", "teacher", preliminary, "prepare", adaptive_prepare_context(item, coding, run),
            adaptive.PRELIMINARY, config["teacher"], adaptive_attempt_limit(config, 0, 4))
     preparation_calls = len(records)
@@ -2122,13 +2149,13 @@ def replay_deep(run, item, config, coding, result, expect, records):
         raise ValueError("Exploration stopped without a terminal action or logged interruption")
     discussion = result["rating_discussion"]
     expect("student-rating-discussion", "student", discussion, "discussion",
-           adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, interruption),
+           adaptive_discussion_context(item, preliminary, rounds, ledger, assistance, coding, catalog, interruption),
            adaptive.DISCUSSION, config["student"], adaptive_attempt_limit(config, len(records), 1))
-    final = adaptive.validate_final_rating(result["teacher_final"], preliminary, ledger, coding["public"])
+    final = adaptive.validate_final_rating(result["teacher_final"], preliminary, ledger, coding["public"], catalog)
     expect("teacher-final-rating", "teacher", final, "final",
-           adaptive_final_context(item, preliminary, rounds, ledger, assistance, coding, discussion, run, interruption),
+           adaptive_final_context(item, preliminary, rounds, ledger, assistance, coding, catalog, discussion, run, interruption),
            adaptive.FINAL_RATING, config["teacher"], adaptive_attempt_limit(config, len(records), 0))
-    return adaptive_case_result(item, config, rounds, ledger, assistance, coding, preliminary, discussion, final,
+    return adaptive_case_result(item, config, rounds, ledger, assistance, coding, catalog, preliminary, discussion, final,
                                 result["statistics"], interruption)
 
 
