@@ -122,7 +122,7 @@ class StandardTests(unittest.TestCase):
         self.assertEqual((blind['schema'], final['schema']), (a.BLIND, a.STANDARD_FINAL))
         self.assertEqual(json.loads(blind['prompt'].rsplit('\n\n', 1)[1]), runner.student_material(problem()))
         for private in ['PRIVATE_REFERENCE', 'iostream', 'coding_metrics', 'confirmed_experience',
-                        'supervised-sum', '组合参考档', 'CPscore']:
+                        'supervised-sum', '组合参考档', 'T 的判定', 'CPscore']:
             self.assertNotIn(private, blind['prompt'])
         context = json.loads(final['prompt'].rsplit('\n\n', 1)[1])
         self.assertEqual(context['problem'], problem())
@@ -130,6 +130,8 @@ class StandardTests(unittest.TestCase):
         self.assertEqual(context['blind_reading'], read_json(self.case / 'teacher-blind.json'))
         self.assertEqual(context['blind_reading'], result['teacher_blind'])
         self.assertIn('全组合参考档', final['prompt'])
+        self.assertIn('### T 的判定', final['prompt'])
+        self.assertNotIn('P11436', final['prompt'])
         self.assertNotIn('监督轨迹与事后偏差', final['prompt'])
         self.assertEqual(result['config']['mode'], 'standard')
         self.assertEqual(result['solution_verdict'], 'not_attempted')

@@ -1,6 +1,6 @@
 # 运行接口
 
-需要Python 3.8+标准库和已登录的Codex CLI。单题使用 teacher_student.py，批量评审与审计使用 benchmark.py。协议版本为 `cpscore-difficulty-color-v1-dialogue`，策略修订 17。各阶段评分的分项均使用整数 1～7，未知填 0。清单冻结色阶与脚本，旧版运行使用各自的冻结脚本，历史分项不自动换算。
+需要Python 3.8+标准库和已登录的Codex CLI。单题使用 teacher_student.py，批量评审与审计使用 benchmark.py。协议版本为 `cpscore-difficulty-color-v1-dialogue`，策略修订 20。各阶段评分的分项均使用整数 1～7，未知填 0。清单冻结色阶与脚本，旧版运行使用各自的冻结脚本，历史分项不自动换算。
 
 ```sh
 python3 scripts/teacher_student.py --input problem.json --out run/problem

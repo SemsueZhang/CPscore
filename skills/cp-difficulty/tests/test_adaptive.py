@@ -112,6 +112,28 @@ class AdaptiveTests(unittest.TestCase):
         self.assertTrue(initial['confirmed_experience'])
         self.assertEqual(final['confirmed_experience'], initial['confirmed_experience'])
 
+    def test_discovery_criteria_reach_all_deep_ratings_without_case_anchors(self):
+        _, backend = self.run_mode()
+        for req in backend.requests:
+            if req['schema'] not in (a.PRELIMINARY, a.ATTEMPT, a.FINAL_RATING):
+                continue
+            self.assertIn('### T 的判定', req['prompt'])
+            for lower in range(3, 7):
+                self.assertIn(f'T{lower} 与 T{lower + 1}', req['prompt'])
+            for source in ('P6776', 'P11436'):
+                self.assertNotIn(source, req['prompt'])
+
+    def test_rating_schema_asks_for_evidence_then_axes_then_overall_band(self):
+        for schema, field in ((a.STANDARD_FINAL, 'rating'), (a.PRELIMINARY, 'rating'),
+                              (a.ATTEMPT, 'provisional_rating'), (a.FINAL_RATING, 'rating')):
+            grade = schema['properties'][field]
+            axis = grade['properties']['profile']['items']
+            for node, earlier, later in ((grade, 'profile', 'level'), (axis, 'explanation', 'score')):
+                order = list(node['properties'])
+                self.assertLess(order.index(earlier), order.index(later))
+                self.assertEqual(node['required'], order)
+            self.assertEqual(set(axis['properties']), set(s.GRADE['properties']['profile']['items']['properties']))
+
     def test_changed_route_recomputes_k_in_deep_discussion_and_final(self):
         def alter(request, context, response):
             if request['schema'] in (a.PRELIMINARY, a.ATTEMPT):
@@ -190,6 +212,26 @@ class AdaptiveTests(unittest.TestCase):
             with self.subTest(values=values):
                 self.assertEqual(a.reference_range(dict(zip('KTRC', values))), expected)
 
+    def test_discovery_and_proof_calibration_keeps_original_knowledge_axis(self):
+        for r, level in enumerate((7, 7, 7, 7.5, 7.5, 8, 8.5), start=1):
+            self.assertEqual(a.reference_range(dict(K=1, T=6, R=r, C=2)), [level, level])
+        for k, c in ((1, 2), (1, 3), (2, 2), (2, 3), (3, 2)):
+            self.assertEqual(a.reference_range(dict(K=k, T=6, R=4, C=c)), [7.5, 7.5])
+            self.assertEqual(a.reference_range(dict(K=6, T=k, R=4, C=c)), [7, 7])
+        self.assertEqual(a.reference_range(dict(K=6, T=1, R=5, C=2)), [7, 7])
+        self.assertEqual(a.reference_range(dict(K=6, T=1, R=6, C=2)), [7.5, 7.5])
+
+    def test_black_silver_boundary_preserves_neighboring_profiles(self):
+        for k in (3, 4):
+            for t, r, c, expected in (
+                (6, 5, 4, 8), (6, 5, 5, 8.5), (5, 6, 5, 8.5),
+                (6, 5, 6, 8.5), (6, 6, 5, 9),
+            ):
+                profile = dict(K=k, T=t, R=r, C=c)
+                self.assertEqual(a.reference_range(profile), [expected, expected], profile)
+            self.assertEqual(a.reference_range(dict(K=6, T=k, R=5, C=5)), [8, 8])
+            self.assertEqual(a.reference_range(dict(K=6, T=k, R=6, C=5)), [8.5, 8.5])
+
     def test_complete_table_is_monotone_symmetric_and_respects_floors(self):
         floors = (0, 1, 2, 3, 4, 6, 7, 8)
         coding = (0, 1, 1.5, 2, 3, 4, 5.5, 7)
@@ -239,7 +281,7 @@ class AdaptiveTests(unittest.TestCase):
             return response
 
         result, _ = self.run_mode(mutate=highest)
-        self.assertEqual(result['dialogue_policy_revision'], 17)
+        self.assertEqual(result['dialogue_policy_revision'], 20)
         self.assertEqual(result['assessment']['level'], 10)
         self.assertIn('七级判断', (self.root / 'case/report.md').read_text())
         self.assertEqual(s.GRADE['properties']['profile']['items']['properties']['score']['maximum'], 6)

@@ -8,11 +8,16 @@ from difficulty_scale import AXIS_MAX, BANDS, LEVELS, level_label, minimum_level
 import supervision as s
 import knowledge
 
-REVISION = 17
-CORE_KEYS = ('level', 'label', 'reason', 'profile', 'cumulative_burden', 'capability_limits', 'uncertainties')
+REVISION = 20
+CORE_KEYS = ('profile', 'level', 'label', 'reason', 'cumulative_burden', 'capability_limits', 'uncertainties')
 CORE_RATING = obj({key: deepcopy(s.GRADE['properties'][key]) for key in CORE_KEYS})
-# Keep the historical supervision schema unchanged for six-point runs.
-CORE_RATING['properties']['profile']['items']['properties']['score']['maximum'] = AXIS_MAX
+# Elicit evidence before each score, and the profile before the overall band.
+# Only reorder the local copy. Historical six-point schemas stay unchanged.
+_axis = CORE_RATING['properties']['profile']['items']['properties']
+_axis['score']['maximum'] = AXIS_MAX
+CORE_RATING['properties']['profile']['items'] = obj({
+    key: _axis[key] for key in ('dimension', 'explanation', 'score', 'evidence_claim_ids')
+})
 CORE_RATING['properties'].update(level={'type': 'number', 'enum': list(LEVELS)},
                                  label=SHORT, cumulative_burden=SHORT, capability_limits=SHORT,
                                  uncertainties=array(SHORT_REQUIRED, 0, 8))
@@ -429,6 +434,7 @@ def prompt(task, context, rubric, catalog=None):
     if task in ('prepare', 'final', 'standard'):
         instructions += REFERENCE_INSTRUCTIONS
     if task in ('prepare', 'final', 'standard', 'student'):
+        instructions += "\nApply ‘T 的判定’ in the T profile explanation before choosing the overall band. Keep it concise.\n"
         instructions += knowledge.instructions(catalog)
     anchors = '\n'.join(f"{band['level']} {band['symbol']}档 · {band['anchor']}" for band in BANDS.values())
     return (BASE + '\n' + instructions + '\n' + rubric + '\n\n' + anchors
