@@ -8,7 +8,7 @@ from difficulty_scale import AXIS_MAX, BANDS, LEVELS, level_label, minimum_level
 import supervision as s
 import knowledge
 
-REVISION = 20
+REVISION = 21
 CORE_KEYS = ('profile', 'level', 'label', 'reason', 'cumulative_burden', 'capability_limits', 'uncertainties')
 CORE_RATING = obj({key: deepcopy(s.GRADE['properties'][key]) for key in CORE_KEYS})
 # Elicit evidence before each score, and the profile before the overall band.
@@ -434,7 +434,11 @@ def prompt(task, context, rubric, catalog=None):
     if task in ('prepare', 'final', 'standard'):
         instructions += REFERENCE_INSTRUCTIONS
     if task in ('prepare', 'final', 'standard', 'student'):
-        instructions += "\nApply ‘T 的判定’ in the T profile explanation before choosing the overall band. Keep it concise.\n"
+        instructions += (
+            "\nBefore choosing the overall band, apply ‘T 的判定’ in the T/R explanations "
+            "(candidate before proof, remaining proof burden) and ‘C 的判定’ in C "
+            "(necessary implementation under the limits). Keep it concise.\n"
+        )
         instructions += knowledge.instructions(catalog)
     anchors = '\n'.join(f"{band['level']} {band['symbol']}档 · {band['anchor']}" for band in BANDS.values())
     return (BASE + '\n' + instructions + '\n' + rubric + '\n\n' + anchors

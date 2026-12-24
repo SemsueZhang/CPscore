@@ -112,12 +112,15 @@ class AdaptiveTests(unittest.TestCase):
         self.assertTrue(initial['confirmed_experience'])
         self.assertEqual(final['confirmed_experience'], initial['confirmed_experience'])
 
-    def test_discovery_criteria_reach_all_deep_ratings_without_case_anchors(self):
+    def test_axis_criteria_reach_all_deep_ratings_without_case_anchors(self):
         _, backend = self.run_mode()
         for req in backend.requests:
             if req['schema'] not in (a.PRELIMINARY, a.ATTEMPT, a.FINAL_RATING):
                 continue
             self.assertIn('### T 的判定', req['prompt'])
+            self.assertIn('### C 的判定', req['prompt'])
+            self.assertIn('‘T 的判定’ in the T/R explanations', req['prompt'])
+            self.assertIn('‘C 的判定’ in C', req['prompt'])
             for lower in range(3, 7):
                 self.assertIn(f'T{lower} 与 T{lower + 1}', req['prompt'])
             for source in ('P6776', 'P11436'):
@@ -281,7 +284,7 @@ class AdaptiveTests(unittest.TestCase):
             return response
 
         result, _ = self.run_mode(mutate=highest)
-        self.assertEqual(result['dialogue_policy_revision'], 20)
+        self.assertEqual(result['dialogue_policy_revision'], 21)
         self.assertEqual(result['assessment']['level'], 10)
         self.assertIn('七级判断', (self.root / 'case/report.md').read_text())
         self.assertEqual(s.GRADE['properties']['profile']['items']['properties']['score']['maximum'], 6)

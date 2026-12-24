@@ -14,9 +14,11 @@ python3 skills/cp-difficulty/scripts/teacher_student.py --input problem.json --m
 
 整档显示单色圆，半档显示左右各半的双色圆。评分报告附 `difficulty.svg`，JSON 指明 `cpscore-color-v1`。四个分项各评 1～7 级，0 表示未知。发现与推导等权，部分组合中知识对整题的影响略低。实现单独查列，整题保留各分项下限。
 
-当前策略为修订 20。必要知识按[共享算法目录](algorithm-catalog.md)的固定 K 取最大值，非显然应用、组合和转化的发现与证明分别计入 T、R。独立安装用 `CPSCORE_CATALOG` 指定公共目录。未收录的必要知识需要复核。
+当前策略为修订 21。必要知识按[共享算法目录](algorithm-catalog.md)的固定 K 取最大值，非显然应用、组合和转化的发现与证明分别计入 T、R。独立安装用 `CPSCORE_CATALOG` 指定公共目录。未收录的必要知识需要复核。
 
 评审请求先列分项依据和分值，再给整题难度 `level`。修订 18 细化了 [T 的判定](../skills/cp-difficulty/references/rubric.md#t-的判定)。修订 19 调整了[组合表](../skills/cp-difficulty/references/rubric.md#全组合参考档)中 T 或 R 为 6 的部分参考档。K1、T6、C2 时，R3 为紫 7，R4、R5 为紫/黑 7.5，R6 为黑 8。T 与 R 对调时相同。
+
+修订 21 在 [T 的判定](../skills/cp-difficulty/references/rubric.md#t-的判定) 中区分提出算法和证明算法，在 [C 的判定](../skills/cp-difficulty/references/rubric.md#c-的判定) 中核对实际限制下可省去的优化。组合表沿用修订 20。
 
 修订 20 将 `3655`、`4655` 上调至黑/银 8.5，`3665`、`4665` 上调至银 9。T 与 R 对调时相同。`3656` 仍为黑/银 8.5。
 
